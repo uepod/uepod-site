@@ -1420,9 +1420,11 @@ a {
 /* MORE ITEMS TO COME: not a link. Same box as the home page platform buttons
    (1px rgba(255,255,255,0.2) border, square corners, 12px 20px padding),
    set in the site's JetBrains Mono like the eyebrow, one step larger. */
+/* margin-top equals the space from the box to the footer FOLLOW heading
+   (80px page bottom padding + footer top spacing), so the space above and below the box match. */
 .shop-more {
   text-align: center;
-  margin: 104px 0 0;
+  margin: 129px 0 0;
 }
 .shop-more span {
   display: inline-block;
@@ -1440,7 +1442,7 @@ a {
 }
 @media (max-width: 768px) {
   .shop-more {
-    margin-top: 64px;
+    margin-top: 105px;
   }
 }
 
