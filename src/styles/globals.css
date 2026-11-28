@@ -1382,8 +1382,8 @@ a {
 }
 
 /* MORE ITEMS TO COME: not a link. Same box as the home page platform buttons
-   (1px rgba(255,255,255,0.2) border, square corners, 12px 20px padding,
-   Space Grotesk 13px / 500 / 0.04em, white). */
+   (1px rgba(255,255,255,0.2) border, square corners, 12px 20px padding),
+   set in the site's JetBrains Mono like the eyebrow, one step larger. */
 .shop-more {
   text-align: center;
   margin: 104px 0 0;
@@ -1393,10 +1393,11 @@ a {
   padding: 12px 20px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-jetbrains-mono), monospace;
   font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: normal;
   white-space: nowrap;
   cursor: default;
