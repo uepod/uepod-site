@@ -1353,13 +1353,18 @@ a {
   margin: 0 0 8px;
 }
 
-/* Smaller, centered listing on desktop (about 25% smaller than full width) */
+/* Desktop: details column sits on the right content edge (lined up with the nav),
+   and the hat is centered in the space between the left content edge (SHOP) and that column.
+   The visible hat sits at the center of the square photo (measured), so centering the box centers the hat. */
 @media (min-width: 769px) {
   .shop-product {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19.5rem);
-    column-gap: 56px;
-    max-width: 1040px;
-    margin-inline: auto;
+    --shop-info-w: 19.5rem;
+    grid-template-columns: minmax(0, 1fr) var(--shop-info-w);
+    column-gap: 0;
+  }
+  .shop-photo {
+    justify-self: center;
+    width: min(672px, 100%);
   }
   .shop-name {
     font-size: clamp(24px, 2.4vw, 32px);
@@ -1376,18 +1381,29 @@ a {
   }
 }
 
+/* MORE ITEMS TO COME: not a link. Same box as the home page platform buttons
+   (1px rgba(255,255,255,0.2) border, square corners, 12px 20px padding,
+   Space Grotesk 13px / 500 / 0.04em, white). */
 .shop-more {
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
   text-align: center;
-  margin: 56px 0 0;
+  margin: 104px 0 0;
+}
+.shop-more span {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: default;
 }
 @media (max-width: 768px) {
   .shop-more {
-    margin-top: 40px;
+    margin-top: 64px;
   }
 }
 
