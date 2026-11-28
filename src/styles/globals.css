@@ -1353,3 +1353,58 @@ a {
   margin: 0 0 8px;
 }
 
+/* Desktop: details column sits on the right content edge (lined up with the nav),
+   and the hat is centered in the space between the left content edge (SHOP) and that column.
+   The visible hat sits at the center of the square photo (measured), so centering the box centers the hat. */
+@media (min-width: 769px) {
+  .shop-product {
+    --shop-info-w: 19.5rem;
+    grid-template-columns: minmax(0, 1fr) var(--shop-info-w);
+    column-gap: 0;
+  }
+  .shop-photo {
+    justify-self: center;
+    width: min(672px, 100%);
+  }
+  .shop-name {
+    font-size: clamp(24px, 2.4vw, 32px);
+  }
+  .shop-price {
+    font-size: 19px;
+  }
+  .shop-details li {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .shop-buy {
+    padding: 14px 20px;
+  }
+}
+
+/* MORE ITEMS TO COME: not a link. Same box as the home page platform buttons
+   (1px rgba(255,255,255,0.2) border, square corners, 12px 20px padding),
+   set in the site's JetBrains Mono like the eyebrow, one step larger. */
+.shop-more {
+  text-align: center;
+  margin: 104px 0 0;
+}
+.shop-more span {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: default;
+}
+@media (max-width: 768px) {
+  .shop-more {
+    margin-top: 64px;
+  }
+}
+
