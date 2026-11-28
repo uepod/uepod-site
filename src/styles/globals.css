@@ -1353,3 +1353,41 @@ a {
   margin: 0 0 8px;
 }
 
+/* Smaller, centered listing on desktop (about 25% smaller than full width) */
+@media (min-width: 769px) {
+  .shop-product {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19.5rem);
+    column-gap: 56px;
+    max-width: 1040px;
+    margin-inline: auto;
+  }
+  .shop-name {
+    font-size: clamp(24px, 2.4vw, 32px);
+  }
+  .shop-price {
+    font-size: 19px;
+  }
+  .shop-details li {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .shop-buy {
+    padding: 14px 20px;
+  }
+}
+
+.shop-more {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  margin: 56px 0 0;
+}
+@media (max-width: 768px) {
+  .shop-more {
+    margin-top: 40px;
+  }
+}
+

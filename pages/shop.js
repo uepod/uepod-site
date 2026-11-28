@@ -82,6 +82,8 @@ export default function ShopPage() {
               </p>
             </div>
           </section>
+
+          <p className="shop-more">MORE ITEMS TO COME</p>
         </article>
       </SiteChrome>
     </>
