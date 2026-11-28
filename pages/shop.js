@@ -37,7 +37,7 @@ export default function ShopPage() {
 
             <div className="shop-info">
               <p className="shop-kicker">Limited run · {PRODUCT.madeCount} made</p>
-              <h2 className="shop-name">Unit Economics<br />Dad Cap</h2>
+              <h2 className="shop-name">Unit Economics <br className="shop-name-break" />Dad Cap</h2>
               <p className="shop-blurb">
                 A small run of hats for the show, printed on{" "}
                 <a
