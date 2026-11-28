@@ -1267,6 +1267,13 @@ a {
   color: rgba(255, 255, 255, 0.6);
   margin: 0 0 16px;
 }
+.shop-blurb {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 16px;
+}
 .shop-price {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 22px;
@@ -1356,37 +1363,68 @@ a {
 /* Desktop: details column sits on the right content edge (lined up with the nav),
    and the hat is centered in the space between the left content edge (SHOP) and that column.
    The visible hat sits at the center of the square photo (measured), so centering the box centers the hat. */
+/* Fluid desktop sizing: photo, column, and type scale with the window.
+   Photo sits on the left content edge; the wider details column is inset from the right edge. */
 @media (min-width: 769px) {
   .shop-product {
-    --shop-info-w: 19.5rem;
-    grid-template-columns: minmax(0, 1fr) var(--shop-info-w);
+    --shop-info-w: clamp(20rem, 32vw, 37rem);
+    --shop-info-pad: clamp(24px, 2.8vw, 56px);
+    grid-template-columns: minmax(0, 1fr) calc(var(--shop-info-w) + var(--shop-info-pad));
     column-gap: 0;
   }
+  .shop-info {
+    padding-right: var(--shop-info-pad);
+  }
   .shop-photo {
-    justify-self: center;
-    width: min(672px, 100%);
+    justify-self: start;
+    align-self: center;
+    width: min(clamp(360px, 46.7vw, 900px), 100%);
+  }
+  .shop-kicker {
+    font-size: clamp(11px, 0.83vw, 15px);
   }
   .shop-name {
-    font-size: clamp(24px, 2.4vw, 32px);
+    font-size: clamp(22px, 2.22vw, 43px);
+  }
+}
+/* Title on one line on desktop; it may wrap to two lines below 1100px */
+@media (min-width: 1100px) {
+  .shop-name-break {
+    display: none;
+  }
+  .shop-name {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 769px) {
+  .shop-blurb {
+    font-size: clamp(13px, 0.97vw, 18px);
   }
   .shop-price {
-    font-size: 19px;
+    font-size: clamp(17px, 1.32vw, 25px);
+  }
+  .shop-note,
+  .shop-info .partners-disclosure {
+    font-size: clamp(10.5px, 0.76vw, 14px);
   }
   .shop-details li {
-    font-size: 14px;
-    padding: 8px 0;
+    font-size: clamp(13px, 0.97vw, 18px);
+    padding: clamp(7px, 0.56vw, 11px) 0;
   }
   .shop-buy {
-    padding: 14px 20px;
+    font-size: clamp(12px, 0.9vw, 16px);
+    padding: clamp(12px, 0.97vw, 18px) 20px;
   }
 }
 
 /* MORE ITEMS TO COME: not a link. Same box as the home page platform buttons
    (1px rgba(255,255,255,0.2) border, square corners, 12px 20px padding),
    set in the site's JetBrains Mono like the eyebrow, one step larger. */
+/* margin-top equals the space from the box to the footer FOLLOW heading
+   (80px page bottom padding + footer top spacing), so the space above and below the box match. */
 .shop-more {
   text-align: center;
-  margin: 104px 0 0;
+  margin: 129px 0 0;
 }
 .shop-more span {
   display: inline-block;
@@ -1404,7 +1442,7 @@ a {
 }
 @media (max-width: 768px) {
   .shop-more {
-    margin-top: 64px;
+    margin-top: 105px;
   }
 }
 

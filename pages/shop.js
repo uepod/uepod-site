@@ -27,19 +27,6 @@ export default function ShopPage() {
       <SiteChrome>
         <article className="partners-page shop-page shop-layout-b">
           <h1>Shop</h1>
-          <p className="partners-intro partners-copy">
-            A small run of hats for the show, printed on{" "}
-            <a
-              className="shop-copy-link"
-              href="https://www.byopenhouse.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Openhouse
-            </a>{" "}
-            blanks.
-          </p>
-
           <section className="shop-product">
             <div className="shop-photo">
               <img
@@ -50,8 +37,19 @@ export default function ShopPage() {
 
             <div className="shop-info">
               <p className="shop-kicker">Limited run · {PRODUCT.madeCount} made</p>
-              <h2 className="shop-name">Unit Economics<br />Dad Cap</h2>
-              <p className="shop-color">{PRODUCT.color}</p>
+              <h2 className="shop-name">Unit Economics <br className="shop-name-break" />Dad Cap</h2>
+              <p className="shop-blurb">
+                A small run of hats for the show, printed on{" "}
+                <a
+                  className="shop-copy-link"
+                  href="https://www.byopenhouse.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Openhouse
+                </a>{" "}
+                blanks in Black.
+              </p>
               <p className="shop-price">${PRODUCT.price}</p>
               <p className="shop-note shop-limit">Limit one per customer.</p>
 
