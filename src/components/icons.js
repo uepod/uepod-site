@@ -1,23 +1,43 @@
-/* Listen icons (Spotify, YouTube, Apple Podcasts, Substack). Each viewBox is
-   cropped to the glyph's own bounding box, so a glyph's rendered height is
-   exact whatever its shape. Width follows the glyph, so the flex gap is the
-   true gap between glyphs. */
-export const LISTEN_ICON_HEIGHT = 18;
+/* Listen icons (Spotify, YouTube, Apple Podcasts, Substack) on a shared
+   keyline grid, in the style of the Material / iOS icon grids.
 
-/* Per-icon optical sizes: YouTube is wide and Substack is heavy, so they
-   render smaller than the 18px Spotify and Apple glyphs. */
-export const YOUTUBE_ICON_HEIGHT = 15;
+   Every icon is an 18px-tall svg centered on the same line. Inside that box
+   each glyph gets the keyline shape its silhouette belongs to, so shapes with
+   different proportions carry about the same visual weight:
+
+     circle     18 x 18      Spotify
+     portrait   14.4 x 18    Apple Podcasts (organic, taller than wide)
+     square     16 x 16      Substack (ribbon, close to square)
+     landscape  18 x 14.4    YouTube (wide and short)
+
+   Keyline areas are about equal (Material: circle 20, square 18, 16x20 and
+   20x16 on a 24 grid, scaled by 0.9). YouTube is wider than the 5:4 landscape
+   keyline, so strict area matching would shrink it to ~13.5px, which reads
+   too small beside a circle. It is set to 15.5px (22px wide), a half pixel
+   over the keyline height. Each glyph is optically centered, not just
+   bounding-box centered: Apple's mass sits low (ink ~1.7px below its box
+   center), so it is lifted 1.5px until the ink centers of all four icons
+   agree within ~0.3px. Each viewBox is cropped to the glyph, so width follows
+   the glyph and the flex gap is the true gap between glyphs. */
+export const LISTEN_ICON_HEIGHT = 18;
+export const YOUTUBE_ICON_HEIGHT = 15.5;
 export const SUBSTACK_ICON_HEIGHT = 16;
 
-/* Every listen icon is an svg exactly LISTEN_ICON_HEIGHT tall. A glyph that
-   is smaller than that (YouTube 15, Substack 16) is centered inside the box by
-   padding its viewBox, so all four svgs sit on the same pixel grid and share
-   one center line. Shrinking the svg itself instead leaves a 1.5px offset
-   that rounds differently from the 18px icons and makes YouTube sit high. */
-const listenIcon = (d, [x, y, w, h], glyphHeight = LISTEN_ICON_HEIGHT) =>
+/* Negative is up. */
+export const APPLE_ICON_OFFSET_Y = -1.5;
+
+/* Padding the viewBox (rather than shrinking the svg) keeps all four svgs on
+   the same pixel grid and center line. */
+const listenIcon = (
+  d,
+  [x, y, w, h],
+  glyphHeight = LISTEN_ICON_HEIGHT,
+  offsetY = 0
+) =>
   function ListenIcon({ size = LISTEN_ICON_HEIGHT }) {
     const box = (h * LISTEN_ICON_HEIGHT) / glyphHeight;
-    const top = y - (box - h) / 2;
+    // offsetY is in CSS px at the default size, positive moves the glyph down.
+    const top = y - (box - h) / 2 - (offsetY * box) / LISTEN_ICON_HEIGHT;
     const scale = size / LISTEN_ICON_HEIGHT;
     return (
       <svg
@@ -25,7 +45,7 @@ const listenIcon = (d, [x, y, w, h], glyphHeight = LISTEN_ICON_HEIGHT) =>
         height={size}
         viewBox={`${x} ${top} ${w} ${box}`}
         fill="currentColor"
-        style={{ display: "block" }}
+        style={{ display: "block", overflow: "visible" }}
       >
         <path d={d} />
       </svg>
@@ -45,7 +65,9 @@ export const YouTubeIcon = listenIcon(
 
 export const AppleIcon = listenIcon(
   "M18.9 10.2c-.1-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.4-3.4zM16.7 3.8c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.7-.9 2.6.9.1 1.9-.5 2.5-1.2z",
-  [7.385, 1.1, 13.915, 17.006]
+  [7.385, 1.1, 13.915, 17.006],
+  LISTEN_ICON_HEIGHT,
+  APPLE_ICON_OFFSET_Y
 );
 
 export const SubstackIcon = listenIcon(
