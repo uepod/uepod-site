@@ -5,8 +5,13 @@
    Width follows the glyph, so the flex gap is the true gap between glyphs. */
 export const LISTEN_ICON_HEIGHT = 18;
 
-const listenIcon = (d, [x, y, w, h]) =>
-  function ListenIcon({ size = LISTEN_ICON_HEIGHT }) {
+/* Per-icon optical sizes: YouTube is wide and Substack is heavy, so they
+   render smaller than the 18px Spotify and Apple glyphs. */
+export const YOUTUBE_ICON_HEIGHT = 15;
+export const SUBSTACK_ICON_HEIGHT = 16;
+
+const listenIcon = (d, [x, y, w, h], height = LISTEN_ICON_HEIGHT) =>
+  function ListenIcon({ size = height }) {
     return (
       <svg
         width={(size * w) / h}
@@ -26,7 +31,8 @@ export const SpotifyIcon = listenIcon(
 
 export const YouTubeIcon = listenIcon(
   "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
-  [0, 3.545, 24, 16.91]
+  [0, 3.545, 24, 16.91],
+  YOUTUBE_ICON_HEIGHT
 );
 
 export const AppleIcon = listenIcon(
@@ -36,7 +42,8 @@ export const AppleIcon = listenIcon(
 
 export const SubstackIcon = listenIcon(
   "M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z",
-  [1.46, 0, 21.08, 24]
+  [1.46, 0, 21.08, 24],
+  SUBSTACK_ICON_HEIGHT
 );
 
 export const InstagramIcon = () => (

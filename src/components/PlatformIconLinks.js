@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { SpotifyIcon, YouTubeIcon, AppleIcon, SubstackIcon } from "./icons";
 
-/* Same icons, 18px size, resting grey, 14px gap and brand-color hover as the
+/* Same icons, sizes, resting grey, 12px glyph gap and brand-color hover as the
    homepage episode rows. Hover colors: Spotify, YouTube and Substack match
    the rest of the site; Apple Podcasts purple is #9933CC. */
 const PLATFORMS = {
@@ -21,6 +21,7 @@ function IconLink({ link, onLinkClick }) {
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
+      className="icon-hit"
       aria-label={`${link.label} (opens in a new tab)`}
       title={link.label}
       onClick={() => onLinkClick && onLinkClick(link)}
@@ -47,7 +48,7 @@ export default function PlatformIconLinks({ links, onLinkClick }) {
       className="episode-platform-icons"
       style={{
         display: "flex",
-        gap: "14px",
+        gap: "12px",
         marginTop: "16px",
         alignItems: "center",
       }}

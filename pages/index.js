@@ -319,12 +319,13 @@ function EpisodeCard({ ep, index }) {
         <div
           style={{
             display: "flex",
-            gap: "14px",
-            marginTop: "14px",
+            gap: "12px",
+            marginTop: "16px",
             alignItems: "center",
           }}
         >
           <HoverLink
+            className="icon-hit"
             href={ep.spotify}
             hoverColor="#1DB954"
             onClick={() => {
@@ -339,6 +340,7 @@ function EpisodeCard({ ep, index }) {
           </HoverLink>
 
           <HoverLink
+            className="icon-hit"
             href={ep.youtube}
             hoverColor="#FF0000"
             onClick={() => {
@@ -353,6 +355,7 @@ function EpisodeCard({ ep, index }) {
           </HoverLink>
 
           <HoverLink
+            className="icon-hit"
             href={ep.apple}
             hoverColor="#9933CC"
             onClick={() => {
@@ -368,6 +371,7 @@ function EpisodeCard({ ep, index }) {
 
           {ep.substack ? (
             <HoverLink
+              className="icon-hit"
               href={ep.substack}
               hoverColor="#FF6719"
               aria-label="Read on Substack"
@@ -1725,7 +1729,7 @@ export default function Home({ episodes, posts }) {
               <div
                 style={{
                   display: "flex",
-                  gap: "18px",
+                  gap: "16px",
                   alignItems: "center",
                 }}
               >
@@ -1745,6 +1749,8 @@ export default function Home({ episodes, posts }) {
                       key={key}
                       href={url}
                       hoverColor={hc}
+                      className="icon-hit"
+                      style={{ "--hit-x": "8px" }}
                       aria-label={label}
                       onClick={() =>
                         trackEvent(
