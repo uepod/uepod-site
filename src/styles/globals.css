@@ -1446,3 +1446,186 @@ a {
   }
 }
 
+
+/* ===== GUEST LOGOS: homepage carousel ===== */
+.guest-marquee-section {
+  /* 35px top puts the label 36px under the divider, like the other section
+     labels; 56px bottom mirrors the hero's 56px under the buttons. */
+  padding: 35px 40px 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.guest-marquee-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+
+.guest-marquee {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -40px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+}
+
+.guest-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: guest-marquee-scroll 55s linear infinite;
+  will-change: transform;
+}
+
+.guest-marquee:hover .guest-marquee-track {
+  animation-play-state: paused;
+}
+
+.guest-marquee-item {
+  flex: none;
+  height: var(--row-d);
+  padding-right: 76px;
+  display: flex;
+  align-items: center;
+}
+
+.guest-marquee-item a {
+  display: block;
+}
+
+.guest-marquee-item img {
+  display: block;
+  width: var(--dw);
+  height: var(--dh);
+}
+
+/* ===== GUEST LOGOS: shared hover (carousel, episode rows, everywhere) =====
+   One treatment for every guest logo: 0.85 at rest, 1 when its link is
+   hovered or keyboard-focused, 0.2s fade. Hover only applies on devices with
+   a real hover pointer, so taps on touch screens never leave it stuck on. */
+.guest-logo {
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .guest-logo {
+    opacity: 1;
+  }
+}
+
+a:focus-visible > .guest-logo {
+  opacity: 1;
+}
+
+@keyframes guest-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 768px) {
+  /* Mirror the hero's 32px bottom padding below the row on mobile. */
+  .guest-marquee-section {
+    padding-top: 35px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .guest-marquee {
+    margin: 0 -20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+  }
+
+  .guest-marquee-track {
+    animation-duration: 44s;
+  }
+
+  .guest-marquee-item {
+    height: var(--row-m);
+    padding-right: 48px;
+  }
+
+  .guest-marquee-item img {
+    width: var(--mw);
+    height: var(--mh);
+  }
+}
+
+/* Reduced motion: a static row you can swipe, with a fade hinting at more. */
+@media (prefers-reduced-motion: reduce) {
+  .guest-marquee-track {
+    animation: none !important;
+    padding-left: 40px;
+  }
+
+  .guest-marquee-track [aria-hidden="true"] {
+    display: none;
+  }
+
+  .guest-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 40px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 120px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 120px), transparent 100%);
+  }
+
+  .guest-marquee::-webkit-scrollbar {
+    display: none;
+  }
+
+  .guest-marquee-item {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+  .guest-marquee-track {
+    padding-left: 20px;
+  }
+
+  .guest-marquee {
+    scroll-padding-left: 20px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent 100%);
+  }
+}
+
+/* ===== GUEST LOGOS: episode rows ===== */
+.episode-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 190px;
+  height: 88px;
+  margin-top: 2px;
+}
+
+.episode-logo img,
+.episode-logo-inline img {
+  display: block;
+}
+
+.episode-logo-inline {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .episode-logo {
+    display: none !important;
+  }
+
+  .episode-logo-inline {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    margin-bottom: 12px;
+  }
+
+  .episode-logo-inline img {
+    width: var(--mw);
+    height: var(--mh);
+  }
+}
+

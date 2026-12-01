@@ -9,6 +9,9 @@ import { trackListenClick } from "../src/lib/listenTracking";
 import { SHOW_URLS, podcastSeriesJsonLdScript } from "../src/lib/site";
 import { spaceGrotesk } from "../src/fonts";
 import TopLink from "../src/components/TopLink";
+import GuestMarquee from "../src/components/GuestMarquee";
+import EpisodeLogo from "../src/components/EpisodeLogo";
+import { guestLogo } from "../src/lib/guestLogos";
 
 const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "Space Grotesk About Fallback", sans-serif`;
 
@@ -196,8 +199,19 @@ function HoverLink({
 }
 
 /* ===== EPISODE CARD ===== */
+function RowLogo({ ep, inline }) {
+  return (
+    <EpisodeLogo
+      slug={ep.slug}
+      className={inline ? "episode-logo-inline" : "episode-logo"}
+      href={`/episodes/${ep.slug}`}
+    />
+  );
+}
+
 function EpisodeCard({ ep, index }) {
   const [brandHovered, setBrandHovered] = useState(false);
+  const hasLogo = Boolean(guestLogo(ep.slug));
 
   return (
     <div
@@ -206,7 +220,7 @@ function EpisodeCard({ ep, index }) {
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         display: "grid",
-        gridTemplateColumns: "64px 1fr auto",
+        gridTemplateColumns: hasLogo ? "64px 190px 1fr auto" : "64px 1fr auto",
         gap: "20px",
         alignItems: "start",
         opacity: 0,
@@ -227,8 +241,12 @@ function EpisodeCard({ ep, index }) {
         {formatEpisodeNumber(ep.id)}
       </div>
 
+      {/* Guest brand logo */}
+      <RowLogo ep={ep} />
+
       {/* Main content */}
       <div>
+        <RowLogo ep={ep} inline />
         {ep.category ? (
           <a
             className="category-label"
@@ -1089,6 +1107,9 @@ export default function Home({ episodes, posts }) {
                   />
                 </div>
               </div>
+
+              {/* Guest brand logos */}
+              <GuestMarquee />
 
               {/* Latest episodes preview */}
               <div
