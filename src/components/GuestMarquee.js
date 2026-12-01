@@ -22,6 +22,7 @@ function Item({ logo, hidden }) {
     <div className="guest-marquee-item" aria-hidden={hidden ? "true" : undefined}>
       <a href={`/episodes/${logo.slug}`} tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : logo.brand}>
         <img
+          className="guest-logo"
           src={logo.src}
           alt={hidden ? "" : logo.brand}
           width={d.width}

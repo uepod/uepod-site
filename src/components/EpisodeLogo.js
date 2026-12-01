@@ -1,8 +1,8 @@
 import { guestLogo, logoSize } from "../lib/guestLogos";
 
 // Guest brand logo for an episode, in white. Desktop size is the normalized
-// logo (width capped); mobile is 80% of that, capped to a 56px-tall slot.
-export function episodeLogoSizes(logo, maxWidth = 168) {
+// logo (width capped at 190); mobile is 80% of that, capped to a 56px-tall slot.
+export function episodeLogoSizes(logo, maxWidth = 190) {
   const d = logoSize(logo, 1, maxWidth);
   let m = logoSize(logo, 0.8, 150);
   if (m.height > 56) m = { width: Math.round((m.width * 56) / m.height), height: 56 };
@@ -15,6 +15,7 @@ export default function EpisodeLogo({ slug, className, href, maxWidth }) {
   const { d, m } = episodeLogoSizes(logo, maxWidth);
   const img = (
     <img
+      className="guest-logo"
       src={logo.src}
       alt=""
       width={d.width}

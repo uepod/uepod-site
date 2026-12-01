@@ -220,7 +220,7 @@ function EpisodeCard({ ep, index }) {
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         display: "grid",
-        gridTemplateColumns: hasLogo ? "64px 168px 1fr auto" : "64px 1fr auto",
+        gridTemplateColumns: hasLogo ? "64px 190px 1fr auto" : "64px 1fr auto",
         gap: "20px",
         alignItems: "start",
         opacity: 0,

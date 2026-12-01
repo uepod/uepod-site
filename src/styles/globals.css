@@ -1497,12 +1497,24 @@ a {
   display: block;
   width: var(--dw);
   height: var(--dh);
+}
+
+/* ===== GUEST LOGOS: shared hover (carousel, episode rows, everywhere) =====
+   One treatment for every guest logo: 0.85 at rest, 1 when its link is
+   hovered or keyboard-focused, 0.2s fade. Hover only applies on devices with
+   a real hover pointer, so taps on touch screens never leave it stuck on. */
+.guest-logo {
   opacity: 0.85;
   transition: opacity 0.2s;
 }
 
-.guest-marquee-item a:hover img,
-.guest-marquee-item a:focus-visible img {
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .guest-logo {
+    opacity: 1;
+  }
+}
+
+a:focus-visible > .guest-logo {
   opacity: 1;
 }
 
@@ -1585,7 +1597,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 168px;
+  width: 190px;
   height: 88px;
   margin-top: 2px;
 }
@@ -1593,7 +1605,6 @@ a {
 .episode-logo img,
 .episode-logo-inline img {
   display: block;
-  opacity: 0.9;
 }
 
 .episode-logo-inline {

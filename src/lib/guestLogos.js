@@ -1,6 +1,6 @@
 // Guest brand logos: white mono SVGs in /public/logos/guests/<slug>.svg.
 // Sizes (px at 1x, row size) are optically normalized by visual weight: bounding
-// area scaled by ink coverage, with a bump for thin strokes, capped to 168x76.
+// area scaled by ink coverage, with a bump for thin strokes, capped to 190x76.
 // Sources are in data/guest-logos-manifest.csv,
 // which also records each logo's source and whether it is official vector or traced.
 // Generated from the uepod-logos pipeline; edit the manifest, not by hand.
@@ -41,8 +41,8 @@ export const GUEST_LOGOS = {
   },
   "running-wylder-katie-douglas": {
     "brand": "Running Wylder",
-    "w": 168,
-    "h": 25.1
+    "w": 190,
+    "h": 28.4
   },
   "shelf-stable-what-happened-to-jones-soda": {
     "brand": "Shelf Stable",
@@ -81,23 +81,23 @@ export const GUEST_LOGOS = {
   },
   "yardsale-cristina-ashbaugh": {
     "brand": "Yardsale",
-    "w": 114.8,
-    "h": 44.6
+    "w": 124.0,
+    "h": 48.1
   },
   "rite-of-way-alex-brands": {
     "brand": "Rite of Way",
-    "w": 149.9,
-    "h": 40.4
+    "w": 164.9,
+    "h": 44.5
   },
   "great-circle-ventures-jacob-afriat": {
     "brand": "Great Circle Ventures",
-    "w": 150.8,
-    "h": 31.8
+    "w": 165.9,
+    "h": 35.0
   },
   "springdale-ventures-dan-graham-mollye-santulli": {
     "brand": "Springdale Ventures",
-    "w": 168,
-    "h": 29.8
+    "w": 190,
+    "h": 33.7
   },
   "alexandra-spitz-new-mom-school": {
     "brand": "New Mom School",
@@ -126,8 +126,8 @@ export const GUEST_LOGOS = {
   },
   "brightland-aishwarya-iyer": {
     "brand": "Brightland",
-    "w": 168,
-    "h": 13.4
+    "w": 190,
+    "h": 15.1
   },
   "mahsa-chai-mahsa-darabi": {
     "brand": "Mahsa Chai",
@@ -141,8 +141,8 @@ export const GUEST_LOGOS = {
   },
   "terra-kaffe-sahand-dilmaghani": {
     "brand": "Terra Kaffe",
-    "w": 160.7,
-    "h": 34.4
+    "w": 176.8,
+    "h": 37.8
   },
   "jamies-farm-jamie-kim": {
     "brand": "Jamie's Farm",
@@ -166,13 +166,13 @@ export const GUEST_LOGOS = {
   },
   "noon-jane-wong": {
     "brand": "NOON",
-    "w": 168,
-    "h": 19.6
+    "w": 173.7,
+    "h": 20.2
   },
   "gato-dates-gabriella-labi-tonya-reznikovich": {
     "brand": "Gato Dates",
-    "w": 117.8,
-    "h": 34.6
+    "w": 134.7,
+    "h": 39.5
   },
   "courier-matt-sims": {
     "brand": "Courier",
@@ -186,8 +186,8 @@ export const GUEST_LOGOS = {
   },
   "cpgd-zoya-virani": {
     "brand": "CPGD",
-    "w": 56.1,
-    "h": 56.1
+    "w": 72.8,
+    "h": 74.3
   },
   "lasso-clarke-pennington": {
     "brand": "Lasso",
@@ -201,8 +201,8 @@ export const GUEST_LOGOS = {
   },
   "seremoni-saif-khawaja": {
     "brand": "Seremoni",
-    "w": 168,
-    "h": 23.9
+    "w": 190,
+    "h": 27.0
   },
   "fjord-gabe-turner": {
     "brand": "Fjord",
@@ -221,8 +221,8 @@ export const GUEST_LOGOS = {
   },
   "sway-julia-marsh": {
     "brand": "Sway",
-    "w": 118.8,
-    "h": 36.3
+    "w": 136.6,
+    "h": 41.7
   },
   "madre-shay-carrillo": {
     "brand": "MADRE",
@@ -261,13 +261,13 @@ export const GUEST_LOGOS = {
   },
   "muttville-sherri-franklin": {
     "brand": "Muttville",
-    "w": 164.7,
-    "h": 20.4
+    "w": 181.1,
+    "h": 22.5
   },
   "kelly-bennett": {
     "brand": "Kelly Bennett",
-    "w": 168,
-    "h": 25.0
+    "w": 190,
+    "h": 28.2
   },
   "pickle-brian-mcmahon": {
     "brand": "Pickle",
@@ -301,13 +301,13 @@ export const GUEST_LOGOS = {
   },
   "erstwhile-jared-klusner": {
     "brand": "Erstwhile",
-    "w": 168,
-    "h": 17.3
+    "w": 190,
+    "h": 19.5
   },
   "one-trick-pony-lucy-dana": {
     "brand": "One Trick Pony",
-    "w": 71.4,
-    "h": 70.0
+    "w": 77.2,
+    "h": 75.7
   },
   "gob-lauryn-menard": {
     "brand": "GOB",
@@ -321,8 +321,8 @@ export const GUEST_LOGOS = {
   },
   "weast-coast-games-dan-cassaro-dan-christofferson-meg-yahashi": {
     "brand": "Young Jerks / Weastcoast",
-    "w": 168,
-    "h": 19.6
+    "w": 174.5,
+    "h": 20.3
   },
   "nymzo-elliott-walker-tim-hucklesby": {
     "brand": "Nymzo",
@@ -331,8 +331,8 @@ export const GUEST_LOGOS = {
   },
   "stonemaier-games-jamey-stegmaier": {
     "brand": "Stonemaier Games",
-    "w": 141.8,
-    "h": 43.0
+    "w": 163.0,
+    "h": 49.4
   },
   "almond-surfboards-dave-allee": {
     "brand": "Almond Surfboards",
@@ -346,8 +346,8 @@ export const GUEST_LOGOS = {
   },
   "currently-running-nash-howe": {
     "brand": "Currently Running",
-    "w": 73.0,
-    "h": 76
+    "w": 80.6,
+    "h": 84
   },
   "rotten-michael-fisher": {
     "brand": "Rotten",
@@ -361,8 +361,8 @@ export const GUEST_LOGOS = {
   },
   "pf-candle-co-kristen-pumphrey-thomas-neuberger": {
     "brand": "PF Candle Co",
-    "w": 168,
-    "h": 15.8
+    "w": 190,
+    "h": 17.9
   },
   "spring-mulberry-kathryn-shah": {
     "brand": "Spring & Mulberry",
