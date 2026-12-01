@@ -1,8 +1,7 @@
-/* Listen icons (Spotify, YouTube, Apple Podcasts, Substack) share one glyph
-   height. Each viewBox is cropped to the glyph's own bounding box, so the
-   rendered glyph is exactly `size` px tall whatever the icon's shape (YouTube
-   is wide and short, the Apple Podcasts mark sits off-centre in a 24 box).
-   Width follows the glyph, so the flex gap is the true gap between glyphs. */
+/* Listen icons (Spotify, YouTube, Apple Podcasts, Substack). Each viewBox is
+   cropped to the glyph's own bounding box, so a glyph's rendered height is
+   exact whatever its shape. Width follows the glyph, so the flex gap is the
+   true gap between glyphs. */
 export const LISTEN_ICON_HEIGHT = 18;
 
 /* Per-icon optical sizes: YouTube is wide and Substack is heavy, so they
@@ -10,14 +9,23 @@ export const LISTEN_ICON_HEIGHT = 18;
 export const YOUTUBE_ICON_HEIGHT = 15;
 export const SUBSTACK_ICON_HEIGHT = 16;
 
-const listenIcon = (d, [x, y, w, h], height = LISTEN_ICON_HEIGHT) =>
-  function ListenIcon({ size = height }) {
+/* Every listen icon is an svg exactly LISTEN_ICON_HEIGHT tall. A glyph that
+   is smaller than that (YouTube 15, Substack 16) is centered inside the box by
+   padding its viewBox, so all four svgs sit on the same pixel grid and share
+   one center line. Shrinking the svg itself instead leaves a 1.5px offset
+   that rounds differently from the 18px icons and makes YouTube sit high. */
+const listenIcon = (d, [x, y, w, h], glyphHeight = LISTEN_ICON_HEIGHT) =>
+  function ListenIcon({ size = LISTEN_ICON_HEIGHT }) {
+    const box = (h * LISTEN_ICON_HEIGHT) / glyphHeight;
+    const top = y - (box - h) / 2;
+    const scale = size / LISTEN_ICON_HEIGHT;
     return (
       <svg
-        width={(size * w) / h}
+        width={(glyphHeight * w * scale) / h}
         height={size}
-        viewBox={`${x} ${y} ${w} ${h}`}
+        viewBox={`${x} ${top} ${w} ${box}`}
         fill="currentColor"
+        style={{ display: "block" }}
       >
         <path d={d} />
       </svg>
