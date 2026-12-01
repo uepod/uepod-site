@@ -390,6 +390,7 @@ export const GUEST_LOGOS = {
 // Almond Surfboards leads so Brightland is not the first logo to fade out (Josh).
 export const MARQUEE_SLUGS = [
   "gob-lauryn-menard",
+  "sourmilk-kiki-couchman-elan-halpern",
   "almond-surfboards-dave-allee",
   "brightland-aishwarya-iyer",
   "light-joe-hollier",
