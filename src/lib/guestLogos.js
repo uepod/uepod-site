@@ -402,6 +402,7 @@ export const MARQUEE_SLUGS = [
   "pf-candle-co-kristen-pumphrey-thomas-neuberger",
   "felt-fat-nate-mell",
   "matic-robots-mehul-nariyawala",
+  "great-circle-ventures-jacob-afriat",
   "alecs-ice-cream-alec-jaffe",
   "springdale-ventures-dan-graham-mollye-santulli",
   "loftie-matt-hassett",
