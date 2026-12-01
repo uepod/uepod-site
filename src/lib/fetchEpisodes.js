@@ -21,6 +21,7 @@ const {
 const { RSS_URL, SHOW_URLS } = require("./site");
 
 // Fallback URLs when no per-episode link is available
+const { substackUrlFor } = require("./substackLinks");
 const SPOTIFY_SHOW = SHOW_URLS.spotify;
 const APPLE_SHOW = SHOW_URLS.apple;
 const YOUTUBE_CHANNEL = SHOW_URLS.youtube;
@@ -160,6 +161,7 @@ function toPublicEpisode(episode) {
     spotify: episode.spotify,
     apple: episode.apple,
     youtube: episode.youtube,
+    substack: substackUrlFor(episode.slug),
     website: episode.website,
     image: episode.image,
   };
@@ -338,6 +340,7 @@ async function actuallyLoad() {
         spotify: override?.spotify || SPOTIFY_SHOW,
         apple: override?.apple || APPLE_SHOW,
         youtube: override?.youtube || YOUTUBE_CHANNEL,
+        substack: substackUrlFor(slug),
         website: override?.website || null,
         linkedin,
         image: resolveEpisodeImage(item, showImage),

@@ -33,7 +33,7 @@ const SOCIAL_LINKS = {
   },
   apple: {
     url: SHOW_URLS.apple,
-    hc: "#9B59B6",
+    hc: "#9933CC",
     icon: AppleIcon,
   },
   instagram: {

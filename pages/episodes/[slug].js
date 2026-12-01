@@ -5,6 +5,7 @@ import { fetchEpisodeDirectory } from "../../src/lib/fetchEpisodes";
 import { loadRelatedSources } from "../../src/lib/relatedSources";
 import {
   listenOptions,
+  episodeIconLinks,
   normalizeWebsite,
   websiteLabel,
   formatEpisodeNumber,
@@ -24,6 +25,8 @@ import { categoryPath } from "../../src/lib/categories";
 import { withFrom } from "../../src/lib/fromLink";
 import BackLink from "../../src/components/BackLink";
 import { trackListenClick } from "../../src/lib/listenTracking";
+import { substackUrlFor } from "../../src/lib/substackLinks";
+import PlatformIconLinks from "../../src/components/PlatformIconLinks";
 import { descriptionBlocksForPage } from "../../src/lib/sponsorRead";
 
 const REVALIDATE_SECONDS = 900;
@@ -396,6 +399,17 @@ export default function EpisodePage({ episode, related, terms = [] }) {
               </div>
             ) : null}
 
+            <PlatformIconLinks
+              links={episodeIconLinks(episode)}
+              onLinkClick={(link) => {
+                trackEvent("episode_platform_click", {
+                  platform: link.key === "apple" ? "apple_podcasts" : link.key,
+                  episode_name: episode.brand,
+                });
+                trackListenClick(link.key, episode.slug);
+              }}
+            />
+
             {topicTags.length ? (
               <p className="episode-terms">
                 <span className="episode-terms-label">Topics</span>
@@ -527,7 +541,9 @@ export async function getStaticProps({ params }) {
 
   return {
     props: {
-      episode: JSON.parse(JSON.stringify(episode)),
+      episode: JSON.parse(
+        JSON.stringify({ ...episode, substack: substackUrlFor(episode.slug) })
+      ),
       related: JSON.parse(JSON.stringify(related)),
       terms: termsForEpisode(episode.slug),
     },
