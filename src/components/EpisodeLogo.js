@@ -1,11 +1,11 @@
 import { guestLogo, logoSize } from "../lib/guestLogos";
 
 // Guest brand logo for an episode, in white. Desktop size is the normalized
-// logo (width capped); mobile is 80% of that, capped to a 48px-tall slot.
+// logo (width capped); mobile is 80% of that, capped to a 56px-tall slot.
 export function episodeLogoSizes(logo, maxWidth = 168) {
   const d = logoSize(logo, 1, maxWidth);
   let m = logoSize(logo, 0.8, 150);
-  if (m.height > 48) m = { width: Math.round((m.width * 48) / m.height), height: 48 };
+  if (m.height > 56) m = { width: Math.round((m.width * 56) / m.height), height: 56 };
   return { d, m };
 }
 

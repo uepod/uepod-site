@@ -1,5 +1,5 @@
 
-<svg width="127.51" height="100.00" viewBox="308.475 69.681 246.456 193.287" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><mask id="uem" maskUnits="userSpaceOnUse" x="-25" y="-185" width="870" height="705"><rect x="-25" y="-185" width="870" height="705" fill="#000"/><g fill="#fff" color="#fff">
+<svg width="805.86" height="100.00" viewBox="308.481 69.699 254.478 31.578" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><mask id="uem" maskUnits="userSpaceOnUse" x="24" y="28" width="822" height="114"><rect x="24" y="28" width="822" height="114" fill="#000"/><g fill="#fff" color="#fff">
 <defs>
 <g>
 <g id="glyph-0-0">
@@ -567,4 +567,4 @@
 <path fill-rule="nonzero" fill="#000" fill-opacity="1" stroke-width="0.426" stroke-linecap="butt" stroke-linejoin="miter" stroke="#fff" stroke-opacity="1" stroke-miterlimit="4" d="M -0.0009875 0.0015375 C 0.811513 0.857006 0.807606 0.876537 1.444325 1.185131 C 1.877919 1.392162 2.569325 1.544506 2.854481 1.532787 " transform="matrix(1, 0, 0, -1, 394.0713, 189.0406)"/>
 <path fill-rule="nonzero" fill="#000" fill-opacity="1" stroke-width="0.426" stroke-linecap="butt" stroke-linejoin="miter" stroke="#fff" stroke-opacity="1" stroke-miterlimit="4" d="M -0.00020625 -0.00076875 C -0.00020625 -0.00076875 0.406044 0.483606 0.812294 0.7297 C 1.109169 0.909388 1.866981 1.038294 2.050575 1.007044 " transform="matrix(1, 0, 0, -1, 394.8088, 192.6047)"/>
 <path fill="none" stroke-width="1.141" stroke-linecap="butt" stroke-linejoin="miter" stroke="#fff" stroke-opacity="1" stroke-miterlimit="4" d="M 0.0005125 0.00086875 L 2.58645 0.86415 L 5.066919 1.618056 L 7.977075 2.157119 L 10.781762 2.590713 L 13.906762 2.80165 L 16.922387 2.80165 L 19.723169 2.477431 L 21.125512 2.157119 L 23.176294 1.618056 " transform="matrix(1, 0, 0, -1, 419.6948, 189.0829)"/>
-</g></mask></defs><rect x="-25" y="-185" width="870" height="705" fill="#fff" mask="url(#uem)"/></svg>
+</g></mask></defs><rect x="24" y="28" width="822" height="114" fill="#fff" mask="url(#uem)"/></svg>

@@ -1,13 +1,18 @@
 import { MARQUEE_BOOST, MARQUEE_SLUGS, guestLogo, logoSize } from "../lib/guestLogos";
 
 // Desktop and mobile logo scales match the approved mockup.
-const DESKTOP = { scale: 1.15, maxWidth: 190 };
-const MOBILE = { scale: 0.66 * 1.15, maxWidth: 120 };
+const DESKTOP = { scale: 1.15, maxWidth: 190, maxHeight: 72 };
+const MOBILE = { scale: 0.66 * 1.15, maxWidth: 120, maxHeight: 48 };
+
+function capHeight(size, maxHeight) {
+  if (size.height <= maxHeight) return size;
+  return { width: Math.round((size.width * maxHeight) / size.height), height: maxHeight };
+}
 
 function sizes(logo) {
   const boost = MARQUEE_BOOST[logo.slug] || 1;
-  const d = logoSize(logo, DESKTOP.scale * boost, DESKTOP.maxWidth * boost);
-  const m = logoSize(logo, MOBILE.scale * boost, MOBILE.maxWidth * boost);
+  const d = capHeight(logoSize(logo, DESKTOP.scale * boost, DESKTOP.maxWidth * boost), DESKTOP.maxHeight);
+  const m = capHeight(logoSize(logo, MOBILE.scale * boost, MOBILE.maxWidth * boost), MOBILE.maxHeight);
   return { d, m };
 }
 

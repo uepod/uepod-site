@@ -1608,7 +1608,7 @@ a {
   .episode-logo-inline {
     display: flex;
     align-items: center;
-    height: 48px;
+    height: 56px;
     margin-bottom: 12px;
   }
 
@@ -1618,25 +1618,3 @@ a {
   }
 }
 
-/* ===== GUEST LOGOS: episode page header ===== */
-.episode-page-logo {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.episode-page-logo img {
-  display: block;
-  opacity: 0.9;
-}
-
-@media (max-width: 768px) {
-  .episode-page-logo {
-    margin-bottom: 16px;
-  }
-
-  .episode-page-logo img {
-    width: var(--mw);
-    height: var(--mh);
-  }
-}

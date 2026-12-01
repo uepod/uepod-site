@@ -1,5 +1,7 @@
 // Guest brand logos: white mono SVGs in /public/logos/guests/<slug>.svg.
-// Sizes are optically normalized (px at 1x) from data/guest-logos-manifest.csv,
+// Sizes (px at 1x, row size) are optically normalized by visual weight: bounding
+// area scaled by ink coverage, with a bump for thin strokes, capped to 168x76.
+// Sources are in data/guest-logos-manifest.csv,
 // which also records each logo's source and whether it is official vector or traced.
 // Generated from the uepod-logos pipeline; edit the manifest, not by hand.
 // Exception: "9 Mini Interviews" has no single guest brand, so it uses the
@@ -8,379 +10,379 @@
 export const GUEST_LOGOS = {
   "9-mini-interviews": {
     "brand": "Unit Economics",
-    "w": 64.3,
-    "h": 64,
+    "w": 72.1,
+    "h": 72.1,
     "src": "/logos/guests/unit-economics-globe.svg"
   },
   "maple-craft-foods-dave-ackert": {
     "brand": "Maple Craft Foods",
-    "w": 62.0,
-    "h": 64.0
+    "w": 64.4,
+    "h": 66.6
   },
   "wa-chaa-anmao-sun": {
     "brand": "Wa-Chaa!",
-    "w": 117.8,
-    "h": 38.7
+    "w": 105.4,
+    "h": 34.7
   },
   "ohme-han-yue": {
     "brand": "OHME!",
-    "w": 117.5,
-    "h": 38.5
+    "w": 106.4,
+    "h": 34.8
   },
   "orita-mike-gutirrez": {
     "brand": "Orita",
-    "w": 51.0,
-    "h": 64.0
+    "w": 120.4,
+    "h": 26.2
   },
   "fora-evan-frank": {
     "brand": "Fora",
-    "w": 111.4,
-    "h": 34.1
+    "w": 126.9,
+    "h": 38.9
   },
   "running-wylder-katie-douglas": {
     "brand": "Running Wylder",
-    "w": 154.8,
-    "h": 23.2
+    "w": 168,
+    "h": 25.1
   },
   "shelf-stable-what-happened-to-jones-soda": {
-    "brand": "What Happened to Jones Soda?",
-    "w": 164.0,
-    "h": 30.3
+    "brand": "Shelf Stable",
+    "w": 53.2,
+    "h": 59.2
   },
   "pangram-max-spero": {
     "brand": "Pangram",
-    "w": 138.2,
-    "h": 28.4
+    "w": 154.6,
+    "h": 31.8
   },
   "primis-imports-damian-primis": {
     "brand": "Primis Imports",
-    "w": 53.2,
-    "h": 64.0
+    "w": 85.1,
+    "h": 44.2
   },
   "miracle-mama-whitney-rowell": {
     "brand": "Miracle Mama",
-    "w": 104.4,
-    "h": 42.6
+    "w": 96.5,
+    "h": 39.4
   },
   "mikeys-pies-mikey-deegan": {
     "brand": "Mikey's Pies",
-    "w": 103.2,
-    "h": 49.0
+    "w": 81.3,
+    "h": 38.7
   },
   "tofugo-caroline-dai": {
     "brand": "TofuGo",
-    "w": 105.7,
-    "h": 48.5
+    "w": 82.7,
+    "h": 38.1
   },
   "matic-robots-mehul-nariyawala": {
     "brand": "Matic Robots",
-    "w": 131.1,
-    "h": 37.7
+    "w": 105.5,
+    "h": 30.3
   },
   "yardsale-cristina-ashbaugh": {
     "brand": "Yardsale",
-    "w": 93.9,
-    "h": 36.9
+    "w": 114.8,
+    "h": 44.6
   },
   "rite-of-way-alex-brands": {
     "brand": "Rite of Way",
-    "w": 111.7,
-    "h": 30.1
+    "w": 149.9,
+    "h": 40.4
   },
   "great-circle-ventures-jacob-afriat": {
     "brand": "Great Circle Ventures",
-    "w": 135.7,
-    "h": 28.5
+    "w": 150.8,
+    "h": 31.8
   },
   "springdale-ventures-dan-graham-mollye-santulli": {
     "brand": "Springdale Ventures",
-    "w": 141.2,
-    "h": 25.0
+    "w": 168,
+    "h": 29.8
   },
   "alexandra-spitz-new-mom-school": {
     "brand": "New Mom School",
-    "w": 68.5,
-    "h": 56.7
+    "w": 85.0,
+    "h": 70.4
   },
   "joy-supply-lindsay-leopold": {
     "brand": "Joy Supply",
-    "w": 78.3,
-    "h": 55.2
+    "w": 75.0,
+    "h": 53.1
   },
   "caro-caroline-mckay": {
     "brand": "Caro",
-    "w": 60.5,
-    "h": 64.0
+    "w": 66.0,
+    "h": 70.2
   },
   "noshi-for-kids-tomo-delaney": {
     "brand": "Noshi for Kids",
-    "w": 74.6,
-    "h": 58.0
+    "w": 71.4,
+    "h": 55.7
   },
   "biche-alexandra-pauly": {
     "brand": "Biche",
-    "w": 128.0,
-    "h": 31.4
+    "w": 135.5,
+    "h": 33.3
   },
   "brightland-aishwarya-iyer": {
     "brand": "Brightland",
-    "w": 190.0,
-    "h": 15.1
+    "w": 168,
+    "h": 13.4
   },
   "mahsa-chai-mahsa-darabi": {
     "brand": "Mahsa Chai",
-    "w": 111.0,
-    "h": 35.4
+    "w": 121.1,
+    "h": 38.7
   },
   "betty-jos-erin-forden-maddie-nehlen": {
     "brand": "Betty Jo's",
-    "w": 114.0,
-    "h": 34.8
+    "w": 153.1,
+    "h": 46.9
   },
   "terra-kaffe-sahand-dilmaghani": {
     "brand": "Terra Kaffe",
-    "w": 129.0,
-    "h": 27.6
+    "w": 160.7,
+    "h": 34.4
   },
   "jamies-farm-jamie-kim": {
     "brand": "Jamie's Farm",
-    "w": 81.9,
-    "h": 53.1
+    "w": 78.1,
+    "h": 50.7
   },
   "pistakio-francine-voit-nicola-buffo": {
     "brand": "Pistakio",
-    "w": 131.8,
-    "h": 35.1
+    "w": 115.8,
+    "h": 30.9
   },
   "rip-cold-brew-brendan-flannery": {
     "brand": "RIP Cold Brew",
-    "w": 126.3,
-    "h": 36.9
+    "w": 109.7,
+    "h": 32.1
   },
   "yuzuco-basil-beshkov": {
     "brand": "YUZUCO",
-    "w": 143.5,
-    "h": 30.4
+    "w": 136.3,
+    "h": 28.9
   },
   "noon-jane-wong": {
     "brand": "NOON",
-    "w": 190.0,
-    "h": 22.1
+    "w": 168,
+    "h": 19.6
   },
   "gato-dates-gabriella-labi-tonya-reznikovich": {
     "brand": "Gato Dates",
-    "w": 51.1,
-    "h": 64.0
+    "w": 60.3,
+    "h": 76
   },
   "courier-matt-sims": {
     "brand": "Courier",
-    "w": 146.5,
-    "h": 31.4
+    "w": 129.9,
+    "h": 27.8
   },
   "esspo-katharine-leitch": {
     "brand": "Esspo",
-    "w": 156.0,
-    "h": 33.9
+    "w": 120.4,
+    "h": 26.2
   },
   "cpgd-zoya-virani": {
     "brand": "CPGD",
-    "w": 130.4,
-    "h": 34.7
+    "w": 117.6,
+    "h": 31.4
   },
   "lasso-clarke-pennington": {
     "brand": "Lasso",
-    "w": 125.5,
-    "h": 36.9
+    "w": 110.1,
+    "h": 32.4
   },
   "yes-apples-tenley-fitzgerald": {
     "brand": "Yes! Apples",
-    "w": 95.6,
-    "h": 41.8
+    "w": 101.8,
+    "h": 44.6
   },
   "seremoni-saif-khawaja": {
     "brand": "Seremoni",
-    "w": 168.7,
-    "h": 24.0
+    "w": 168,
+    "h": 23.9
   },
   "fjord-gabe-turner": {
     "brand": "Fjord",
-    "w": 135.4,
-    "h": 36.3
+    "w": 109.6,
+    "h": 29.4
   },
   "honey-dept-noah-phillips": {
     "brand": "Honey Dept.",
-    "w": 138.0,
-    "h": 32.6
+    "w": 125.4,
+    "h": 29.7
   },
   "something-sweet-brittney-cook": {
     "brand": "Something Sweet",
-    "w": 108.5,
-    "h": 36.7
+    "w": 116.2,
+    "h": 39.3
   },
   "sway-julia-marsh": {
     "brand": "Sway",
-    "w": 116.3,
-    "h": 35.5
+    "w": 118.8,
+    "h": 36.3
   },
   "madre-shay-carrillo": {
     "brand": "MADRE",
-    "w": 170.4,
-    "h": 32.0
+    "w": 129.5,
+    "h": 24.3
   },
   "laurels-coffee-isabel-washington": {
     "brand": "Laurel's Coffee",
-    "w": 140.8,
-    "h": 33.9
+    "w": 118.7,
+    "h": 28.6
   },
   "loftie-matt-hassett": {
     "brand": "Loftie",
-    "w": 117.6,
-    "h": 34.3
+    "w": 123.8,
+    "h": 36.2
   },
   "lotties-meats-chelsey-cassie-maschhoff": {
     "brand": "Lottie's Meats",
-    "w": 111.8,
-    "h": 38.5
+    "w": 107.9,
+    "h": 37.2
   },
   "bytem-jack-davis-jacob-tubis": {
     "brand": "Byte'm",
-    "w": 157.4,
-    "h": 32.6
+    "w": 123.4,
+    "h": 25.5
   },
   "armada-seamus-meniahane": {
     "brand": "Armada",
-    "w": 122.5,
-    "h": 31.7
+    "w": 136.0,
+    "h": 35.2
   },
   "lil-tuffy": {
     "brand": "Lil Tuffy",
-    "w": 61.2,
-    "h": 61.0
+    "w": 76.0,
+    "h": 76
   },
   "muttville-sherri-franklin": {
     "brand": "Muttville",
-    "w": 67.4,
-    "h": 52.9
+    "w": 164.7,
+    "h": 20.4
   },
   "kelly-bennett": {
     "brand": "Kelly Bennett",
-    "w": 156.7,
-    "h": 23.3
+    "w": 168,
+    "h": 25.0
   },
   "pickle-brian-mcmahon": {
     "brand": "Pickle",
-    "w": 116.8,
-    "h": 35.8
+    "w": 117.2,
+    "h": 35.9
   },
   "hiya-adam-gillman": {
     "brand": "Hiya",
     "w": 90.3,
-    "h": 46.4
+    "h": 46.5
   },
   "sourmilk-kiki-couchman-elan-halpern": {
     "brand": "Sourmilk",
-    "w": 125.5,
-    "h": 35.0
+    "w": 118.2,
+    "h": 33.0
   },
   "light-joe-hollier": {
     "brand": "Light",
-    "w": 88.2,
-    "h": 42.7
+    "w": 101.9,
+    "h": 49.3
   },
   "hotel-ceramics-sara-victorio": {
     "brand": "Hotel Ceramics",
-    "w": 126.0,
-    "h": 37.7
+    "w": 106.8,
+    "h": 32.0
   },
   "felt-fat-nate-mell": {
     "brand": "Felt + Fat",
-    "w": 130.4,
-    "h": 28.7
+    "w": 152.0,
+    "h": 33.4
   },
   "erstwhile-jared-klusner": {
     "brand": "Erstwhile",
-    "w": 182.7,
-    "h": 18.8
+    "w": 168,
+    "h": 17.3
   },
   "one-trick-pony-lucy-dana": {
     "brand": "One Trick Pony",
-    "w": 62.1,
-    "h": 60.8
+    "w": 71.4,
+    "h": 70.0
   },
   "gob-lauryn-menard": {
     "brand": "GOB",
-    "w": 97.8,
-    "h": 47.1
+    "w": 86.3,
+    "h": 41.6
   },
   "jones-hilary-dubin-caroline-huber": {
     "brand": "Jones",
-    "w": 75.3,
-    "h": 50.6
+    "w": 85.7,
+    "h": 57.6
   },
   "weast-coast-games-dan-cassaro-dan-christofferson-meg-yahashi": {
     "brand": "Young Jerks / Weastcoast",
-    "w": 190.0,
-    "h": 22.1
+    "w": 168,
+    "h": 19.6
   },
   "nymzo-elliott-walker-tim-hucklesby": {
     "brand": "Nymzo",
-    "w": 190.0,
-    "h": 23.0
+    "w": 161.3,
+    "h": 19.5
   },
   "stonemaier-games-jamey-stegmaier": {
     "brand": "Stonemaier Games",
-    "w": 130.6,
-    "h": 39.5
+    "w": 141.8,
+    "h": 43.0
   },
   "almond-surfboards-dave-allee": {
     "brand": "Almond Surfboards",
-    "w": 75.1,
-    "h": 41.7
+    "w": 136.8,
+    "h": 76
   },
   "bezi-ilay-karateke": {
     "brand": "Bezi",
-    "w": 120.7,
-    "h": 44.5
+    "w": 92.3,
+    "h": 34.1
   },
   "currently-running-nash-howe": {
     "brand": "Currently Running",
-    "w": 61.7,
-    "h": 64.0
+    "w": 73.0,
+    "h": 76
   },
   "rotten-michael-fisher": {
     "brand": "Rotten",
-    "w": 114.4,
-    "h": 40.1
+    "w": 127.1,
+    "h": 44.6
   },
   "alecs-ice-cream-alec-jaffe": {
     "brand": "Alec's Ice Cream",
-    "w": 113.1,
-    "h": 43.5
+    "w": 103.8,
+    "h": 40.0
   },
   "pf-candle-co-kristen-pumphrey-thomas-neuberger": {
     "brand": "PF Candle Co",
-    "w": 190.0,
-    "h": 17.9
+    "w": 168,
+    "h": 15.8
   },
   "spring-mulberry-kathryn-shah": {
     "brand": "Spring & Mulberry",
-    "w": 118.0,
-    "h": 36.3
+    "w": 114.6,
+    "h": 35.3
   },
   "talea-beer-co-tara-hankinson-and-leann-darland": {
     "brand": "Talea Beer Co",
-    "w": 94.6,
-    "h": 47.9
+    "w": 100.1,
+    "h": 50.7
   },
   "le-puzz-alistair-matthews-and-michael-hunter": {
     "brand": "Le Puzz",
-    "w": 190.0,
-    "h": 25.3
+    "w": 155.3,
+    "h": 20.7
   },
   "craighill-zach-fried": {
     "brand": "Craighill",
-    "w": 117.4,
-    "h": 34.0
+    "w": 125.3,
+    "h": 36.4
   }
 };
 
@@ -409,9 +411,7 @@ export const MARQUEE_SLUGS = [
 ];
 
 // Per-logo optical boost in the carousel only (thin outline badges read small).
-export const MARQUEE_BOOST = {
-  "almond-surfboards-dave-allee": 1.3,
-};
+export const MARQUEE_BOOST = {};
 
 export function guestLogo(slug) {
   const logo = GUEST_LOGOS[slug];
