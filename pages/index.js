@@ -1558,7 +1558,36 @@ export default function Home({ episodes, posts }) {
                     with a founder, operator, investor, or other person with
                     firsthand experience, digging into the decisions,
                     economics, constraints, and tradeoffs that are often
-                    invisible from the outside.
+                    invisible from the outside. Past guests include the
+                    founders of{" "}
+                    <a
+                      className="about-guest-link"
+                      href="/episodes/brightland-aishwarya-iyer"
+                    >
+                      Brightland
+                    </a>
+                    ,{" "}
+                    <a
+                      className="about-guest-link"
+                      href="/episodes/sourmilk-kiki-couchman-elan-halpern"
+                    >
+                      Sourmilk
+                    </a>
+                    ,{" "}
+                    <a
+                      className="about-guest-link"
+                      href="/episodes/light-joe-hollier"
+                    >
+                      Light
+                    </a>
+                    ,{" "}
+                    <a
+                      className="about-guest-link"
+                      href="/episodes/yardsale-cristina-ashbaugh"
+                    >
+                      Yardsale
+                    </a>
+                    , and more.
                   </div>
 
                   <div

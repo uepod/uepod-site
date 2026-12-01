@@ -1518,6 +1518,29 @@ a:focus-visible > .guest-logo {
   opacity: 1;
 }
 
+/* About page guest-name links: same type as the surrounding paragraph,
+   no underline. At rest they match the paragraph color; on hover or
+   keyboard focus they brighten toward white, 0.2s. Hover only applies
+   on devices with a real hover pointer, so taps on touch screens never
+   leave them stuck on. */
+.about-guest-link {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-guest-link:hover {
+    color: #fff;
+  }
+}
+
+.about-guest-link:focus-visible {
+  color: #fff;
+}
+
 @keyframes guest-marquee-scroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
