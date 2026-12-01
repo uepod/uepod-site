@@ -171,8 +171,8 @@ export const GUEST_LOGOS = {
   },
   "gato-dates-gabriella-labi-tonya-reznikovich": {
     "brand": "Gato Dates",
-    "w": 60.3,
-    "h": 76
+    "w": 117.8,
+    "h": 34.6
   },
   "courier-matt-sims": {
     "brand": "Courier",
@@ -186,8 +186,8 @@ export const GUEST_LOGOS = {
   },
   "cpgd-zoya-virani": {
     "brand": "CPGD",
-    "w": 117.6,
-    "h": 31.4
+    "w": 56.1,
+    "h": 56.1
   },
   "lasso-clarke-pennington": {
     "brand": "Lasso",
