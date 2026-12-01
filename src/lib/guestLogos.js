@@ -389,6 +389,7 @@ export const GUEST_LOGOS = {
 // Homepage carousel: 12 ranked picks with an alternate after every 2nd.
 // Almond Surfboards leads so Brightland is not the first logo to fade out (Josh).
 export const MARQUEE_SLUGS = [
+  "gob-lauryn-menard",
   "almond-surfboards-dave-allee",
   "brightland-aishwarya-iyer",
   "light-joe-hollier",
