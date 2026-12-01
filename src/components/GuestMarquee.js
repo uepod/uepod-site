@@ -1,12 +1,13 @@
-import { GUEST_LOGOS, MARQUEE_SLUGS, guestLogo, logoSize } from "../lib/guestLogos";
+import { MARQUEE_BOOST, MARQUEE_SLUGS, guestLogo, logoSize } from "../lib/guestLogos";
 
 // Desktop and mobile logo scales match the approved mockup.
 const DESKTOP = { scale: 1.15, maxWidth: 190 };
 const MOBILE = { scale: 0.66 * 1.15, maxWidth: 120 };
 
 function sizes(logo) {
-  const d = logoSize(logo, DESKTOP.scale, DESKTOP.maxWidth);
-  const m = logoSize(logo, MOBILE.scale, MOBILE.maxWidth);
+  const boost = MARQUEE_BOOST[logo.slug] || 1;
+  const d = logoSize(logo, DESKTOP.scale * boost, DESKTOP.maxWidth * boost);
+  const m = logoSize(logo, MOBILE.scale * boost, MOBILE.maxWidth * boost);
   return { d, m };
 }
 
@@ -34,7 +35,7 @@ function Item({ logo, hidden }) {
   );
 }
 
-export default function GuestMarquee({ action, slugs = MARQUEE_SLUGS }) {
+export default function GuestMarquee({ slugs = MARQUEE_SLUGS }) {
   const logos = slugs.map(guestLogo).filter(Boolean);
   if (!logos.length) return null;
   // Row height = tallest logo, so the space above and below the row is exact.
@@ -60,7 +61,6 @@ export default function GuestMarquee({ action, slugs = MARQUEE_SLUGS }) {
         >
           Guests from
         </h2>
-        {action ? <div className="guest-marquee-action">{action}</div> : null}
       </div>
       <div className="guest-marquee">
         <div className="guest-marquee-track">
@@ -76,4 +76,3 @@ export default function GuestMarquee({ action, slugs = MARQUEE_SLUGS }) {
   );
 }
 
-export { GUEST_LOGOS };

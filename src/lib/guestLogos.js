@@ -2,8 +2,16 @@
 // Sizes are optically normalized (px at 1x) from data/guest-logos-manifest.csv,
 // which also records each logo's source and whether it is official vector or traced.
 // Generated from the uepod-logos pipeline; edit the manifest, not by hand.
+// Exception: "9 Mini Interviews" has no single guest brand, so it uses the
+// site's own Unit Economics globe (the mark from /logo-horizontal.svg).
 
 export const GUEST_LOGOS = {
+  "9-mini-interviews": {
+    "brand": "Unit Economics",
+    "w": 64.3,
+    "h": 64,
+    "src": "/logos/guests/unit-economics-globe.svg"
+  },
   "maple-craft-foods-dave-ackert": {
     "brand": "Maple Craft Foods",
     "w": 62.0,
@@ -377,7 +385,9 @@ export const GUEST_LOGOS = {
 };
 
 // Homepage carousel: 12 ranked picks with an alternate after every 2nd.
+// Almond Surfboards leads so Brightland is not the first logo to fade out (Josh).
 export const MARQUEE_SLUGS = [
+  "almond-surfboards-dave-allee",
   "brightland-aishwarya-iyer",
   "light-joe-hollier",
   "le-puzz-alistair-matthews-and-michael-hunter",
@@ -398,10 +408,15 @@ export const MARQUEE_SLUGS = [
   "craighill-zach-fried"
 ];
 
+// Per-logo optical boost in the carousel only (thin outline badges read small).
+export const MARQUEE_BOOST = {
+  "almond-surfboards-dave-allee": 1.3,
+};
+
 export function guestLogo(slug) {
   const logo = GUEST_LOGOS[slug];
   if (!logo) return null;
-  return { ...logo, slug, src: `/logos/guests/${slug}.svg` };
+  return { ...logo, slug, src: logo.src || `/logos/guests/${slug}.svg` };
 }
 
 // Scale a logo to a target factor, capping its width.

@@ -10,7 +10,8 @@ import { SHOW_URLS, podcastSeriesJsonLdScript } from "../src/lib/site";
 import { spaceGrotesk } from "../src/fonts";
 import TopLink from "../src/components/TopLink";
 import GuestMarquee from "../src/components/GuestMarquee";
-import { guestLogo, logoSize } from "../src/lib/guestLogos";
+import EpisodeLogo from "../src/components/EpisodeLogo";
+import { guestLogo } from "../src/lib/guestLogos";
 
 const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "Space Grotesk About Fallback", sans-serif`;
 
@@ -198,28 +199,13 @@ function HoverLink({
 }
 
 /* ===== EPISODE CARD ===== */
-function EpisodeLogo({ ep, inline }) {
-  const logo = guestLogo(ep.slug);
-  if (!logo) return null;
-  const d = logoSize(logo, 1, 168);
-  const m = logoSize(logo, 0.8, 150);
+function RowLogo({ ep, inline }) {
   return (
-    <a
+    <EpisodeLogo
+      slug={ep.slug}
       className={inline ? "episode-logo-inline" : "episode-logo"}
       href={`/episodes/${ep.slug}`}
-      aria-hidden="true"
-      tabIndex={-1}
-    >
-      <img
-        src={logo.src}
-        alt=""
-        width={d.width}
-        height={d.height}
-        loading="lazy"
-        decoding="async"
-        style={{ "--mw": `${m.width}px`, "--mh": `${m.height}px` }}
-      />
-    </a>
+    />
   );
 }
 
@@ -256,11 +242,11 @@ function EpisodeCard({ ep, index }) {
       </div>
 
       {/* Guest brand logo */}
-      <EpisodeLogo ep={ep} />
+      <RowLogo ep={ep} />
 
       {/* Main content */}
       <div>
-        <EpisodeLogo ep={ep} inline />
+        <RowLogo ep={ep} inline />
         {ep.category ? (
           <a
             className="category-label"
@@ -1123,15 +1109,7 @@ export default function Home({ episodes, posts }) {
               </div>
 
               {/* Guest brand logos */}
-              <GuestMarquee
-                action={
-                  <NavButton
-                    label={`All ${episodes.length} episodes →`}
-                    active={false}
-                    onClick={() => navigate("episodes")}
-                  />
-                }
-              />
+              <GuestMarquee />
 
               {/* Latest episodes preview */}
               <div

@@ -23,6 +23,7 @@ import { shortTermName, termsForEpisode } from "../../src/lib/glossary";
 import { categoryPath } from "../../src/lib/categories";
 import { withFrom } from "../../src/lib/fromLink";
 import BackLink from "../../src/components/BackLink";
+import EpisodeLogo from "../../src/components/EpisodeLogo";
 import { trackListenClick } from "../../src/lib/listenTracking";
 import { descriptionBlocksForPage } from "../../src/lib/sponsorRead";
 
@@ -321,6 +322,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
           </div>
 
           <header className="episode-header">
+            <EpisodeLogo slug={episode.slug} className="episode-page-logo" maxWidth={190} />
             <h1
               style={{
                 fontFamily: '"AkkuratLLWeb-Bold", sans-serif',

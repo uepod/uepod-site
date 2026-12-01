@@ -1449,7 +1449,9 @@ a {
 
 /* ===== GUEST LOGOS: homepage carousel ===== */
 .guest-marquee-section {
-  padding: 32px 40px 56px;
+  /* 35px top puts the label 36px under the divider, like the other section
+     labels; 56px bottom mirrors the hero's 56px under the buttons. */
+  padding: 35px 40px 56px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -1457,7 +1459,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 19px;
+  margin-bottom: 24px;
 }
 
 .guest-marquee {
@@ -1471,7 +1473,7 @@ a {
 .guest-marquee-track {
   display: flex;
   width: max-content;
-  animation: guest-marquee-scroll 52s linear infinite;
+  animation: guest-marquee-scroll 55s linear infinite;
   will-change: transform;
 }
 
@@ -1510,19 +1512,10 @@ a {
 }
 
 @media (max-width: 768px) {
-  /* Mirror the hero's 32px bottom padding below the row; 35px on top
-     lines the label up with the other section labels (no action link here). */
+  /* Mirror the hero's 32px bottom padding below the row on mobile. */
   .guest-marquee-section {
     padding-top: 35px !important;
     padding-bottom: 32px !important;
-  }
-
-  .guest-marquee-head {
-    margin-bottom: 24px;
-  }
-
-  .guest-marquee-action {
-    display: none;
   }
 
   .guest-marquee {
@@ -1532,7 +1525,7 @@ a {
   }
 
   .guest-marquee-track {
-    animation-duration: 42s;
+    animation-duration: 44s;
   }
 
   .guest-marquee-item {
@@ -1620,6 +1613,29 @@ a {
   }
 
   .episode-logo-inline img {
+    width: var(--mw);
+    height: var(--mh);
+  }
+}
+
+/* ===== GUEST LOGOS: episode page header ===== */
+.episode-page-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.episode-page-logo img {
+  display: block;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .episode-page-logo {
+    margin-bottom: 16px;
+  }
+
+  .episode-page-logo img {
     width: var(--mw);
     height: var(--mh);
   }
