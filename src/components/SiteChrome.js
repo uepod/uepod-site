@@ -33,7 +33,7 @@ const SOCIAL_LINKS = {
   },
   apple: {
     url: SHOW_URLS.apple,
-    hc: "#9B59B6",
+    hc: "#9933CC",
     icon: AppleIcon,
   },
   instagram: {
@@ -105,11 +105,13 @@ function HoverLink({ href, hoverColor, children, onClick, label }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
+      className="icon-hit"
       style={{
         color: hovered ? hoverColor : "rgba(255,255,255,0.6)",
         transition: "color 0.2s",
         textDecoration: "none",
         lineHeight: 0,
+        "--hit-x": "8px",
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -255,7 +257,7 @@ export default function SiteChrome({ children }) {
               Follow
             </h3>
 
-            <div style={{ display: "flex", gap: "18px", alignItems: "center" }}>
+            <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
               {Object.entries(SOCIAL_LINKS).map(
                 ([key, { url, hc, icon: Icon, label }]) => (
                   <HoverLink

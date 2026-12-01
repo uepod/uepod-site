@@ -112,18 +112,18 @@ test("listen embeds use official players and skip show-level fallbacks", () => {
   });
   assert.deepEqual(
     options.map((option) => option.key),
-    ["spotify", "apple", "youtube"]
+    ["spotify", "youtube", "apple"]
   );
   assert.equal(
     options[0].src,
     "https://open.spotify.com/embed/episode/6DG2MmMkiAbGy15qZYzY64?utm_source=generator&theme=0"
   );
   assert.equal(
-    options[1].src,
+    options[2].src,
     "https://embed.podcasts.apple.com/us/podcast/unit-economics/id1856362735?i=1000793637451"
   );
   assert.equal(
-    options[2].src,
+    options[1].src,
     "https://www.youtube-nocookie.com/embed/UryCsPTJ-Sg"
   );
   assert.equal(
@@ -518,4 +518,32 @@ test("JSON-LD uses the full-color artwork, guest, and series", () => {
   assert.equal(json.episodeNumber, 65);
   assert.equal(json.url, "https://uepod.com/episodes/mikeys-pies-mikey-deegan");
   assert.equal(JSON.stringify(json).includes("grayscale"), false);
+});
+
+test("episode icon links run Spotify, YouTube, Apple, Substack and skip fallbacks", () => {
+  const { episodeIconLinks } = require("../src/lib/episodePage");
+  const { substackUrlFor } = require("../src/lib/substackLinks");
+  const links = episodeIconLinks({
+    spotify: "https://open.spotify.com/episode/6DG2MmMkiAbGy15qZYzY64",
+    apple:
+      "https://podcasts.apple.com/us/podcast/unit-economics/id1856362735?i=1000793637451",
+    youtube: "https://youtu.be/UryCsPTJ-Sg",
+    substack: "https://uepod.substack.com/p/maple-craft-foods-dave-ackert",
+  });
+  assert.deepEqual(
+    links.map((link) => link.key),
+    ["spotify", "youtube", "apple", "substack"]
+  );
+  assert.deepEqual(
+    episodeIconLinks({
+      spotify: "https://open.spotify.com/episode/6DG2MmMkiAbGy15qZYzY64",
+    }).map((link) => link.key),
+    ["spotify"]
+  );
+  assert.equal(
+    substackUrlFor("maple-craft-foods-dave-ackert"),
+    "https://uepod.substack.com/p/maple-craft-foods-dave-ackert"
+  );
+  assert.equal(substackUrlFor("no-such-episode"), null);
+  assert.equal(substackUrlFor(""), null);
 });

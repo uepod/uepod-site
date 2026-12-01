@@ -192,6 +192,17 @@ function listenOptions(episode) {
     });
   }
 
+  const videoId = youtubeVideoId(episode.youtube);
+  if (videoId) {
+    options.push({
+      key: "youtube",
+      label: "YouTube",
+      src: `https://www.youtube-nocookie.com/embed/${videoId}`,
+      title: `${label} on YouTube`,
+      video: true,
+    });
+  }
+
   const appleSrc = appleEmbedSrc(episode.apple);
   if (appleSrc) {
     options.push({
@@ -205,18 +216,30 @@ function listenOptions(episode) {
     });
   }
 
-  const videoId = youtubeVideoId(episode.youtube);
-  if (videoId) {
-    options.push({
-      key: "youtube",
-      label: "YouTube",
-      src: `https://www.youtube-nocookie.com/embed/${videoId}`,
-      title: `${label} on YouTube`,
-      video: true,
-    });
-  }
-
   return options;
+}
+
+/**
+ * Episode-specific listen links for the icon row, in site order:
+ * Spotify, YouTube, Apple Podcasts, Substack. Show/channel fallbacks are
+ * skipped, and Substack appears only for an episode with a native post.
+ */
+function episodeIconLinks(episode) {
+  if (!episode) return [];
+  const links = [];
+  if (spotifyEpisodeId(episode.spotify)) {
+    links.push({ key: "spotify", label: "Spotify", href: episode.spotify });
+  }
+  if (youtubeVideoId(episode.youtube)) {
+    links.push({ key: "youtube", label: "YouTube", href: episode.youtube });
+  }
+  if (appleEmbedSrc(episode.apple)) {
+    links.push({ key: "apple", label: "Apple Podcasts", href: episode.apple });
+  }
+  if (episode.substack) {
+    links.push({ key: "substack", label: "Substack", href: episode.substack });
+  }
+  return links;
 }
 
 function normalizeWebsite(url) {
@@ -847,6 +870,7 @@ module.exports = {
   spotifyEpisodeId,
   appleEmbedSrc,
   listenOptions,
+  episodeIconLinks,
   normalizeWebsite,
   websiteLabel,
   formatEpisodeNumber,

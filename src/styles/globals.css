@@ -1652,3 +1652,33 @@ a:focus-visible > .guest-logo {
   }
 }
 
+
+/* Listen / social icon links: every link box is 18px tall with the glyph
+   centered, and an invisible ::after grows the tap target without changing
+   the visual size or spacing. Desktop target is 30px tall (>= 24px); on touch
+   devices it is 44px tall. --hit-x is half the gap between icons (6px for the
+   12px episode rows, 8px for the 16px footer), so neighbors meet but never
+   overlap. Glyphs are 24px+ wide targets once this padding is counted. */
+.icon-hit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+}
+
+.icon-hit::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: calc(var(--hit-x, 6px) * -1);
+  right: calc(var(--hit-x, 6px) * -1);
+}
+
+@media (pointer: coarse) {
+  .icon-hit::after {
+    top: -13px;
+    bottom: -13px;
+  }
+}
