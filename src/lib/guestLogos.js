@@ -387,14 +387,15 @@ export const GUEST_LOGOS = {
 };
 
 // Homepage carousel: 12 ranked picks with an alternate after every 2nd.
-// Gob, then Sourmilk, then Brightland (Josh). Almond is back off the carousel, as originally.
+// Gob, Hiya, Sourmilk, Brightland, Yardsale, then the rest (Josh). Almond is back off the carousel, as originally.
 export const MARQUEE_SLUGS = [
   "gob-lauryn-menard",
+  "hiya-adam-gillman",
   "sourmilk-kiki-couchman-elan-halpern",
   "brightland-aishwarya-iyer",
+  "yardsale-cristina-ashbaugh",
   "light-joe-hollier",
   "le-puzz-alistair-matthews-and-michael-hunter",
-  "hiya-adam-gillman",
   "fora-evan-frank",
   "erstwhile-jared-klusner",
   "stonemaier-games-jamey-stegmaier",
@@ -408,7 +409,7 @@ export const MARQUEE_SLUGS = [
   "sway-julia-marsh",
   "pangram-max-spero",
   "talea-beer-co-tara-hankinson-and-leann-darland",
-  "craighill-zach-fried"
+  "craighill-zach-fried",
 ];
 
 // Per-logo optical boost in the carousel only (thin outline badges read small).
