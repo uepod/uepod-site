@@ -14,6 +14,11 @@ export const GUEST_LOGOS = {
     "h": 72.1,
     "src": "/logos/guests/unit-economics-globe.svg"
   },
+  "smearcase-joe-rotondo": {
+    "brand": "Smearcase",
+    "w": 97.9,
+    "h": 40.0
+  },
   "maple-craft-foods-dave-ackert": {
     "brand": "Maple Craft Foods",
     "w": 64.4,
