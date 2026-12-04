@@ -1543,8 +1543,9 @@ export default function Home({ episodes, posts }) {
                     >
                       Josh Stabinsky
                     </a>{" "}
-                    lives in San Francisco and spends a lot of time drinking
-                    coffee. His interests include consumer goods and dogs.
+                    splits his time between San Francisco and New York and
+                    spends a lot of time drinking coffee. His interests include
+                    consumer goods and dogs.
                   </div>
 
                   <div
