@@ -1545,7 +1545,7 @@ export default function Home({ episodes, posts }) {
                     </a>{" "}
                     splits his time between San Francisco and New York and
                     spends a lot of time drinking coffee. His interests include
-                    consumer goods and dogs.
+                    consumer goods, dogs, and NBA basketball.
                   </div>
 
                   <div
