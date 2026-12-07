@@ -751,10 +751,13 @@ const SHARE_CARD_HEIGHT = 630;
 /**
  * Short cache-buster so a new artwork URL gets a new share URL.
  * Client-safe: episode pages call this while rendering.
+ * Bump OG_IMAGE_VERSION to force crawlers to refetch every card.
  */
+const OG_IMAGE_VERSION = "2";
+
 function shareCardVersion(imageUrl) {
   let hash = 2166136261;
-  const text = String(imageUrl);
+  const text = `${OG_IMAGE_VERSION}:${String(imageUrl)}`;
   for (let i = 0; i < text.length; i++) {
     hash ^= text.charCodeAt(i);
     hash = Math.imul(hash, 16777619);
