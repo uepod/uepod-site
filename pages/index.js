@@ -18,6 +18,7 @@ import TopLink from "../src/components/TopLink";
 import GuestMarquee from "../src/components/GuestMarquee";
 import EpisodeLogo from "../src/components/EpisodeLogo";
 import { guestLogo } from "../src/lib/guestLogos";
+import { warnMissingEpisodeAssets } from "../src/lib/episodeAssets";
 
 const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "Space Grotesk About Fallback", sans-serif`;
 
@@ -202,7 +203,9 @@ function EpisodeCard({ ep, index }) {
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         display: "grid",
-        gridTemplateColumns: hasLogo ? "64px 190px 1fr auto" : "64px 1fr auto",
+        // Always keep the logo column, even when this episode has no mark,
+        // so the title stays in the same column as the rows around it.
+        gridTemplateColumns: "64px 190px 1fr auto",
         gap: "20px",
         alignItems: "start",
         opacity: 0,
@@ -223,12 +226,18 @@ function EpisodeCard({ ep, index }) {
         {formatEpisodeNumber(ep.id)}
       </div>
 
-      {/* Guest brand logo */}
-      <RowLogo ep={ep} />
+      {/* Guest brand logo. An empty slot holds the column when there is no logo.
+          On small screens this slot is hidden and the inline logo above the
+          category is the one that shows, only when a logo exists. */}
+      {hasLogo ? (
+        <RowLogo ep={ep} />
+      ) : (
+        <div className="episode-logo" aria-hidden="true" />
+      )}
 
       {/* Main content */}
       <div>
-        <RowLogo ep={ep} inline />
+        {hasLogo ? <RowLogo ep={ep} inline /> : null}
         {ep.category ? (
           <a
             className="category-label"
@@ -1874,6 +1883,8 @@ export async function getStaticProps() {
       "No episodes from RSS, page will render with empty list."
     );
   }
+
+  warnMissingEpisodeAssets(episodes, (slug) => Boolean(guestLogo(slug)));
 
   return {
     props: {

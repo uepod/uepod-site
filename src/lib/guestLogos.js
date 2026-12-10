@@ -14,6 +14,11 @@ export const GUEST_LOGOS = {
     "h": 72.1,
     "src": "/logos/guests/unit-economics-globe.svg"
   },
+  "openhouse-chris-breen": {
+    "brand": "Openhouse",
+    "w": 168.0,
+    "h": 19.5
+  },
   "smearcase-joe-rotondo": {
     "brand": "Smearcase",
     "w": 98.1,
