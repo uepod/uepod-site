@@ -28,6 +28,16 @@ export const GUEST_LOGOS = {
     "w": 150.0,
     "h": 17.4
   },
+  "tuneshine-tobias-butler": {
+    "brand": "Tuneshine",
+    "w": 43.8,
+    "h": 65.6
+  },
+  "easy-does-it-kellen-rolland": {
+    "brand": "Easy Does It",
+    "w": 66.6,
+    "h": 72.1
+  },
   "smearcase-joe-rotondo": {
     "brand": "Smearcase",
     "w": 105.6,
