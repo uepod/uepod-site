@@ -33,8 +33,8 @@ test("openhouse has a white wordmark and its Substack post", async () => {
   const logo = guestLogo("openhouse-chris-breen");
   assert.ok(logo);
   assert.equal(logo.brand, "Openhouse");
-  assert.equal(logo.w, 168);
-  assert.equal(logo.h, 19.5);
+  assert.equal(logo.w, 150);
+  assert.equal(logo.h, 17.4);
   assert.equal(
     logo.src,
     "/logos/guests/openhouse-chris-breen.svg"
