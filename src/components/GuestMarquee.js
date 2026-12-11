@@ -1,8 +1,10 @@
-import { MARQUEE_BOOST, MARQUEE_SLUGS, guestLogo, logoSize } from "../lib/guestLogos";
+import { MARQUEE_BOOST, MARQUEE_SIZES, MARQUEE_SLUGS, guestLogo, logoSize } from "../lib/guestLogos";
 
-// Desktop and mobile logo scales match the approved mockup.
-const DESKTOP = { scale: 1.15, maxWidth: 190, maxHeight: 72 };
-const MOBILE = { scale: 0.66 * 1.15, maxWidth: 120, maxHeight: 48 };
+// Desktop sizes come from MARQUEE_SIZES (same optical rule as the episode rows,
+// with a 215px width cap). Logos missing from that table fall back to the row size.
+// Mobile is 66% of desktop, with a wider width cap so long wordmarks stay legible.
+const DESKTOP = { scale: 1.15, maxWidth: 215, maxHeight: 72 };
+const MOBILE = { scale: 0.66, maxWidth: 140, maxHeight: 44 };
 
 function capHeight(size, maxHeight) {
   if (size.height <= maxHeight) return size;
@@ -11,8 +13,10 @@ function capHeight(size, maxHeight) {
 
 function sizes(logo) {
   const boost = MARQUEE_BOOST[logo.slug] || 1;
-  const d = capHeight(logoSize(logo, DESKTOP.scale * boost, DESKTOP.maxWidth * boost), DESKTOP.maxHeight);
-  const m = capHeight(logoSize(logo, MOBILE.scale * boost, MOBILE.maxWidth * boost), MOBILE.maxHeight);
+  const table = MARQUEE_SIZES[logo.slug];
+  const base = table ? { w: table[0], h: table[1] } : { w: logo.w * DESKTOP.scale, h: logo.h * DESKTOP.scale };
+  const d = capHeight(logoSize({ w: base.w, h: base.h }, boost, DESKTOP.maxWidth * boost), DESKTOP.maxHeight);
+  const m = capHeight(logoSize({ w: base.w, h: base.h }, MOBILE.scale * boost, MOBILE.maxWidth * boost), MOBILE.maxHeight);
   return { d, m };
 }
 
