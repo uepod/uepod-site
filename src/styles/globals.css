@@ -1802,3 +1802,18 @@ a:focus-visible > .guest-logo {
     font-size: 18px;
   }
 }
+
+/* Phones, including iPhone widths. Desktop rules above stay put. */
+@media (max-width: 640px) {
+  .post-grid {
+    --artcol: 144px;
+    --artgap: 14px;
+    --rowmin: 132px;
+  }
+
+  .post-art img {
+    width: calc(var(--mw) * 2.55);
+    height: calc(var(--mh) * 2.55);
+    max-width: 100%;
+  }
+}
