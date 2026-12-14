@@ -1685,7 +1685,7 @@ a:focus-visible > .guest-logo {
 
 /* ===== READ ROWS: per-post artwork =====
    Fixed art column so titles, subtitles, and dates share one x.
-   Sizes come from the approved mockup (desktop 204×96, mobile 72×60). */
+   Desktop height is capped so the tallest pieces keep space inside the row. */
 .post-row {
   position: relative;
 }
@@ -1730,6 +1730,7 @@ a:focus-visible > .guest-logo {
   width: var(--dw);
   height: var(--dh);
   max-width: calc(100% - var(--artgap));
+  max-height: 76px;
   object-fit: contain;
   display: block;
   opacity: 0.72;
@@ -1739,8 +1740,8 @@ a:focus-visible > .guest-logo {
 
 .post-row:hover .post-art img,
 .post-row:has(:focus-visible) .post-art img {
-  opacity: 1;
-  filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+  opacity: 0.88;
+  filter: brightness(1.05) drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
 }
 
 .post-txt {
@@ -1796,6 +1797,7 @@ a:focus-visible > .guest-logo {
   .post-art img {
     width: var(--mw);
     height: var(--mh);
+    max-height: none;
   }
 
   .post-title {
