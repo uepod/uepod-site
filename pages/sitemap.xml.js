@@ -32,6 +32,11 @@ function generateSiteMap(episodes) {
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>`,
+    `  <url>
+    <loc>${SITE_URL}/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>`,
   ];
 
   for (const episode of episodes) {

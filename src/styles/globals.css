@@ -922,6 +922,7 @@ a {
 .footer-links {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -1151,6 +1152,54 @@ a {
 .partners-disclosure {
   margin-top: 16px;
   margin-bottom: 0;
+}
+
+.privacy-page h1 {
+  font-size: clamp(22px, 2.6vw, 28px);
+  margin-bottom: 14px;
+}
+
+.privacy-copy {
+  max-width: 38rem;
+}
+
+.privacy-page h2 {
+  margin: 28px 0 10px;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.privacy-page p {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 12px;
+}
+
+.privacy-page p.privacy-updated {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.privacy-page a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  padding-bottom: 1px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.privacy-page a:hover {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.75);
 }
 
 @media (max-width: 768px) {

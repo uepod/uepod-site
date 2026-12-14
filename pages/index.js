@@ -1788,6 +1788,9 @@ export default function Home({ episodes, posts }) {
                 <a className="footer-glossary" href="/partners">
                   Partners
                 </a>
+                <a className="footer-glossary" href="/privacy">
+                  Privacy
+                </a>
               </div>
               <div
                 className="footer-copyright"
