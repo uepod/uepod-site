@@ -1,0 +1,81 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+
+const { POST_ART, postSlug, postArtFor } = require("../src/lib/postArt");
+
+test("maps a newsletter by its Substack slug, not list position", () => {
+  const art = postArtFor({
+    link: "https://uepod.substack.com/p/a-very-unit-economics-gift-guide",
+    title: "A Very Unit Economics Gift Guide",
+  });
+  assert.equal(art.slug, "a-very-unit-economics-gift-guide");
+  assert.equal(art.src, "/read-art/17.png");
+  assert.equal(art.dw, 112.4);
+  assert.equal(art.dh, 93.4);
+  assert.equal(art.mw, 57.0);
+  assert.equal(art.mh, 47.4);
+});
+
+test("keeps the hand-shrunk peanut size and ignores query strings", () => {
+  const art = postArtFor({
+    link: "https://uepod.substack.com/p/two-episodes-a-pitch-contest-and?utm_source=substack",
+  });
+  assert.equal(art.src, "/read-art/16.png");
+  assert.equal(art.dw, 119.0);
+  assert.equal(art.dh, 56.5);
+  assert.equal(art.mw, 57.6);
+  assert.equal(art.mh, 27.4);
+});
+
+test("an explicit slug wins over a different url", () => {
+  const art = postArtFor({
+    slug: "Brand-Is-the-Moat",
+    link: "https://uepod.substack.com/p/something-else",
+  });
+  assert.equal(art.src, "/read-art/18.png");
+  assert.equal(art.dw, 135.0);
+});
+
+test("public relations uses its slug, which is not the title", () => {
+  assert.equal(
+    postSlug({
+      link: "https://uepod.substack.com/p/pr-is-a-distribution-problem/",
+    }),
+    "pr-is-a-distribution-problem"
+  );
+  assert.equal(
+    postArtFor({
+      link: "https://uepod.substack.com/p/pr-is-a-distribution-problem/",
+    }).src,
+    "/read-art/03.png"
+  );
+});
+
+test("a post without art, or without a slug, gets an empty slot", () => {
+  assert.equal(
+    postArtFor({ link: "https://uepod.substack.com/p/a-brand-new-post" }),
+    null
+  );
+  assert.equal(postArtFor({ link: "https://uepod.substack.com/" }), null);
+  assert.equal(postArtFor({}), null);
+  assert.equal(postArtFor(null), null);
+});
+
+test("every mapped piece has a file and the approved size", () => {
+  const dir = path.join(__dirname, "../public/read-art");
+  assert.equal(Object.keys(POST_ART).length, 19);
+  for (const [slug, art] of Object.entries(POST_ART)) {
+    const file = path.join(dir, `${art.file}.png`);
+    assert.equal(fs.existsSync(file), true, `${slug} missing ${file}`);
+    for (const key of ["dw", "dh", "mw", "mh"]) {
+      assert.equal(typeof art[key], "number");
+      assert.ok(art[key] > 0);
+    }
+    assert.ok(art.dw <= 168, `${slug} desktop width`);
+    assert.ok(art.dh <= 96, `${slug} desktop height`);
+    assert.ok(art.mw <= 72, `${slug} mobile width`);
+    assert.ok(art.mh <= 60, `${slug} mobile height`);
+  }
+});

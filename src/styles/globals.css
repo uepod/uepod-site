@@ -1682,3 +1682,122 @@ a:focus-visible > .guest-logo {
     bottom: -13px;
   }
 }
+
+/* ===== READ ROWS: per-post artwork =====
+   Fixed art column so titles, subtitles, and dates share one x.
+   Sizes come from the approved mockup (desktop 204×96, mobile 72×60). */
+.post-row {
+  position: relative;
+}
+
+.post-grid {
+  --artcol: 204px;
+  --arth: 96px;
+  --artgap: 36px;
+  display: grid;
+  align-items: start;
+  grid-template-columns: 48px var(--artcol) minmax(0, 1fr) auto;
+  column-gap: 0;
+  row-gap: 0;
+}
+
+.post-num {
+  margin-right: 20px;
+}
+
+.post-art {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: var(--artcol);
+  height: var(--arth);
+  margin-top: -6px;
+  padding-right: var(--artgap);
+  outline: none;
+  overflow: visible;
+  text-decoration: none;
+}
+
+.post-art:not(a) {
+  pointer-events: none;
+}
+
+.post-art img {
+  width: var(--dw);
+  height: var(--dh);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0.72;
+  filter: brightness(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.post-art:hover img,
+.post-art:focus-visible img {
+  opacity: 1;
+  filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+}
+
+.post-txt {
+  margin-right: 20px;
+  min-width: 0;
+}
+
+.post-row .episode-meta {
+  text-align: left;
+  min-width: 92px;
+}
+
+.post-title {
+  display: block;
+  font-family: "AkkuratLLWeb-Bold", sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.post-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.post-row:hover .post-title {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .post-grid {
+    --artcol: 72px;
+    --arth: 60px;
+    --artgap: 20px;
+    grid-template-columns: 32px var(--artcol) minmax(0, 1fr);
+  }
+
+  .post-num {
+    margin-right: 12px;
+  }
+
+  .post-txt {
+    margin-right: 0;
+  }
+
+  .post-art img {
+    width: var(--mw);
+    height: var(--mh);
+  }
+
+  .post-title {
+    font-size: 18px;
+  }
+}
