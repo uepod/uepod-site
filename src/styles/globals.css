@@ -1737,8 +1737,8 @@ a:focus-visible > .guest-logo {
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
 
-.post-art:hover img,
-.post-art:focus-visible img {
+.post-row:hover .post-art img,
+.post-row:has(:focus-visible) .post-art img {
   opacity: 1;
   filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
 }
@@ -1772,7 +1772,8 @@ a:focus-visible > .guest-logo {
   z-index: 1;
 }
 
-.post-row:hover .post-title {
+.post-row:hover .post-title,
+.post-row:has(:focus-visible) .post-title {
   text-decoration: underline;
 }
 
