@@ -1708,13 +1708,10 @@ a:focus-visible > .guest-logo {
 .post-art {
   position: relative;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  align-self: stretch;
   box-sizing: border-box;
   width: var(--artcol);
-  height: var(--arth);
-  margin-top: -6px;
+  margin-top: 0;
   padding-right: var(--artgap);
   outline: none;
   overflow: visible;
@@ -1726,10 +1723,13 @@ a:focus-visible > .guest-logo {
 }
 
 .post-art img {
+  position: absolute;
+  top: 50%;
+  left: calc((100% - var(--artgap)) / 2);
+  transform: translate(-50%, -50%);
   width: var(--dw);
   height: var(--dh);
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(100% - var(--artgap));
   object-fit: contain;
   display: block;
   opacity: 0.72;
