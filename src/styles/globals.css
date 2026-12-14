@@ -1802,3 +1802,17 @@ a:focus-visible > .guest-logo {
     font-size: 18px;
   }
 }
+
+/* True phone widths only. Laptop and desktop keep the shipped sizes. */
+@media (max-width: 600px) {
+  .post-grid {
+    --artcol: 112px;
+    --artgap: 16px;
+  }
+
+  .post-art img {
+    width: calc(var(--mw) * 1.775);
+    height: calc(var(--mh) * 1.775);
+    max-width: 100%;
+  }
+}
