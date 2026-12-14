@@ -1,30 +1,30 @@
 /**
  * Artwork for Read rows, keyed by Substack slug (the /p/<slug> segment).
- * Desktop (dw/dh) and mobile (mw/mh) sizes are the approved mockup's
- * per-image pixels, including the hand-shrunk peanut. A post with no entry
- * keeps an empty column so the titles stay aligned.
+ * Desktop (dw/dh) and mobile (mw/mh) sizes give every piece the same visible
+ * area, measured from the artwork after transparent padding is trimmed.
+ * A post with no entry keeps an empty column so the titles stay aligned.
  */
 
 const POST_ART = {
-  "on-networks-reputation-and-trust": { file: "19", dw: 138.9, dh: 75.6, mw: 70.4, mh: 38.3 },
-  "brand-is-the-moat": { file: "18", dw: 135.0, dh: 77.8, mw: 68.5, mh: 39.4 },
-  "a-very-unit-economics-gift-guide": { file: "17", dw: 112.4, dh: 93.4, mw: 57.0, mh: 47.4 },
-  "two-episodes-a-pitch-contest-and": { file: "16", dw: 119.0, dh: 56.5, mw: 57.6, mh: 27.4 },
-  "a-pretty-big-week-for-the-show": { file: "15", dw: 70.7, dh: 96.0, mw: 44.2, mh: 60.0 },
-  "on-running-shorts-and-time-management": { file: "14", dw: 90.9, dh: 96.0, mw: 50.6, mh: 53.4 },
-  "a-year-in-review": { file: "13", dw: 112.1, dh: 93.7, mw: 56.8, mh: 47.5 },
-  "lactation-cookies-and-the-inconsistent": { file: "12", dw: 117.3, dh: 89.5, mw: 59.5, mh: 45.4 },
-  "what-or-who-is-this-show": { file: "11", dw: 121.8, dh: 86.2, mw: 61.8, mh: 43.7 },
-  "on-margins-of-error-and-paid-acquisition": { file: "10", dw: 139.5, dh: 75.3, mw: 70.7, mh: 38.2 },
-  "on-independence-coffee-and-being": { file: "09", dw: 66.2, dh: 96.0, mw: 41.4, mh: 60.0 },
-  "on-borrowing-brand-equity": { file: "08", dw: 97.3, dh: 96.0, mw: 52.3, mh: 51.6 },
-  "standing-out-on-shelf": { file: "07", dw: 103.7, dh: 96.0, mw: 54.0, mh: 50.0 },
-  "on-venture-capital-and-meaningful": { file: "06", dw: 123.1, dh: 85.3, mw: 62.4, mh: 43.3 },
-  "on-franchising-momentum-and-in-person": { file: "05", dw: 105.3, dh: 96.0, mw: 54.4, mh: 49.6 },
-  "on-conviction-cookies-and-changing": { file: "04", dw: 118.3, dh: 88.7, mw: 60.0, mh: 45.0 },
-  "pr-is-a-distribution-problem": { file: "03", dw: 112.2, dh: 93.5, mw: 56.9, mh: 47.4 },
-  "on-external-validation-food-paint": { file: "02", dw: 59.2, dh: 96.0, mw: 37.0, mh: 60.0 },
-  "a-few-things-i-learned-this-week": { file: "01", dw: 117.3, dh: 89.5, mw: 59.5, mh: 45.4 },
+  "on-networks-reputation-and-trust": { file: "19", dw: 76.6, dh: 41.2, mw: 46.8, mh: 25.2 },
+  "brand-is-the-moat": { file: "18", dw: 74.5, dh: 42.4, mw: 45.5, mh: 25.9 },
+  "a-very-unit-economics-gift-guide": { file: "17", dw: 61.7, dh: 51.1, mw: 37.7, mh: 31.2 },
+  "two-episodes-a-pitch-contest-and": { file: "16", dw: 82.3, dh: 38.4, mw: 50.3, mh: 23.4 },
+  "a-pretty-big-week-for-the-show": { file: "15", dw: 48, dh: 65.7, mw: 29.4, mh: 40.1 },
+  "on-running-shorts-and-time-management": { file: "14", dw: 54.6, dh: 57.8, mw: 33.4, mh: 35.3 },
+  "a-year-in-review": { file: "13", dw: 61.7, dh: 51.2, mw: 37.7, mh: 31.3 },
+  "lactation-cookies-and-the-inconsistent": { file: "12", dw: 64.5, dh: 48.9, mw: 39.4, mh: 29.9 },
+  "what-or-who-is-this-show": { file: "11", dw: 67.1, dh: 47.1, mw: 41, mh: 28.8 },
+  "on-margins-of-error-and-paid-acquisition": { file: "10", dw: 76.9, dh: 41, mw: 47, mh: 25.1 },
+  "on-independence-coffee-and-being": { file: "09", dw: 46.3, dh: 68.1, mw: 28.3, mh: 41.6 },
+  "on-borrowing-brand-equity": { file: "08", dw: 56.6, dh: 55.8, mw: 34.6, mh: 34.1 },
+  "standing-out-on-shelf": { file: "07", dw: 58.2, dh: 54.2, mw: 35.6, mh: 33.1 },
+  "on-venture-capital-and-meaningful": { file: "06", dw: 67.7, dh: 46.6, mw: 41.4, mh: 28.5 },
+  "on-franchising-momentum-and-in-person": { file: "05", dw: 58.8, dh: 53.7, mw: 35.9, mh: 32.8 },
+  "on-conviction-cookies-and-changing": { file: "04", dw: 65.2, dh: 48.4, mw: 39.8, mh: 29.6 },
+  "pr-is-a-distribution-problem": { file: "03", dw: 61.6, dh: 51.2, mw: 37.7, mh: 31.3 },
+  "on-external-validation-food-paint": { file: "02", dw: 43.8, dh: 72, mw: 26.8, mh: 44 },
+  "a-few-things-i-learned-this-week": { file: "01", dw: 64.5, dh: 48.9, mw: 39.4, mh: 29.9 },
 };
 
 function postSlug(post) {

@@ -12,21 +12,21 @@ test("maps a newsletter by its Substack slug, not list position", () => {
   });
   assert.equal(art.slug, "a-very-unit-economics-gift-guide");
   assert.equal(art.src, "/read-art/17.png");
-  assert.equal(art.dw, 112.4);
-  assert.equal(art.dh, 93.4);
-  assert.equal(art.mw, 57.0);
-  assert.equal(art.mh, 47.4);
+  assert.equal(art.dw, 61.7);
+  assert.equal(art.dh, 51.1);
+  assert.equal(art.mw, 37.7);
+  assert.equal(art.mh, 31.2);
 });
 
-test("keeps the hand-shrunk peanut size and ignores query strings", () => {
+test("sizes the peanut from its visible artwork and ignores query strings", () => {
   const art = postArtFor({
     link: "https://uepod.substack.com/p/two-episodes-a-pitch-contest-and?utm_source=substack",
   });
   assert.equal(art.src, "/read-art/16.png");
-  assert.equal(art.dw, 119.0);
-  assert.equal(art.dh, 56.5);
-  assert.equal(art.mw, 57.6);
-  assert.equal(art.mh, 27.4);
+  assert.equal(art.dw, 82.3);
+  assert.equal(art.dh, 38.4);
+  assert.equal(art.mw, 50.3);
+  assert.equal(art.mh, 23.4);
 });
 
 test("an explicit slug wins over a different url", () => {
@@ -35,7 +35,7 @@ test("an explicit slug wins over a different url", () => {
     link: "https://uepod.substack.com/p/something-else",
   });
   assert.equal(art.src, "/read-art/18.png");
-  assert.equal(art.dw, 135.0);
+  assert.equal(art.dw, 74.5);
 });
 
 test("public relations uses its slug, which is not the title", () => {
@@ -74,8 +74,12 @@ test("every mapped piece has a file and the approved size", () => {
       assert.ok(art[key] > 0);
     }
     assert.ok(art.dw <= 168, `${slug} desktop width`);
-    assert.ok(art.dh <= 96, `${slug} desktop height`);
-    assert.ok(art.mw <= 72, `${slug} mobile width`);
-    assert.ok(art.mh <= 60, `${slug} mobile height`);
+    assert.ok(art.dh <= 72, `${slug} desktop height`);
+    assert.ok(art.mw <= 52, `${slug} mobile width`);
+    assert.ok(art.mh <= 44, `${slug} mobile height`);
   }
+  const areas = Object.values(POST_ART).map((art) => art.dw * art.dh);
+  const min = Math.min(...areas);
+  const max = Math.max(...areas);
+  assert.ok(max / min < 1.01, `visible areas should match, got ${min} to ${max}`);
 });

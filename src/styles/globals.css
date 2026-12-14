@@ -1685,20 +1685,22 @@ a:focus-visible > .guest-logo {
 
 /* ===== READ ROWS: per-post artwork =====
    Fixed art column so titles, subtitles, and dates share one x.
-   Desktop height is capped so the tallest pieces keep space inside the row. */
+   Rows share one height and each piece has the same visible area, so the
+   illustrations stay centered with even space above and below. */
 .post-row {
   position: relative;
 }
 
 .post-grid {
   --artcol: 204px;
-  --arth: 96px;
   --artgap: 36px;
+  --rowmin: 96px;
   display: grid;
-  align-items: start;
+  align-items: center;
   grid-template-columns: 48px var(--artcol) minmax(0, 1fr) auto;
   column-gap: 0;
   row-gap: 0;
+  min-height: var(--rowmin);
 }
 
 .post-num {
@@ -1708,10 +1710,12 @@ a:focus-visible > .guest-logo {
 .post-art {
   position: relative;
   z-index: 2;
-  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
   width: var(--artcol);
-  margin-top: 0;
+  margin: 0;
   padding-right: var(--artgap);
   outline: none;
   overflow: visible;
@@ -1723,14 +1727,9 @@ a:focus-visible > .guest-logo {
 }
 
 .post-art img {
-  position: absolute;
-  top: 50%;
-  left: calc((100% - var(--artgap)) / 2);
-  transform: translate(-50%, -50%);
   width: var(--dw);
   height: var(--dh);
   max-width: calc(100% - var(--artgap));
-  max-height: 76px;
   object-fit: contain;
   display: block;
   opacity: 0.72;
@@ -1781,8 +1780,8 @@ a:focus-visible > .guest-logo {
 @media (max-width: 768px) {
   .post-grid {
     --artcol: 72px;
-    --arth: 60px;
     --artgap: 20px;
+    --rowmin: 120px;
     grid-template-columns: 32px var(--artcol) minmax(0, 1fr);
   }
 
@@ -1797,7 +1796,6 @@ a:focus-visible > .guest-logo {
   .post-art img {
     width: var(--mw);
     height: var(--mh);
-    max-height: none;
   }
 
   .post-title {

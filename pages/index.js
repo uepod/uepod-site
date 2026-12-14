@@ -445,7 +445,6 @@ function PostCard({ post, index, total }) {
             fontFamily: "var(--font-jetbrains-mono), monospace",
             fontSize: "12px",
             color: "rgba(255,255,255,0.6)",
-            paddingTop: "4px",
             letterSpacing: "0.05em",
           }}
         >
@@ -528,7 +527,6 @@ function PostCard({ post, index, total }) {
             fontSize: "12px",
             color: "rgba(255,255,255,0.6)",
             whiteSpace: "nowrap",
-            paddingTop: "4px",
           }}
         >
           <div>{post.date}</div>
