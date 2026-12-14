@@ -1682,3 +1682,123 @@ a:focus-visible > .guest-logo {
     bottom: -13px;
   }
 }
+
+/* ===== READ ROWS: per-post artwork =====
+   Fixed art column so titles, subtitles, and dates share one x.
+   Rows share one height and each piece has the same visible area, so the
+   illustrations stay centered with even space above and below. */
+.post-row {
+  position: relative;
+}
+
+.post-grid {
+  --artcol: 204px;
+  --artgap: 36px;
+  --rowmin: 96px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 48px var(--artcol) minmax(0, 1fr) auto;
+  column-gap: 0;
+  row-gap: 0;
+  min-height: var(--rowmin);
+}
+
+.post-num {
+  margin-right: 20px;
+}
+
+.post-art {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--artcol);
+  margin: 0;
+  padding-right: var(--artgap);
+  outline: none;
+  overflow: visible;
+  text-decoration: none;
+}
+
+.post-art:not(a) {
+  pointer-events: none;
+}
+
+.post-art img {
+  width: var(--dw);
+  height: var(--dh);
+  max-width: calc(100% - var(--artgap));
+  object-fit: contain;
+  display: block;
+  opacity: 0.72;
+  filter: brightness(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.post-row:hover .post-art img,
+.post-row:has(:focus-visible) .post-art img {
+  opacity: 0.88;
+  filter: brightness(1.05) drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+}
+
+.post-txt {
+  margin-right: 20px;
+  min-width: 0;
+}
+
+.post-row .episode-meta {
+  text-align: left;
+  min-width: 92px;
+}
+
+.post-title {
+  display: block;
+  font-family: "AkkuratLLWeb-Bold", sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.post-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.post-row:hover .post-title,
+.post-row:has(:focus-visible) .post-title {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .post-grid {
+    --artcol: 72px;
+    --artgap: 20px;
+    --rowmin: 120px;
+    grid-template-columns: 32px var(--artcol) minmax(0, 1fr);
+  }
+
+  .post-num {
+    margin-right: 12px;
+  }
+
+  .post-txt {
+    margin-right: 0;
+  }
+
+  .post-art img {
+    width: var(--mw);
+    height: var(--mh);
+  }
+
+  .post-title {
+    font-size: 18px;
+  }
+}

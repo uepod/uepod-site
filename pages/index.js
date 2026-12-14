@@ -19,6 +19,7 @@ import GuestMarquee from "../src/components/GuestMarquee";
 import EpisodeLogo from "../src/components/EpisodeLogo";
 import { guestLogo } from "../src/lib/guestLogos";
 import { warnMissingEpisodeAssets } from "../src/lib/episodeAssets";
+import { postArtFor } from "../src/lib/postArt";
 
 const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "Space Grotesk About Fallback", sans-serif`;
 
@@ -420,68 +421,72 @@ function EpisodeCard({ ep, index }) {
 
 /* ===== POST CARD ===== */
 function PostCard({ post, index, total }) {
-  const [hovered, setHovered] = useState(false);
+  const art = postArtFor(post);
+  const onPostClick = () =>
+    trackEvent("post_click", {
+      post_title: post.title,
+    });
 
   return (
-    <a
-      href={post.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() =>
-        trackEvent("post_click", {
-          post_title: post.title,
-        })
-      }
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+    <div
+      className="post-row"
       style={{
-        display: "block",
-        textDecoration: "none",
-        color: "inherit",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         opacity: 0,
         animation: `fadeUp 0.4s ease ${index * 0.03}s forwards`,
       }}
     >
-      <div
-        className="episode-grid"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "48px 1fr auto",
-          gap: "20px",
-          alignItems: "start",
-        }}
-      >
+      <div className="post-grid">
         {/* Post number */}
         <div
+          className="post-num"
           style={{
             fontFamily: "var(--font-jetbrains-mono), monospace",
             fontSize: "12px",
             color: "rgba(255,255,255,0.6)",
-            paddingTop: "4px",
             letterSpacing: "0.05em",
           }}
         >
           {String(total - index).padStart(2, "0")}
         </div>
 
-        {/* Main content */}
-        <div>
-          <div
-            style={{
-              fontFamily: '"AkkuratLLWeb-Bold", sans-serif',
-              fontSize: "22px",
-              lineHeight: 1.25,
-              marginBottom: "10px",
-              textTransform: "uppercase",
-              letterSpacing: "-0.02em",
-              color: "#fff",
-              textDecoration: hovered ? "underline" : "none",
-            }}
+        {art && post.link ? (
+          <a
+            className="post-art"
+            href={post.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Read: ${post.title}`}
+            onClick={onPostClick}
+          >
+            <img
+              src={art.src}
+              alt=""
+              style={{
+                "--dw": `${art.dw}px`,
+                "--dh": `${art.dh}px`,
+                "--mw": `${art.mw}px`,
+                "--mh": `${art.mh}px`,
+              }}
+            />
+          </a>
+        ) : (
+          <div className="post-art" aria-hidden="true" />
+        )}
+
+        {/* Main content. The title's stretched hit area covers the row;
+            the artwork link sits above it and goes to the same URL. */}
+        <div className="post-txt">
+          <a
+            className="post-title"
+            href={post.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onPostClick}
           >
             {post.title}
-          </div>
+          </a>
 
           {post.excerpt && (
             <div
@@ -521,16 +526,14 @@ function PostCard({ post, index, total }) {
             fontFamily: "var(--font-jetbrains-mono), monospace",
             fontSize: "12px",
             color: "rgba(255,255,255,0.6)",
-            textAlign: "right",
             whiteSpace: "nowrap",
-            paddingTop: "4px",
           }}
         >
           <div>{post.date}</div>
           <div style={{ marginTop: "4px" }}>{post.readingTime}</div>
         </div>
       </div>
-    </a>
+    </div>
   );
 }
 
