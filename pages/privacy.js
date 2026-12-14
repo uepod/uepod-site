@@ -4,7 +4,7 @@ import { SITE_URL } from "../src/lib/site";
 
 const TITLE = "Privacy | Unit Economics";
 const DESCRIPTION =
-  "How Unit Economics handles visit statistics, hat checkout, and YouTube uploads.";
+  "How Unit Economics handles visit statistics, shop checkout, and YouTube uploads.";
 const CANONICAL = `${SITE_URL}/privacy`;
 
 export default function PrivacyPage() {
@@ -47,24 +47,16 @@ export default function PrivacyPage() {
               personal data.
             </p>
             <p>
-              When tracking is on, two tools record how the site is used.
-              Vercel Web Analytics records anonymous page views and listen
-              clicks. It does not use cookies, and it does not collect your
-              name or email. Google Analytics records page views and clicks,
-              including listen links, social links, partner links, navigation,
-              and the newsletter subscribe button. It also receives the text
-              typed into episode search. Google Analytics uses cookies. A page
-              view includes the page address, and can include the query string.
+              Two tools record how the site is used. Vercel Web Analytics
+              records anonymous page views and listen clicks. It does not use
+              cookies, and it does not collect your name or email. Google
+              Analytics records page views and clicks, including listen links,
+              social links, partner links, navigation, and the newsletter
+              subscribe button. It also receives the text typed into episode
+              search. Google Analytics uses cookies.
             </p>
             <p>
-              You can turn this tracking off on your device by adding
-              ?notrack=1 to any page address. Adding ?notrack=0 turns it back
-              on. That choice is saved in local storage on your device. With
-              tracking off, Google Analytics is not loaded, and Vercel Web
-              Analytics events are not sent.
-            </p>
-            <p>
-              The shop sells a hat. Checkout is handled by Stripe, which
+              uepod.com has a shop. Checkout is handled by Stripe, which
               receives your name, email, shipping address, and payment details
               to fulfill orders. Card details never touch our servers. You can
               also email{" "}
