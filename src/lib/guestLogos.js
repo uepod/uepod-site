@@ -75,7 +75,7 @@ export const GUEST_LOGOS = {
   },
   "what-happened-to-jones-soda": {
     "brand": "Jones Soda",
-    "w": 54.1,
+    "w": 54.3,
     "h": 60.1
   },
   "pangram-max-spero": {
