@@ -21,7 +21,7 @@ const nextConfig = {
     // Runway has no dedicated landing page or tracked link; send the vanity URL to the partners page.
     const runway = ['/runway', '/Runway', '/RUNWAY'].map((source) => ({ source, destination: '/partners', permanent: false }));
     // The Jones Soda episode was retitled from "Shelf Stable: What happened to Jones Soda?"
-    // to "What happened to Jones Soda". The slug comes from the feed title, so keep the old links working.
+    // to "What happened to Jones Soda?". The slug comes from the feed title, so keep the old links working.
     const jonesSoda = [
       { source: '/episodes/shelf-stable-what-happened-to-jones-soda', destination: '/episodes/what-happened-to-jones-soda', permanent: true },
       { source: '/api/og/shelf-stable-what-happened-to-jones-soda', destination: '/api/og/what-happened-to-jones-soda', permanent: true },
