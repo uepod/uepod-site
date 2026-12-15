@@ -13,7 +13,7 @@ test("every guest logo has a Substack post and a file, and the reverse", async (
   // native Substack post. Those slugs are listed here until their post exists.
   const awaitingSubstack = [
     "tuneshine-tobias-butler",
-    "easy-does-it-kellen-rolland",
+    "easy-does-it-kellen-roland",
   ];
   const missingSubstack = Object.keys(GUEST_LOGOS).filter(
     (slug) => !substackUrlFor(slug) && !awaitingSubstack.includes(slug)
