@@ -33,7 +33,7 @@ export const GUEST_LOGOS = {
     "w": 43.8,
     "h": 65.6
   },
-  "easy-does-it-kellen-rolland": {
+  "easy-does-it-kellen-roland": {
     "brand": "Easy Does It",
     "w": 66.6,
     "h": 72.1
