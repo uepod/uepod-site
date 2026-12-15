@@ -73,8 +73,8 @@ export const GUEST_LOGOS = {
     "w": 150.0,
     "h": 22.5
   },
-  "shelf-stable-what-happened-to-jones-soda": {
-    "brand": "Shelf Stable",
+  "what-happened-to-jones-soda": {
+    "brand": "Jones Soda",
     "w": 54.1,
     "h": 60.1
   },
