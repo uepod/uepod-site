@@ -1,6 +1,7 @@
 /**
  * Native Substack post for an episode, keyed by episode slug.
- * Add a line to data/episode-substack.json when an episode is converted.
+ * The Episode Metadata sheet's Substack column wins; data/episode-substack.json
+ * is the fallback for older episodes.
  * An episode with no entry shows no Substack icon.
  */
 const fs = require("fs");
@@ -21,7 +22,10 @@ function load() {
   return cache;
 }
 
-function substackUrlFor(slug) {
+function substackUrlFor(slug, sheetUrl) {
+  if (typeof sheetUrl === "string" && SUBSTACK_POST.test(sheetUrl.trim())) {
+    return sheetUrl.trim();
+  }
   if (!slug) return null;
   const url = load()[slug];
   return typeof url === "string" && SUBSTACK_POST.test(url.trim())

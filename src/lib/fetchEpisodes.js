@@ -161,7 +161,7 @@ function toPublicEpisode(episode) {
     spotify: episode.spotify,
     apple: episode.apple,
     youtube: episode.youtube,
-    substack: substackUrlFor(episode.slug),
+    substack: episode.substack || substackUrlFor(episode.slug),
     website: episode.website,
     image: episode.image,
   };
@@ -340,7 +340,7 @@ async function actuallyLoad() {
         spotify: override?.spotify || SPOTIFY_SHOW,
         apple: override?.apple || APPLE_SHOW,
         youtube: override?.youtube || YOUTUBE_CHANNEL,
-        substack: substackUrlFor(slug),
+        substack: substackUrlFor(slug, override?.substack),
         website: override?.website || null,
         linkedin,
         image: resolveEpisodeImage(item, showImage),
