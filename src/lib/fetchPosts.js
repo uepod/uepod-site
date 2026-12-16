@@ -270,22 +270,95 @@ async function postsFromArchiveItems(items, getPostBody) {
     .sort(byNewest);
 }
 
+function rssItemToPost(item, i) {
+  const body = item.contentEncoded || item.content || "";
+  return {
+    id: item.guid || item.link || `post-${i}`,
+    title: item.title || "Untitled",
+    link: item.link || SUBSTACK_ORIGIN,
+    date: formatDate(item.isoDate || item.pubDate),
+    isoDate: item.isoDate || item.pubDate || null,
+    excerpt: toExcerpt(item.contentSnippet || body),
+    readingTime: readingTime(body),
+  };
+}
+
+function rssPosts(rssItems) {
+  return (rssItems || [])
+    .filter((item) => item && !isPodcastEpisode(item))
+    .map(rssItemToPost);
+}
+
+/**
+ * A stable key for matching the same post across the archive and RSS.
+ * Substack post URLs are /p/<slug>; anything else falls back to the URL
+ * without its query, hash, or trailing slash.
+ */
+function postKey(link) {
+  if (!link || typeof link !== "string") return "";
+  try {
+    const url = new URL(link, SUBSTACK_ORIGIN);
+    const match = url.pathname.match(/\/p\/([^/]+)/);
+    if (match) return `slug:${decodeURIComponent(match[1]).toLowerCase()}`;
+    return `url:${url.host.toLowerCase()}${url.pathname.replace(/\/+$/, "").toLowerCase()}`;
+  } catch {
+    return `url:${link.trim().toLowerCase()}`;
+  }
+}
+
+/**
+ * The archive lags the RSS feed by a while after a new post goes out. Add any
+ * written RSS posts the archive doesn't have yet, then sort newest first.
+ */
+function mergeRssPosts(archivePosts, rssItems) {
+  const seen = new Set(archivePosts.map((post) => postKey(post.link)));
+  const extra = [];
+  for (const post of rssPosts(rssItems)) {
+    const key = postKey(post.link);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    extra.push(post);
+  }
+  if (extra.length === 0) return archivePosts;
+  return [...archivePosts, ...extra].sort(byNewest);
+}
+
 /**
  * Fetch and normalize Substack posts.
  * Shape mirrors fetchEpisodes so the UI stays consistent.
  *
- * The archive is the source of the full written-post list. RSS is only a
- * fallback so the Read tab still has posts when Substack refuses the archive.
+ * The archive is the source of the full written-post list. RSS is fetched
+ * alongside it: new posts show up there first, so any written RSS post the
+ * archive doesn't list yet is merged in. If RSS fails, the archive alone is
+ * used. If the archive fails, RSS alone is used.
  */
 async function fetchPosts({
   getArchivePage = defaultGetArchivePage,
   getPostBody = defaultGetPostBody,
   getRssItems = defaultGetRssItems,
 } = {}) {
+  // Start RSS right away so it runs in parallel with the archive walk.
+  const rssPromise = Promise.resolve()
+    .then(() => getRssItems())
+    .then(
+      (items) => ({ items }),
+      (error) => ({ error })
+    );
+
   try {
     const items = await fetchArchiveItems(getArchivePage);
     const posts = await postsFromArchiveItems(items, getPostBody);
-    if (posts.length > 0) return posts;
+    if (posts.length > 0) {
+      const rss = await rssPromise;
+      if (rss.error) {
+        console.error(
+          "Substack RSS fetch failed, using the archive alone:",
+          rss.error.message
+        );
+        return posts;
+      }
+      return mergeRssPosts(posts, rss.items);
+    }
     console.error(
       "Substack archive returned no written posts, falling back to RSS."
     );
@@ -296,21 +369,9 @@ async function fetchPosts({
     );
   }
 
-  const rssItems = await getRssItems();
-  return (rssItems || [])
-    .filter((item) => !isPodcastEpisode(item))
-    .map((item, i) => {
-      const body = item.contentEncoded || item.content || "";
-      return {
-        id: item.guid || item.link || `post-${i}`,
-        title: item.title || "Untitled",
-        link: item.link || SUBSTACK_ORIGIN,
-        date: formatDate(item.isoDate || item.pubDate),
-        isoDate: item.isoDate || item.pubDate || null,
-        excerpt: toExcerpt(item.contentSnippet || body),
-        readingTime: readingTime(body),
-      };
-    });
+  const rss = await rssPromise;
+  if (rss.error) throw rss.error;
+  return rssPosts(rss.items);
 }
 
 module.exports = {
@@ -318,5 +379,7 @@ module.exports = {
   isPodcastEpisode,
   isWrittenArchiveItem,
   normalizeArchivePage,
+  mergeRssPosts,
+  postKey,
   ARCHIVE_PAGE_LIMIT,
 };

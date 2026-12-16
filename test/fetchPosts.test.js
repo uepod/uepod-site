@@ -429,3 +429,69 @@ test("fetchPosts follows Substack's nextCursor archive pages", async () => {
   require("node:assert").deepStrictEqual(calls, [0, "c2"]);
   require("node:assert").deepStrictEqual(posts.map((p) => p.title), ["A", "B"]);
 });
+
+test("merges written RSS posts the archive hasn't listed yet, newest first", async () => {
+  let rssCalls = 0;
+  const posts = await fetchPosts({
+    async getArchivePage(cursor) {
+      if (cursor) return { items: [], nextCursor: null };
+      return {
+        items: [
+          { id: 2, type: "newsletter", title: "Two episodes", slug: "two-episodes", canonical_url: "https://uepod.substack.com/p/two-episodes", post_date: "2026-11-22T23:31:12.579Z", description: "Archive copy." },
+          { id: 1, type: "newsletter", title: "Older", slug: "older", canonical_url: "https://uepod.substack.com/p/older", post_date: "2026-11-01T00:00:00Z" },
+        ],
+        nextCursor: null,
+      };
+    },
+    async getPostBody() { return ""; },
+    async getRssItems() {
+      rssCalls += 1;
+      return [
+        { title: "A Very Unit Economics Gift Guide", link: "https://uepod.substack.com/p/a-very-unit-economics-gift-guide", guid: "https://uepod.substack.com/p/a-very-unit-economics-gift-guide", isoDate: "2026-11-28T21:34:28.000Z", contentSnippet: "Items I use and love.", contentEncoded: "<p>one two three</p>", enclosure: { type: "image/jpeg", url: "https://example.com/a.png" } },
+        { title: "[Maple Craft Foods] Dave Ackert", link: "https://uepod.substack.com/p/maple-craft-foods", isoDate: "2026-11-24T11:00:00.000Z", enclosure: { type: "audio/mpeg", url: "https://example.com/a.mp3" } },
+        // Same post as the archive entry, linked with a query and trailing slash.
+        { title: "Two episodes (RSS copy)", link: "https://uepod.substack.com/p/two-episodes/?utm_source=rss", isoDate: "2026-11-22T23:31:12.000Z" },
+        { title: "Mid", link: "https://uepod.substack.com/p/mid", isoDate: "2026-11-10T00:00:00.000Z" },
+      ];
+    },
+  });
+
+  assert.equal(rssCalls, 1);
+  assert.deepEqual(posts.map((p) => p.title), [
+    "A Very Unit Economics Gift Guide",
+    "Two episodes",
+    "Mid",
+    "Older",
+  ]);
+  const gift = posts[0];
+  assert.deepEqual(Object.keys(gift).sort(), ["date", "excerpt", "id", "isoDate", "link", "readingTime", "title"]);
+  assert.equal(gift.link, "https://uepod.substack.com/p/a-very-unit-economics-gift-guide");
+  assert.equal(gift.date, "Nov 28, 2026");
+  assert.equal(gift.excerpt, "Items I use and love.");
+  assert.equal(gift.readingTime, "1 min read");
+  assert.equal(posts[1].excerpt, "Archive copy.");
+  assert.deepEqual(Object.keys(posts[1]).sort(), Object.keys(gift).sort());
+});
+
+test("uses the archive alone when RSS fails", async () => {
+  const posts = await withoutConsoleError(() => fetchPosts({
+    async getArchivePage(cursor) {
+      if (cursor) return { items: [], nextCursor: null };
+      return { items: [{ id: 1, type: "newsletter", title: "Only", slug: "only", post_date: "2026-11-01T00:00:00Z" }], nextCursor: null };
+    },
+    async getPostBody() { return ""; },
+    async getRssItems() { throw new Error("feed down"); },
+  }));
+  assert.deepEqual(posts.map((p) => p.title), ["Only"]);
+  assert.equal(posts[0].link, "https://uepod.substack.com/p/only");
+});
+
+test("postKey matches the same post across archive and RSS links", () => {
+  const { postKey } = require("../src/lib/fetchPosts");
+  assert.equal(
+    postKey("https://uepod.substack.com/p/On-Margins/?utm_source=rss#footnote"),
+    postKey("https://uepod.substack.com/p/on-margins")
+  );
+  assert.notEqual(postKey("https://uepod.substack.com/p/a"), postKey("https://uepod.substack.com/p/b"));
+  assert.equal(postKey(""), "");
+});
