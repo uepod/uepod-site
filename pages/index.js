@@ -208,6 +208,8 @@ function EpisodeCard({ ep, index }) {
         // so the title stays in the same column as the rows around it.
         gridTemplateColumns: "64px 190px 1fr auto",
         gap: "20px",
+        // start keeps the episode number and date top-aligned. The logo
+        // column centers on the text block via .episode-logo { align-self: center }.
         alignItems: "start",
         opacity: 0,
         animation: `fadeUp 0.4s ease ${index * 0.03}s forwards`,
