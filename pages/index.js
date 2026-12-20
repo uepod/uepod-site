@@ -1185,40 +1185,22 @@ export default function Home({ episodes, posts }) {
                   ))}
 
                 <aside className="start-here-callout">
-                  <div>
-                    <p className="start-here-callout-kicker">
-                      New to Unit Economics?
-                    </p>
-                    <p className="start-here-callout-title">
-                      Start Here
-                    </p>
-                    <p className="start-here-callout-copy">
-                      Seven episodes that give a new listener a feel for the
-                      show, the founders, and the decisions behind the
-                      businesses.
-                    </p>
-                  </div>
+                  <p className="start-here-callout-kicker">
+                    New to Unit Economics?
+                  </p>
+                  <p className="start-here-callout-title">
+                    Start Here
+                  </p>
+                  <p className="start-here-callout-copy">
+                    Seven episodes that give a new listener a feel for the
+                    show, the founders, and the decisions behind the
+                    businesses.
+                  </p>
                   <div className="start-here-callout-links">
-                    <a href="/start-here">Start Here</a>
-                    <a href="/playlists">Curated Playlists</a>
+                    <a href="/start-here">Start Here →</a>
+                    <a href="/playlists">Curated Playlists →</a>
                   </div>
                 </aside>
-
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "flex-start",
-                    marginTop: "28px",
-                  }}
-                >
-                  <NavButton
-                    label="View all →"
-                    active={false}
-                    onClick={() =>
-                      navigate("episodes")
-                    }
-                  />
-                </div>
               </div>
             </div>
           )}

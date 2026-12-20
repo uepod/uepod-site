@@ -51,7 +51,7 @@ export default function PlaylistsPage({ playlists }) {
             <a href="/#episodes">All episodes</a>
           </p>
 
-          <nav className="playlist-jump" aria-label="Playlists">
+          <div className="playlist-jump" role="navigation" aria-label="Playlists">
             {playlists.map((playlist) => (
               <a
                 key={playlist.slug}
@@ -74,7 +74,7 @@ export default function PlaylistsPage({ playlists }) {
                 {playlist.title}
               </a>
             ))}
-          </nav>
+          </div>
 
           {playlists.map((playlist) => (
             <section
