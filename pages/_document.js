@@ -2,8 +2,8 @@ import Document, { Html, Head, Main, NextScript } from "next/document";
 import { HOMEPAGE_DESCRIPTION } from "../src/lib/site";
 
 export default function MyDocument({ pathname }) {
-  // Episode, topic, category, glossary, partners, privacy, and 404 pages supply their own
-  // title, canonical, and social tags.
+  // Episode, topic, category, glossary, partners, privacy, start-here,
+  // playlists, and 404 pages supply their own title, canonical, and social tags.
   const omitDefaultSeo =
     (pathname || "").startsWith("/episodes") ||
     (pathname || "").startsWith("/topics") ||
@@ -11,7 +11,9 @@ export default function MyDocument({ pathname }) {
     pathname === "/404" ||
     pathname === "/glossary" ||
     pathname === "/partners" ||
-    pathname === "/privacy";
+    pathname === "/privacy" ||
+    pathname === "/start-here" ||
+    pathname === "/playlists";
 
   return (
     <Html lang="en">

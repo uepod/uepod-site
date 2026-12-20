@@ -349,7 +349,7 @@ test("committed mentions keep both directions and pins still lead", () => {
     assert.equal(Array.isArray(rows), true);
     pairs += rows.length;
   }
-  assert.equal(pairs, 24);
+  assert.equal(pairs, 25);
 
   const catalog = [
     note("great-circle-ventures-jacob-afriat", "Venture Capital", "venture fund"),

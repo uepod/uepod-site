@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/router";
 import {
   SpotifyIcon,
   AppleIcon,
@@ -13,6 +14,7 @@ import { SHOW_URLS } from "../lib/site";
 
 const NAV = [
   { href: "/", label: "Home" },
+  { href: "/start-here", label: "Start Here" },
   { href: "/#episodes", label: "Listen" },
   { href: "/#posts", label: "Read" },
   { href: "/#about", label: "About" },
@@ -70,7 +72,7 @@ function trackEvent(eventName, params = {}) {
   }
 }
 
-function NavAnchor({ href, children }) {
+function NavAnchor({ href, children, active }) {
   const [hovered, setHovered] = useState(false);
 
   return (
@@ -79,7 +81,11 @@ function NavAnchor({ href, children }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        color: hovered ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.6)",
+        color: active
+          ? "#fff"
+          : hovered
+            ? "rgba(255,255,255,0.75)"
+            : "rgba(255,255,255,0.6)",
         fontFamily: "var(--font-jetbrains-mono), monospace",
         fontSize: "12px",
         fontWeight: 400,
@@ -88,12 +94,20 @@ function NavAnchor({ href, children }) {
         textDecoration: "none",
         transition: "color 0.2s",
         padding: "4px 0",
-        borderBottom: "1px solid transparent",
+        borderBottom: active
+          ? "1px solid rgba(255,255,255,0.6)"
+          : "1px solid transparent",
       }}
     >
       {children}
     </a>
   );
+}
+
+function navIsActive(href, pathname) {
+  if (href === "/") return pathname === "/";
+  if (href.startsWith("/#")) return false;
+  return pathname === href;
 }
 
 function HoverLink({ href, hoverColor, children, onClick, label }) {
@@ -123,6 +137,8 @@ function HoverLink({ href, hoverColor, children, onClick, label }) {
 }
 
 export default function SiteChrome({ children }) {
+  const router = useRouter();
+  const pathname = router.pathname || "";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const contentRef = useRef(null);
@@ -185,10 +201,14 @@ export default function SiteChrome({ children }) {
 
         <div
           className="nav-links"
-          style={{ display: "flex", gap: "32px", alignItems: "center" }}
+          style={{ display: "flex", gap: "24px", alignItems: "center" }}
         >
           {NAV.map(({ href, label }) => (
-            <NavAnchor key={href} href={href}>
+            <NavAnchor
+              key={href}
+              href={href}
+              active={navIsActive(href, pathname)}
+            >
               {label}
             </NavAnchor>
           ))}
@@ -212,7 +232,9 @@ export default function SiteChrome({ children }) {
             href={href}
             onClick={() => setMenuOpen(false)}
             style={{
-              color: "rgba(255,255,255,0.75)",
+              color: navIsActive(href, pathname)
+                ? "#fff"
+                : "rgba(255,255,255,0.75)",
               fontFamily: "var(--font-jetbrains-mono), monospace",
               fontSize: "18px",
               fontWeight: 400,
