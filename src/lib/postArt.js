@@ -6,6 +6,7 @@
  */
 
 const POST_ART = {
+  "availability-does-not-equal-distribution": { file: "20", dw: 47.1, dh: 67, mw: 28.8, mh: 40.9 },
   "on-networks-reputation-and-trust": { file: "19", dw: 76.6, dh: 41.2, mw: 46.8, mh: 25.2 },
   "brand-is-the-moat": { file: "18", dw: 74.5, dh: 42.4, mw: 45.5, mh: 25.9 },
   "a-very-unit-economics-gift-guide": { file: "17", dw: 61.7, dh: 51.1, mw: 37.7, mh: 31.2 },
