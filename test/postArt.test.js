@@ -5,6 +5,19 @@ const path = require("path");
 
 const { POST_ART, postSlug, postArtFor } = require("../src/lib/postArt");
 
+test("maps the availability essay to the hand-truck piece", () => {
+  const art = postArtFor({
+    link: "https://uepod.substack.com/p/availability-does-not-equal-distribution",
+    title: "AVAILABILITY DOES NOT EQUAL DISTRIBUTION.",
+  });
+  assert.equal(art.slug, "availability-does-not-equal-distribution");
+  assert.equal(art.src, "/read-art/20.png");
+  assert.equal(art.dw, 47.1);
+  assert.equal(art.dh, 67);
+  assert.equal(art.mw, 28.8);
+  assert.equal(art.mh, 40.9);
+});
+
 test("maps a newsletter by its Substack slug, not list position", () => {
   const art = postArtFor({
     link: "https://uepod.substack.com/p/a-very-unit-economics-gift-guide",
@@ -65,7 +78,7 @@ test("a post without art, or without a slug, gets an empty slot", () => {
 
 test("every mapped piece has a file and the approved size", () => {
   const dir = path.join(__dirname, "../public/read-art");
-  assert.equal(Object.keys(POST_ART).length, 19);
+  assert.equal(Object.keys(POST_ART).length, 20);
   for (const [slug, art] of Object.entries(POST_ART)) {
     const file = path.join(dir, `${art.file}.png`);
     assert.equal(fs.existsSync(file), true, `${slug} missing ${file}`);
