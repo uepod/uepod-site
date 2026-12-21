@@ -26,6 +26,19 @@ test("ignores a non-csv body", () => {
   assert.deepEqual(parseSheetCsv("<html>sign in</html>"), {});
 });
 
+test("reads the Substack column regardless of header casing", () => {
+  const rows = parseSheetCsv(
+    [
+      "slug,brand,Substack",
+      "tuneshine-tobias-butler,Tuneshine,https://uepod.substack.com/p/tuneshine-tobias-butler",
+    ].join("\n")
+  );
+  assert.equal(
+    rows["tuneshine-tobias-butler"].substack,
+    "https://uepod.substack.com/p/tuneshine-tobias-butler"
+  );
+});
+
 test("uses the live sheet when it has rows", async () => {
   let calls = 0;
   const rows = await fetchSheetData({

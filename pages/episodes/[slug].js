@@ -25,7 +25,6 @@ import { categoryPath } from "../../src/lib/categories";
 import { withFrom } from "../../src/lib/fromLink";
 import BackLink from "../../src/components/BackLink";
 import { trackListenClick } from "../../src/lib/listenTracking";
-import { substackUrlFor } from "../../src/lib/substackLinks";
 import PlatformIconLinks from "../../src/components/PlatformIconLinks";
 import { descriptionBlocksForPage } from "../../src/lib/sponsorRead";
 
@@ -541,9 +540,9 @@ export async function getStaticProps({ params }) {
 
   return {
     props: {
-      episode: JSON.parse(
-        JSON.stringify({ ...episode, substack: substackUrlFor(episode.slug) })
-      ),
+      // Keep the Substack URL fetchEpisodeDirectory already resolved:
+      // Episode Metadata sheet first, data/episode-substack.json as fallback.
+      episode: JSON.parse(JSON.stringify(episode)),
       related: JSON.parse(JSON.stringify(related)),
       terms: termsForEpisode(episode.slug),
     },
