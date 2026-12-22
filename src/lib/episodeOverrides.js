@@ -111,13 +111,13 @@ const episodeOverrides = {
   "nymzo-elliott-walker-tim-hucklesby": {
     brand: "Nymzo",
     guest: "Elliott Walker & Tim Hucklesby",
-    category: "Games & Leisure",
+    category: "Toys & Games",
     desc: "A modern chess brand built from scratch: tooling decisions, material choices, MOQs, and bootstrapping a premium physical product.",
   },
   "young-jerks-weastcoast": {
     brand: "Young Jerks / Weastcoast",
     guest: "Dan Cassaro, Dan Christofferson & Meg Yahashi",
-    category: "Games & Leisure",
+    category: "Toys & Games",
     desc: "From branding studio to board game company: product development, manufacturing, and running two businesses simultaneously.",
   },
   "bezi-ilay-karateke": {
@@ -147,7 +147,7 @@ const episodeOverrides = {
   "stonemaier-games-jamey-stegmaier": {
     brand: "Stonemaier Games",
     guest: "Jamey Stegmaier",
-    category: "Games & Leisure",
+    category: "Toys & Games",
     desc: "From Kickstarter to $20-25M in revenue: tabletop game publishing, direct-to-consumer logistics, and bringing joy to tabletops worldwide.",
   },
   "spring-mulberry-kathryn-shaw": {
@@ -171,7 +171,7 @@ const episodeOverrides = {
   "le-puzz-alistair-matthews-michael-hunter": {
     brand: "Le Puzz",
     guest: "Alistair Matthews & Michael Hunter",
-    category: "Games & Leisure",
+    category: "Toys & Games",
     desc: "Artist-run jigsaw puzzles from Brooklyn: pandemic origins, sourcing from existing collections, and turning a hobby into a full-time business.",
   },
   "alecs-ice-cream-trailer": {
