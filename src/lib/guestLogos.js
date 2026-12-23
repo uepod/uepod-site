@@ -23,6 +23,51 @@ export const GUEST_LOGOS = {
     "h": 74.6,
     "src": "/logos/guests/unit-economics-globe.svg"
   },
+  "wizard-wellness-lorne-lucree": {
+    "brand": "Wizard Wellness",
+    "w": 140.6,
+    "h": 28.5
+  },
+  "listen-ellen-wilcox": {
+    "brand": "Listen",
+    "w": 150.0,
+    "h": 27.9
+  },
+  "garnet-benjamin-laufer": {
+    "brand": "Garnet",
+    "w": 150.0,
+    "h": 24.4
+  },
+  "lola-kelly-murphy": {
+    "brand": "LOLA",
+    "w": 150.0,
+    "h": 37.5
+  },
+  "magic-milk-kevin-young": {
+    "brand": "Magic Milk",
+    "w": 109.9,
+    "h": 43.1
+  },
+  "heiree-emily-willett": {
+    "brand": "Heiree",
+    "w": 148.9,
+    "h": 40.6
+  },
+  "fruit-of-the-loom": {
+    "brand": "Fruit of the Loom",
+    "w": 84.0,
+    "h": 54.4
+  },
+  "bark-bitter-nick-nemeth": {
+    "brand": "Bark & Bitter",
+    "w": 132.1,
+    "h": 29.7
+  },
+  "blake-mycoskie": {
+    "brand": "Blake Mycoskie",
+    "w": 109.5,
+    "h": 37.4
+  },
   "the-hess-toy-truck": {
     "brand": "The Hess Toy Truck",
     "w": 119.1,
