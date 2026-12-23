@@ -23,6 +23,11 @@ export const GUEST_LOGOS = {
     "h": 74.6,
     "src": "/logos/guests/unit-economics-globe.svg"
   },
+  "the-hess-toy-truck": {
+    "brand": "The Hess Toy Truck",
+    "w": 119.1,
+    "h": 31.4
+  },
   "openhouse-chris-breen": {
     "brand": "Openhouse",
     "w": 150.0,
