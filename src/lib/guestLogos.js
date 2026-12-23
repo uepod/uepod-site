@@ -68,6 +68,11 @@ export const GUEST_LOGOS = {
     "w": 109.5,
     "h": 37.4
   },
+  "the-hess-toy-truck": {
+    "brand": "The Hess Toy Truck",
+    "w": 119.1,
+    "h": 31.4
+  },
   "openhouse-chris-breen": {
     "brand": "Openhouse",
     "w": 150.0,
