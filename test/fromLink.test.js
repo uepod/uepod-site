@@ -42,4 +42,23 @@ test("in-app links remember the page they came from", () => {
     ).href,
     "/playlists"
   );
+  assert.equal(
+    withFrom(
+      "/episodes/light-joe-hollier",
+      "/start-here/quiz?pick=A",
+      "Start Here"
+    ),
+    "/episodes/light-joe-hollier?from=%2Fstart-here%2Fquiz%3Fpick%3DA&fromName=Start+Here"
+  );
+  assert.equal(
+    backLinkFromSearch(
+      "?from=%2Fstart-here%2Fquiz%3Fpick%3DA&fromName=Start+Here",
+      "/episodes/light-joe-hollier"
+    ).href,
+    "/start-here/quiz?pick=A"
+  );
+  assert.equal(
+    withFrom("/episodes/light-joe-hollier", "/start-here/quiz?pick=Z", "Start Here"),
+    "/episodes/light-joe-hollier"
+  );
 });

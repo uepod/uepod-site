@@ -107,6 +107,9 @@ function NavAnchor({ href, children, active }) {
 function navIsActive(href, pathname) {
   if (href === "/") return pathname === "/";
   if (href.startsWith("/#")) return false;
+  if (href === "/start-here") {
+    return pathname === "/start-here" || pathname.startsWith("/start-here/");
+  }
   return pathname === href;
 }
 

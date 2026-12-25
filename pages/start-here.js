@@ -20,6 +20,9 @@ export default function StartHerePage({ episodes }) {
         <article className="content-section editorial-page">
           <p className="editorial-kicker">New listeners</p>
           <h1>Start Here</h1>
+          <p className="start-here-quiz-link">
+            <a href="/start-here/quiz">Not sure where to start? →</a>
+          </p>
           <p className="editorial-intro">{START_HERE_INTRO}</p>
           <p className="editorial-related">
             <a href="/playlists">Curated Playlists</a>

@@ -1,8 +1,11 @@
 const FROM_PATH =
   /^\/(?:(?:episodes|topics|category)\/[a-z0-9]+(?:-[a-z0-9]+)*|start-here|playlists)$/;
+const QUIZ_FROM_PATH =
+  /^\/start-here\/quiz(?:\?(?:step=(?:made|sold)|pick=[A-D]))?$/;
 
 function isSafeFromPath(value) {
-  return FROM_PATH.test(String(value || ""));
+  const path = String(value || "");
+  return FROM_PATH.test(path) || QUIZ_FROM_PATH.test(path);
 }
 
 function isSafeFromName(value) {
