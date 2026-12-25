@@ -31,4 +31,15 @@ test("in-app links remember the page they came from", () => {
     null
   );
   assert.equal(withFrom("https://evil.example", "/topics/manufacturing", "Manufacturing"), "https://evil.example");
+  assert.equal(
+    withFrom("/episodes/terra-kaffe-sahand-dilmaghani", "/start-here", "Start Here"),
+    "/episodes/terra-kaffe-sahand-dilmaghani?from=%2Fstart-here&fromName=Start+Here"
+  );
+  assert.equal(
+    backLinkFromSearch(
+      "?from=%2Fplaylists&fromName=Curated+Playlists",
+      "/episodes/terra-kaffe-sahand-dilmaghani"
+    ).href,
+    "/playlists"
+  );
 });

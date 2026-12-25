@@ -1,4 +1,5 @@
-const FROM_PATH = /^\/(episodes|topics|category)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const FROM_PATH =
+  /^\/(?:(?:episodes|topics|category)\/[a-z0-9]+(?:-[a-z0-9]+)*|start-here|playlists)$/;
 
 function isSafeFromPath(value) {
   return FROM_PATH.test(String(value || ""));

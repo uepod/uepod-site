@@ -907,12 +907,13 @@ export default function Home({ episodes, posts }) {
             className="nav-links"
             style={{
               display: "flex",
-              gap: "32px",
+              gap: "24px",
               alignItems: "center",
             }}
           >
             {[
               { key: "home", label: "Home" },
+              { key: "start-here", label: "Start Here", href: "/start-here" },
               { key: "episodes", label: "Listen" },
               { key: "posts", label: "Read" },
               { key: "about", label: "About" },
@@ -949,6 +950,7 @@ export default function Home({ episodes, posts }) {
         >
           {[
             { key: "home", label: "Home" },
+            { key: "start-here", label: "Start Here", href: "/start-here" },
             { key: "episodes", label: "Listen" },
             { key: "posts", label: "Read" },
             { key: "about", label: "About" },
@@ -1182,21 +1184,23 @@ export default function Home({ episodes, posts }) {
                     />
                   ))}
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "flex-start",
-                    marginTop: "28px",
-                  }}
-                >
-                  <NavButton
-                    label="View all →"
-                    active={false}
-                    onClick={() =>
-                      navigate("episodes")
-                    }
-                  />
-                </div>
+                <aside className="start-here-callout">
+                  <p className="start-here-callout-kicker">
+                    New to Unit Economics?
+                  </p>
+                  <p className="start-here-callout-title">
+                    Start Here
+                  </p>
+                  <p className="start-here-callout-copy">
+                    Seven episodes that give a new listener a feel for the
+                    show, the founders, and the decisions behind the
+                    businesses.
+                  </p>
+                  <div className="start-here-callout-links">
+                    <a href="/start-here">Start Here →</a>
+                    <a href="/playlists">Curated Playlists →</a>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
@@ -1224,6 +1228,7 @@ export default function Home({ episodes, posts }) {
                   flexWrap: "wrap",
                 }}
               >
+                <div>
                 <h2
                   style={{
                     fontFamily:
@@ -1237,6 +1242,12 @@ export default function Home({ episodes, posts }) {
                 >
                   Episodes
                 </h2>
+                <p className="episodes-editorial-links">
+                  <a href="/start-here">Start Here</a>
+                  <span aria-hidden="true"> · </span>
+                  <a href="/playlists">Curated Playlists</a>
+                </p>
+                </div>
 
                 <div
                   style={{

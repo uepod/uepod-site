@@ -65,6 +65,8 @@ test("llms.txt lists every episode newest first with the on-site title", () => {
     new RegExp(
       [
         "## More",
+        `- \\[Start Here\\]\\(${PUBLIC_SITE_URL}/start-here\\): seven episodes for new listeners`,
+        `- \\[Curated Playlists\\]\\(${PUBLIC_SITE_URL}/playlists\\): editorial lists from the archive`,
         `- \\[Glossary\\]\\(${PUBLIC_SITE_URL}/glossary\\): industry terms used on the show`,
         `- \\[Partners\\]\\(${PUBLIC_SITE_URL}/partners\\)`,
         `- \\[Newsletter\\]\\(${SHOW_URLS.substack.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\)`,
