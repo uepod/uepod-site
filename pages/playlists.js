@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import SiteChrome from "../src/components/SiteChrome";
 import EpisodeRow from "../src/components/EpisodeRow";
 import EditorialHead from "../src/components/EditorialHead";
@@ -29,13 +29,37 @@ function scrollToPlaylist(id) {
   scroller.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
+function playlistCountLabel(count) {
+  return `${count} episode${count === 1 ? "" : "s"}`;
+}
+
 export default function PlaylistsPage({ playlists }) {
+  const [openSlug, setOpenSlug] = useState("");
+
   useEffect(() => {
-    const id = window.location.hash.replace("#", "");
-    if (!id) return undefined;
-    const frame = requestAnimationFrame(() => scrollToPlaylist(id));
-    return () => cancelAnimationFrame(frame);
+    const openFromHash = () => {
+      const id = window.location.hash.replace("#", "");
+      if (!id) return;
+      setOpenSlug(id);
+      requestAnimationFrame(() => scrollToPlaylist(id));
+    };
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
+
+  const togglePlaylist = (slug) => {
+    setOpenSlug((current) => {
+      const next = current === slug ? "" : slug;
+      if (next) {
+        history.replaceState(null, "", `#${next}`);
+      } else if (window.location.hash) {
+        history.replaceState(null, "", PATH);
+      }
+      return next;
+    });
+  };
 
   return (
     <>
@@ -51,51 +75,58 @@ export default function PlaylistsPage({ playlists }) {
             <a href="/#episodes">All episodes</a>
           </p>
 
-          <div className="playlist-jump" role="navigation" aria-label="Playlists">
-            {playlists.map((playlist) => (
-              <a
-                key={playlist.slug}
-                href={`#${playlist.slug}`}
-                onClick={(event) => {
-                  if (
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                  ) {
-                    return;
-                  }
-                  event.preventDefault();
-                  scrollToPlaylist(playlist.slug);
-                  history.replaceState(null, "", `#${playlist.slug}`);
-                }}
-              >
-                {playlist.title}
-              </a>
-            ))}
+          <div className="playlist-accordion">
+            {playlists.map((playlist) => {
+              const expanded = openSlug === playlist.slug;
+              const panelId = `${playlist.slug}-panel`;
+              return (
+                <section
+                  key={playlist.slug}
+                  id={playlist.slug}
+                  className={`playlist-section${expanded ? " is-open" : ""}`}
+                  aria-labelledby={`${playlist.slug}-heading`}
+                >
+                  <h2 id={`${playlist.slug}-heading`}>
+                    <button
+                      type="button"
+                      className="playlist-toggle"
+                      aria-expanded={expanded}
+                      aria-controls={panelId}
+                      onClick={() => togglePlaylist(playlist.slug)}
+                    >
+                      <span className="playlist-toggle-copy">
+                        <span className="playlist-toggle-title">
+                          {playlist.title}
+                        </span>
+                        <span className="playlist-toggle-subtitle">
+                          {playlist.subtitle}
+                        </span>
+                      </span>
+                      <span className="playlist-toggle-count">
+                        {playlistCountLabel(playlist.episodes.length)}
+                      </span>
+                      <span className="playlist-toggle-icon" aria-hidden="true">
+                        {expanded ? "−" : "+"}
+                      </span>
+                    </button>
+                  </h2>
+                  {expanded ? (
+                    <div id={panelId} className="playlist-panel">
+                      {playlist.episodes.map((episode, index) => (
+                        <EpisodeRow
+                          key={`${playlist.slug}-${episode.slug}`}
+                          ep={episode}
+                          index={index}
+                          fromPath={PATH}
+                          fromName="Curated Playlists"
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                </section>
+              );
+            })}
           </div>
-
-          {playlists.map((playlist) => (
-            <section
-              key={playlist.slug}
-              id={playlist.slug}
-              className="playlist-section"
-              aria-labelledby={`${playlist.slug}-heading`}
-            >
-              <h2 id={`${playlist.slug}-heading`}>{playlist.title}</h2>
-              <p className="playlist-subtitle">{playlist.subtitle}</p>
-              {playlist.episodes.map((episode, index) => (
-                <EpisodeRow
-                  key={`${playlist.slug}-${episode.slug}`}
-                  ep={episode}
-                  index={index}
-                  fromPath={PATH}
-                  fromName="Curated Playlists"
-                />
-              ))}
-            </section>
-          ))}
         </article>
       </SiteChrome>
     </>

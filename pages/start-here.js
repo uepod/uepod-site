@@ -17,7 +17,7 @@ export default function StartHerePage({ episodes }) {
     <>
       <EditorialHead title={TITLE} description={START_HERE_INTRO} path={PATH} />
       <SiteChrome>
-        <article className="content-section editorial-page">
+        <article className="content-section editorial-page start-here-page">
           <p className="editorial-kicker">New listeners</p>
           <h1>Start Here</h1>
           <p className="start-here-quiz-link">

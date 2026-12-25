@@ -12,8 +12,15 @@ test("every guest logo has a Substack post and a file, and the reverse", async (
   // Logos can be added before an episode is published and converted to a
   // native Substack post. Those slugs are listed here until their post exists.
   const awaitingSubstack = [
-    "tuneshine-tobias-butler",
-    "easy-does-it-kellen-roland",
+    "wizard-wellness-lorne-lucree",
+    "listen-ellen-wilcox",
+    "garnet-benjamin-laufer",
+    "lola-kelly-murphy",
+    "magic-milk-kevin-young",
+    "heiree-emily-willett",
+    "fruit-of-the-loom",
+    "bark-bitter-nick-nemeth",
+    "blake-mycoskie",
   ];
   const missingSubstack = Object.keys(GUEST_LOGOS).filter(
     (slug) => !substackUrlFor(slug) && !awaitingSubstack.includes(slug)

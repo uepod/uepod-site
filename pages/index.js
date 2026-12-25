@@ -913,7 +913,6 @@ export default function Home({ episodes, posts }) {
           >
             {[
               { key: "home", label: "Home" },
-              { key: "start-here", label: "Start Here", href: "/start-here" },
               { key: "episodes", label: "Listen" },
               { key: "posts", label: "Read" },
               { key: "about", label: "About" },
@@ -950,7 +949,6 @@ export default function Home({ episodes, posts }) {
         >
           {[
             { key: "home", label: "Home" },
-            { key: "start-here", label: "Start Here", href: "/start-here" },
             { key: "episodes", label: "Listen" },
             { key: "posts", label: "Read" },
             { key: "about", label: "About" },
@@ -1185,12 +1183,12 @@ export default function Home({ episodes, posts }) {
                   ))}
 
                 <aside className="start-here-callout">
-                  <p className="start-here-callout-kicker">
-                    New to Unit Economics?
-                  </p>
-                  <p className="start-here-callout-title">
-                    Start Here
-                  </p>
+                  <div className="start-here-callout-head">
+                    <p className="start-here-callout-title">Start Here</p>
+                    <a className="start-here-callout-quiz" href="/start-here/quiz">
+                      Not sure where to start? →
+                    </a>
+                  </div>
                   <p className="start-here-callout-copy">
                     Seven episodes that give a new listener a feel for the
                     show, the founders, and the decisions behind the
@@ -1228,7 +1226,7 @@ export default function Home({ episodes, posts }) {
                   flexWrap: "wrap",
                 }}
               >
-                <div>
+                <div className="episodes-header-main">
                 <h2
                   style={{
                     fontFamily:
@@ -1243,8 +1241,8 @@ export default function Home({ episodes, posts }) {
                   Episodes
                 </h2>
                 <p className="episodes-editorial-links">
+                  <a href="/start-here/quiz">Not sure where to start? →</a>
                   <a href="/start-here">Start Here</a>
-                  <span aria-hidden="true"> · </span>
                   <a href="/playlists">Curated Playlists</a>
                 </p>
                 </div>

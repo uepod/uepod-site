@@ -14,7 +14,6 @@ import { SHOW_URLS } from "../lib/site";
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/start-here", label: "Start Here" },
   { href: "/#episodes", label: "Listen" },
   { href: "/#posts", label: "Read" },
   { href: "/#about", label: "About" },
@@ -107,9 +106,6 @@ function NavAnchor({ href, children, active }) {
 function navIsActive(href, pathname) {
   if (href === "/") return pathname === "/";
   if (href.startsWith("/#")) return false;
-  if (href === "/start-here") {
-    return pathname === "/start-here" || pathname.startsWith("/start-here/");
-  }
   return pathname === href;
 }
 
