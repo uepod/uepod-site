@@ -24,10 +24,9 @@ const TITLE = "Start Here Quiz | Unit Economics";
 const DESCRIPTION =
   "Answer two questions to get a short list of Unit Economics episodes.";
 
-function queryFromRouter(router) {
+function queryFromRouter(router, initialQuery) {
   if (router.isReady) return router.query || {};
-  const search = String(router.asPath || "").split("?")[1] || "";
-  return Object.fromEntries(new URLSearchParams(search));
+  return initialQuery || {};
 }
 
 function shouldClientNavigate(event) {
@@ -68,9 +67,9 @@ function QuizChoice({ choice, router }) {
   );
 }
 
-export default function StartHereQuizPage({ results }) {
+export default function StartHereQuizPage({ results, initialQuery }) {
   const router = useRouter();
-  const query = queryFromRouter(router);
+  const query = queryFromRouter(router, initialQuery);
   const view = quizViewFromQuery(query);
   const fromPath = quizFromPath(query);
 
@@ -158,7 +157,7 @@ export default function StartHereQuizPage({ results }) {
   );
 }
 
-export async function getStaticProps() {
+export async function getServerSideProps({ query }) {
   const episodes = await fetchEpisodes().catch((err) => {
     if (err.sheetUnavailable) throw err;
     console.error("Start Here quiz episode fetch failed:", err.message);
@@ -170,7 +169,10 @@ export async function getStaticProps() {
   return {
     props: {
       results: JSON.parse(JSON.stringify(resolveQuizResults(episodes))),
+      initialQuery: {
+        step: typeof query.step === "string" ? query.step : "",
+        pick: typeof query.pick === "string" ? query.pick : "",
+      },
     },
-    revalidate: 900,
   };
 }
