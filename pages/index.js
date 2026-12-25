@@ -1628,7 +1628,7 @@ export default function Home({ episodes, posts }) {
                       lineHeight: 1.75,
                       color:
                         "rgba(255,255,255,0.75)",
-                      marginTop: "16px",
+                      marginTop: "40px",
                     }}
                   >
                     Produced by{" "}
