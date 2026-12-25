@@ -3,7 +3,7 @@ import { HOMEPAGE_DESCRIPTION } from "../src/lib/site";
 
 export default function MyDocument({ pathname }) {
   // Episode, topic, category, glossary, partners, privacy, start-here,
-  // start-here/quiz, playlists, and 404 pages supply their own title, canonical, and social tags.
+  // and 404 pages supply their own title, canonical, and social tags.
   const omitDefaultSeo =
     (pathname || "").startsWith("/episodes") ||
     (pathname || "").startsWith("/topics") ||
@@ -12,9 +12,7 @@ export default function MyDocument({ pathname }) {
     pathname === "/glossary" ||
     pathname === "/partners" ||
     pathname === "/privacy" ||
-    pathname === "/start-here" ||
-    pathname === "/start-here/quiz" ||
-    pathname === "/playlists";
+    pathname === "/start-here";
 
   return (
     <Html lang="en">

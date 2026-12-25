@@ -28,16 +28,6 @@ function generateSiteMap(episodes) {
     <priority>0.8</priority>
   </url>`,
     `  <url>
-    <loc>${SITE_URL}/start-here/quiz</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`,
-    `  <url>
-    <loc>${SITE_URL}/playlists</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>`,
-    `  <url>
     <loc>${SITE_URL}/glossary</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

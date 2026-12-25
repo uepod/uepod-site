@@ -1,11 +1,11 @@
 const FROM_PATH =
-  /^\/(?:(?:episodes|topics|category)\/[a-z0-9]+(?:-[a-z0-9]+)*|start-here|playlists)$/;
-const QUIZ_FROM_PATH =
-  /^\/start-here\/quiz(?:\?(?:step=(?:made|sold)|pick=[A-D]))?$/;
+  /^\/(?:(?:episodes|topics|category)\/[a-z0-9]+(?:-[a-z0-9]+)*|start-here)$/;
+const START_HERE_FROM_PATH =
+  /^\/start-here(?:\?topic=(?:hardware|design|distribution|pricing|all))?$/;
 
 function isSafeFromPath(value) {
   const path = String(value || "");
-  return FROM_PATH.test(path) || QUIZ_FROM_PATH.test(path);
+  return FROM_PATH.test(path) || START_HERE_FROM_PATH.test(path);
 }
 
 function isSafeFromName(value) {

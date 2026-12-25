@@ -1183,20 +1183,16 @@ export default function Home({ episodes, posts }) {
                   ))}
 
                 <aside className="start-here-callout">
-                  <div className="start-here-callout-head">
-                    <p className="start-here-callout-title">Start Here</p>
-                    <a className="start-here-callout-quiz" href="/start-here/quiz">
-                      Not sure where to start? →
-                    </a>
-                  </div>
+                  <p className="start-here-callout-title">
+                    Not sure where to start?
+                  </p>
                   <p className="start-here-callout-copy">
                     Seven episodes that give a new listener a feel for the
                     show, the founders, and the decisions behind the
                     businesses.
                   </p>
                   <div className="start-here-callout-links">
-                    <a href="/start-here">Start Here →</a>
-                    <a href="/playlists">Curated Playlists →</a>
+                    <a href="/start-here">START HERE →</a>
                   </div>
                 </aside>
               </div>
@@ -1241,9 +1237,7 @@ export default function Home({ episodes, posts }) {
                   Episodes
                 </h2>
                 <p className="episodes-editorial-links">
-                  <a href="/start-here/quiz">Not sure where to start? →</a>
-                  <a href="/start-here">Start Here</a>
-                  <a href="/playlists">Curated Playlists</a>
+                  <a href="/start-here">Not sure where to start? →</a>
                 </p>
                 </div>
 

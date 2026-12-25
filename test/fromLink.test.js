@@ -36,29 +36,22 @@ test("in-app links remember the page they came from", () => {
     "/episodes/terra-kaffe-sahand-dilmaghani?from=%2Fstart-here&fromName=Start+Here"
   );
   assert.equal(
-    backLinkFromSearch(
-      "?from=%2Fplaylists&fromName=Curated+Playlists",
-      "/episodes/terra-kaffe-sahand-dilmaghani"
-    ).href,
-    "/playlists"
-  );
-  assert.equal(
     withFrom(
       "/episodes/light-joe-hollier",
-      "/start-here/quiz?pick=A",
+      "/start-here?topic=hardware",
       "Start Here"
     ),
-    "/episodes/light-joe-hollier?from=%2Fstart-here%2Fquiz%3Fpick%3DA&fromName=Start+Here"
+    "/episodes/light-joe-hollier?from=%2Fstart-here%3Ftopic%3Dhardware&fromName=Start+Here"
   );
   assert.equal(
     backLinkFromSearch(
-      "?from=%2Fstart-here%2Fquiz%3Fpick%3DA&fromName=Start+Here",
+      "?from=%2Fstart-here%3Ftopic%3Dhardware&fromName=Start+Here",
       "/episodes/light-joe-hollier"
     ).href,
-    "/start-here/quiz?pick=A"
+    "/start-here?topic=hardware"
   );
   assert.equal(
-    withFrom("/episodes/light-joe-hollier", "/start-here/quiz?pick=Z", "Start Here"),
+    withFrom("/episodes/light-joe-hollier", "/start-here?topic=quiz", "Start Here"),
     "/episodes/light-joe-hollier"
   );
 });

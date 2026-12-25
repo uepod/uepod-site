@@ -26,7 +26,11 @@ const nextConfig = {
       { source: '/episodes/shelf-stable-what-happened-to-jones-soda', destination: '/episodes/what-happened-to-jones-soda', permanent: true },
       { source: '/api/og/shelf-stable-what-happened-to-jones-soda', destination: '/api/og/what-happened-to-jones-soda', permanent: true },
     ];
-    return [...runway, ...jonesSoda];
+    // The Start Here quiz preview now lives on /start-here as the four-tab picker.
+    const startHereQuiz = [
+      { source: '/start-here/quiz', destination: '/start-here', permanent: false },
+    ];
+    return [...runway, ...jonesSoda, ...startHereQuiz];
   },
   async headers() {
     return [
