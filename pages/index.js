@@ -1653,7 +1653,7 @@ export default function Home({ episodes, posts }) {
                 <div className="about-image">
                   <div className="about-portrait">
                     <img
-                      src="/josh-about.png"
+                      src="/josh-about.jpg"
                       alt="Josh Stabinsky"
                       width={3437}
                       height={4833}

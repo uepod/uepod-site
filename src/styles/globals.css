@@ -212,8 +212,7 @@ a {
   width: 100%;
   height: auto;
   aspect-ratio: 3437 / 4833;
-  object-fit: cover;
-  object-position: 50% 42%;
+  object-fit: contain;
   filter: brightness(0.84) contrast(1.06);
 }
 
@@ -376,8 +375,7 @@ a {
     left: auto !important;
     right: auto !important;
     aspect-ratio: 3437 / 4833 !important;
-    object-fit: cover !important;
-    object-position: 50% 42% !important;
+    object-fit: contain !important;
   }
 
   .about-grid h2,
