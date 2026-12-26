@@ -31,6 +31,7 @@ const ABOUT_LAYOUTS = [
   { slug: "tight-original-photo", label: "Tight (Original Photo)" },
   { slug: "tight-right-aligned", label: "Tight (Right-Aligned)" },
   { slug: "tight-justified", label: "Tight (Justified)" },
+  { slug: "tight-justified-clean", label: "Tight (Justified Clean)" },
   { slug: "single-column", label: "Single Column" },
   { slug: "current", label: "Current" },
 ];
@@ -41,6 +42,7 @@ const TIGHT_CLUSTER_LAYOUTS = new Set([
   "tight-original-photo",
   "tight-right-aligned",
   "tight-justified",
+  "tight-justified-clean",
 ]);
 
 function aboutLayoutClassName(layout) {
@@ -50,6 +52,9 @@ function aboutLayoutClassName(layout) {
     TIGHT_CLUSTER_LAYOUTS.has(layout)
   ) {
     classes.push("about-layout-tight-cluster");
+  }
+  if (layout === "tight-justified-clean") {
+    classes.push("about-layout-tight-justified");
   }
   return classes.join(" ");
 }

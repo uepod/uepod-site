@@ -398,7 +398,7 @@ a {
 .about-layout-menu {
   display: flex;
   flex-direction: column;
-  min-width: 220px;
+  min-width: 236px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.94);
 }
@@ -461,6 +461,21 @@ a {
   hyphens: auto;
   -webkit-hyphens: auto;
   hyphenate-limit-chars: 6 3 3;
+}
+
+.about-layout-tight-justified-clean .about-listen {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .about-layout-tight-justified-clean .about-image {
+    /* Drop the portrait so its top meets the first lede line, below ABOUT. */
+    margin-top: 80px;
+  }
+
+  .about-layout-tight-justified-clean .about-portrait {
+    width: 300px;
+  }
 }
 
 .about-layout-menu button {
