@@ -546,4 +546,27 @@ test("episode icon links run Spotify, YouTube, Apple, Substack and skip fallback
   );
   assert.equal(substackUrlFor("no-such-episode"), null);
   assert.equal(substackUrlFor(""), null);
+  assert.equal(
+    substackUrlFor(
+      "brand-new-episode",
+      "https://uepod.substack.com/p/brand-new-episode"
+    ),
+    "https://uepod.substack.com/p/brand-new-episode"
+  );
+  assert.equal(substackUrlFor("brand-new-episode"), null);
+  assert.equal(
+    substackUrlFor("tuneshine-tobias-butler"),
+    "https://uepod.substack.com/p/tuneshine-tobias-butler"
+  );
+});
+
+test("episode pages keep the sheet-resolved Substack URL", () => {
+  const fs = require("fs");
+  const path = require("path");
+  const src = fs.readFileSync(
+    path.join(__dirname, "../pages/episodes/[slug].js"),
+    "utf8"
+  );
+  assert.doesNotMatch(src, /substack:\s*substackUrlFor\(episode\.slug\)/);
+  assert.match(src, /JSON\.parse\(JSON\.stringify\(episode\)\)/);
 });

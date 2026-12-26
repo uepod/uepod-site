@@ -82,7 +82,9 @@ https://www.linkedin.com/in/example
 
 `/in/…` and `/pub/…` are accepted. Anything else is ignored, and the site never invents a URL. On the next regeneration the guest line, and the first mention of that guest in the show notes, open the profile in a new tab. If a future RSS item contains a real profile anchor, that link is kept and the column is unnecessary for that episode. A sheet value wins when both exist.
 
-The Listen section is a Spotify / Apple Podcasts / YouTube tab switcher built from the episode links in the sheet. Spotify uses the dark embed theme. Only the selected player is loaded, and it loads lazily. A missing episode link omits that tab. There is no second row of outbound buttons. Substack stays in the site footer.
+The Listen section is a Spotify / Apple Podcasts / YouTube tab switcher built from the episode links in the sheet. Spotify uses the dark embed theme. Only the selected player is loaded, and it loads lazily. A missing episode link omits that tab.
+
+Each episode page and homepage row also shows a Substack icon when that episode has a native post. The live source is the Episode Metadata sheet’s `Substack` column. `data/episode-substack.json` is only a fallback for older episodes. Fill the sheet cell with the post URL (`https://uepod.substack.com/p/<slug>`); the site picks it up on the next regeneration. No repo edit is required for a new episode.
 
 ## Key takeaways
 
@@ -98,7 +100,7 @@ Leave the cell blank, or omit the column, and the section stays hidden. The site
 
 ## Automatic rebuilds
 
-A Vercel cron job (`vercel.json`) triggers `/api/revalidate` daily at 10:00 UTC. This rebuilds the site with fresh RSS data, so new episodes appear automatically after publishing to Spotify for Creators.
+A Vercel cron job (`vercel.json`) triggers `/api/revalidate` at 12:00 UTC and 20:00 UTC. Episode pages and the homepage also set `revalidate: 900`, so a visit regenerates them at most every 15 minutes. That window is what picks up a newly filled `Substack` cell after the weekday sheet sync, without waiting for the afternoon cron.
 
 You can also trigger a manual rebuild:
 ```

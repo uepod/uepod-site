@@ -30,7 +30,11 @@ const nextConfig = {
     const startHereQuiz = [
       { source: '/start-here/quiz', destination: '/start-here', permanent: false },
     ];
-    return [...runway, ...jonesSoda, ...startHereQuiz];
+    // Games & Leisure was renamed to Toys & Games. Keep the old category URL working.
+    const toysGames = [
+      { source: '/category/games-leisure', destination: '/category/toys-games', permanent: true },
+    ];
+    return [...runway, ...jonesSoda, ...startHereQuiz, ...toysGames];
   },
   async headers() {
     return [

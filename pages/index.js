@@ -1541,7 +1541,7 @@ export default function Home({ episodes, posts }) {
                     }}
                   >
                     <a
-                      href="https://linkedin.com/in/stabinsky"
+                      href="https://joshstabinsky.com"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
@@ -1622,6 +1622,28 @@ export default function Home({ episodes, posts }) {
                   >
                     New episodes every week. Available on Spotify, Apple
                     Podcasts, and YouTube.
+                  </div>
+
+                  <div
+                    style={{
+                      fontFamily: aboutBodyFont,
+                      fontSize: "15px",
+                      lineHeight: 1.75,
+                      color:
+                        "rgba(255,255,255,0.75)",
+                      marginTop: "40px",
+                    }}
+                  >
+                    Produced by{" "}
+                    <a
+                      className="about-guest-link"
+                      href="https://gentleinvention.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Gentle Invention
+                    </a>
+                    .
                   </div>
                 </div>
 

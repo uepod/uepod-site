@@ -1,7 +1,7 @@
 const { fetchEpisodeDirectory } = require("../../src/lib/fetchEpisodes");
 
 /**
- * Vercel cron (5am and 1pm Pacific) rebuilds the homepage and episode pages
+ * Vercel cron (12:00 and 20:00 UTC) rebuilds the homepage and episode pages
  * from the RSS feed and the Episode Metadata sheet.
  *
  * Episode pages also regenerate on their own: `fallback: "blocking"` renders

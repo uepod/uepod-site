@@ -1,7 +1,7 @@
 /**
  * Fetch episode overrides from the published Google Sheet (CSV).
  * The sheet is published at a stable URL — no API key needed.
- * Columns: slug, brand, guest, category, desc, spotify, apple, youtube, website
+ * Columns: slug, brand, guest, category, desc, spotify, apple, youtube, Substack, website
  *
  * Google answers /export with a 307 to a short-lived googleusercontent.com
  * URL. A failed or non-CSV response used to become {}, and ISR then cached
