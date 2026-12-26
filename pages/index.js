@@ -30,6 +30,7 @@ const ABOUT_LAYOUTS = [
   { slug: "tight-no-listen", label: "Tight (No Listen)" },
   { slug: "tight-original-photo", label: "Tight (Original Photo)" },
   { slug: "tight-right-aligned", label: "Tight (Right-Aligned)" },
+  { slug: "tight-justified", label: "Tight (Justified)" },
   { slug: "single-column", label: "Single Column" },
   { slug: "current", label: "Current" },
 ];
@@ -39,6 +40,7 @@ const TIGHT_CLUSTER_LAYOUTS = new Set([
   "tight-no-listen",
   "tight-original-photo",
   "tight-right-aligned",
+  "tight-justified",
 ]);
 
 function aboutLayoutClassName(layout) {
@@ -1576,7 +1578,7 @@ export default function Home({ episodes, posts }) {
               <div
                 className={`about-grid ${aboutLayoutClassName(aboutLayout)}`}
               >
-                <div className="about-copy">
+                <div className="about-copy" lang="en">
                   <h2
                     style={{
                       fontFamily:

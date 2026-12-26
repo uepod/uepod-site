@@ -443,6 +443,26 @@ a {
   font-size: 13px;
 }
 
+.about-layout-tight-justified.about-grid {
+  max-width: 880px;
+}
+
+.about-layout-tight-justified .about-copy h2,
+.about-layout-tight-justified .about-listen {
+  text-align: left;
+}
+
+.about-layout-tight-justified .about-lead,
+.about-layout-tight-justified .about-show,
+.about-layout-tight-justified .about-weekly,
+.about-layout-tight-justified .about-producer {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+
 .about-layout-menu button {
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -609,6 +629,16 @@ a {
 
   .about-layout-tight-right-aligned .about-listen a {
     font-size: 14px;
+  }
+
+  .about-layout-tight-justified .about-lead,
+  .about-layout-tight-justified .about-show,
+  .about-layout-tight-justified .about-weekly,
+  .about-layout-tight-justified .about-producer {
+    text-align: left;
+    text-align-last: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
   }
 
   .about-layout-switcher {
