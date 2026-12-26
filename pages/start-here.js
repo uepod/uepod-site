@@ -116,40 +116,68 @@ function StartHereDrawer({ open, contentKey, labelledBy, children }) {
       return undefined;
     }
 
+    const closing = !open && !switching;
+    const settledClose =
+      closing &&
+      (drawer.style.height === "auto" ||
+        Math.abs(fromHeight - inner.scrollHeight) < 2);
     const targetHeight = open ? inner.scrollHeight : 0;
-    const startHeight = !open && fromHeight < 1 ? inner.scrollHeight : fromHeight;
+    const startHeight = settledClose
+      ? Math.max(fromHeight, inner.scrollHeight)
+      : fromHeight;
 
     drawer.style.height = `${startHeight}px`;
-    inner.style.opacity = String(fromOpacity);
-    inner.style.transform = `translateY(${fromY}px)`;
+    inner.style.opacity = closing ? "1" : String(fromOpacity);
+    inner.style.transform = closing ? "translateY(0px)" : `translateY(${fromY}px)`;
     drawer.style.willChange = "height";
     inner.style.willChange = "transform, opacity";
 
+    const reverseClose = settledClose;
     const heightAnim = drawer.animate(
-      [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
-      { duration: DRAWER_MS, easing: DRAWER_EASE, fill: "forwards" }
+      reverseClose
+        ? [{ height: "0px" }, { height: `${startHeight}px` }]
+        : [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
+      {
+        duration: DRAWER_MS,
+        easing: DRAWER_EASE,
+        direction: reverseClose ? "reverse" : "normal",
+        fill: "forwards",
+      }
     );
 
     const motionAnim = inner.animate(
-      [
-        {
-          transform: switching ? "translateY(0px)" : `translateY(${fromY}px)`,
-        },
-        {
-          transform: open ? "translateY(0px)" : "translateY(-28px)",
-        },
-      ],
-      { duration: DRAWER_MS, easing: DRAWER_EASE, fill: "forwards" }
+      reverseClose
+        ? [
+            { transform: "translateY(-28px)" },
+            { transform: "translateY(0px)" },
+          ]
+        : [
+            {
+              transform: switching ? "translateY(0px)" : `translateY(${fromY}px)`,
+            },
+            {
+              transform: open ? "translateY(0px)" : "translateY(-28px)",
+            },
+          ],
+      {
+        duration: DRAWER_MS,
+        easing: DRAWER_EASE,
+        direction: reverseClose ? "reverse" : "normal",
+        fill: "forwards",
+      }
     );
 
     const fadeAnim = inner.animate(
-      [
-        { opacity: switching ? 1 : fromOpacity },
-        { opacity: open ? 1 : 0 },
-      ],
+      reverseClose
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [
+            { opacity: switching ? 1 : fromOpacity },
+            { opacity: open ? 1 : 0 },
+          ],
       {
         duration: DRAWER_MS,
         easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        direction: reverseClose ? "reverse" : "normal",
         fill: "forwards",
       }
     );
