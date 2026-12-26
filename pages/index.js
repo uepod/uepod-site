@@ -26,13 +26,19 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
 const ABOUT_LAYOUTS = [
+  { slug: "hairline-grid", label: "Hairline Grid" },
+  { slug: "magazine-editorial", label: "Magazine Editorial" },
   { slug: "centered", label: "Centered 2-Col" },
-  { slug: "balanced-split", label: "Full-Width Split" },
-  { slug: "editorial-stack", label: "Editorial Stack" },
-  { slug: "photo-left", label: "Photo Left" },
   { slug: "current", label: "Current" },
 ];
-const DEFAULT_ABOUT_LAYOUT = "centered";
+const DEFAULT_ABOUT_LAYOUT = "hairline-grid";
+
+const ABOUT_LISTEN_LINKS = [
+  { label: "Spotify", href: SHOW_URLS.spotify },
+  { label: "Apple Podcasts", href: SHOW_URLS.apple },
+  { label: "YouTube", href: SHOW_URLS.youtube },
+  { label: "Substack", href: SHOW_URLS.substack },
+];
 
 function aboutLayoutFromLocation() {
   const slug = new URLSearchParams(window.location.search).get(
@@ -1570,6 +1576,11 @@ export default function Home({ episodes, posts }) {
                   </h2>
 
                   <div
+                    className="about-rule"
+                    aria-hidden="true"
+                  />
+
+                  <div
                     className="about-lead"
                     style={{
                       fontFamily:
@@ -1698,6 +1709,24 @@ export default function Home({ episodes, posts }) {
                     width={3437}
                     height={4833}
                   />
+                  <nav
+                    className="about-listen"
+                    aria-label="Listen"
+                  >
+                    <p>Listen</p>
+                    <div>
+                      {ABOUT_LISTEN_LINKS.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </nav>
                 </div>
               </div>
             </div>
@@ -1705,6 +1734,17 @@ export default function Home({ episodes, posts }) {
 
           {section === "about" && (
             <div className="about-layout-switcher">
+              <button
+                type="button"
+                className="about-layout-toggle"
+                aria-expanded={layoutMenuOpen}
+                aria-haspopup="menu"
+                onClick={() =>
+                  setLayoutMenuOpen((open) => !open)
+                }
+              >
+                Layout Preview
+              </button>
               {layoutMenuOpen && (
                 <div
                   className="about-layout-menu"
@@ -1731,17 +1771,6 @@ export default function Home({ episodes, posts }) {
                   ))}
                 </div>
               )}
-              <button
-                type="button"
-                className="about-layout-toggle"
-                aria-expanded={layoutMenuOpen}
-                aria-haspopup="menu"
-                onClick={() =>
-                  setLayoutMenuOpen((open) => !open)
-                }
-              >
-                Layout Preview
-              </button>
             </div>
           )}
 
