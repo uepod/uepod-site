@@ -469,8 +469,8 @@ a {
 
 @media (min-width: 769px) {
   .about-layout-tight-justified-clean .about-image {
-    /* Drop the portrait so its top meets the first lede line, below ABOUT. */
-    margin-top: 80px;
+    /* Optical align: portrait top meets the J cap, not the lede line box. */
+    margin-top: 85px;
   }
 
   .about-layout-tight-justified-clean .about-portrait {
