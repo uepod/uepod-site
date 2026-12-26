@@ -26,12 +26,11 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
 const ABOUT_LAYOUTS = [
-  { slug: "hairline-grid", label: "Hairline Grid" },
-  { slug: "magazine-editorial", label: "Magazine Editorial" },
-  { slug: "centered", label: "Centered 2-Col" },
+  { slug: "tight-cluster", label: "Tight Cluster" },
+  { slug: "single-column", label: "Single Column" },
   { slug: "current", label: "Current" },
 ];
-const DEFAULT_ABOUT_LAYOUT = "hairline-grid";
+const DEFAULT_ABOUT_LAYOUT = "tight-cluster";
 
 const ABOUT_LISTEN_LINKS = [
   { label: "Spotify", href: SHOW_URLS.spotify },
@@ -1703,12 +1702,14 @@ export default function Home({ episodes, posts }) {
                 </div>
 
                 <div className="about-image">
-                  <img
-                    src="/josh-about.jpg"
-                    alt="Josh Stabinsky"
-                    width={3437}
-                    height={4833}
-                  />
+                  <div className="about-portrait">
+                    <img
+                      src="/josh-about.jpg"
+                      alt="Josh Stabinsky"
+                      width={3437}
+                      height={4833}
+                    />
+                  </div>
                   <nav
                     className="about-listen"
                     aria-label="Listen"
