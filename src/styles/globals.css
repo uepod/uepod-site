@@ -188,8 +188,8 @@ a {
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  column-gap: 48px;
-  max-width: 880px;
+  column-gap: 72px;
+  max-width: 904px;
   margin-inline: auto;
   align-items: start;
 }
@@ -201,8 +201,8 @@ a {
 .about-portrait {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #000;
+  border: none;
+  background: transparent;
   width: 300px;
 }
 
@@ -339,7 +339,7 @@ a {
   .about-grid {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 32px !important;
+    gap: 48px !important;
     max-width: none !important;
     width: auto !important;
     margin-inline: 0 !important;
