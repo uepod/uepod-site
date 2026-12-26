@@ -1131,9 +1131,8 @@ export default function Home({ episodes, posts }) {
 
               {/* Latest episodes preview */}
               <div
-                className="content-section"
+                className="content-section home-latest-section"
                 style={{
-                  padding: "0 40px 80px",
                   borderTop:
                     "1px solid rgba(255,255,255,0.06)",
                 }}
