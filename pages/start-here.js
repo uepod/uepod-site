@@ -20,7 +20,8 @@ import {
 } from "../src/lib/startHereTopics";
 
 const TITLE = "Start Here | Unit Economics";
-const DRAWER_MS = 400;
+const DRAWER_MS = 440;
+const DRAWER_EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 
 function shouldClientNavigate(event) {
   return !(
@@ -44,29 +45,44 @@ function topicFromLocation() {
   return normalizeTopic(new URLSearchParams(window.location.search).get("topic"));
 }
 
+function readTranslateY(transform) {
+  if (!transform || transform === "none") return 0;
+  const match = transform.match(/matrix.*\((.+)\)/);
+  if (!match) return 0;
+  const parts = match[1].split(",").map((part) => Number(part.trim()));
+  return parts.length === 6 ? parts[5] : parts[13] || 0;
+}
+
 function StartHereDrawer({ open, contentKey, labelledBy, children }) {
   const drawerRef = useRef(null);
   const innerRef = useRef(null);
   const primedRef = useRef(false);
   const prevOpenRef = useRef(open);
   const prevKeyRef = useRef(contentKey);
+  const animsRef = useRef([]);
   const lastHeightRef = useRef(0);
-  const [height, setHeight] = useState(open ? "auto" : 0);
-  const [easing, setEasing] = useState(false);
-  const [revealed, setRevealed] = useState(open);
 
   useLayoutEffect(() => {
     const drawer = drawerRef.current;
     const inner = innerRef.current;
     if (!drawer || !inner) return undefined;
 
+    const commit = (nextOpen) => {
+      drawer.style.height = nextOpen ? "auto" : "0px";
+      inner.style.opacity = nextOpen ? "1" : "0";
+      inner.style.transform = nextOpen ? "translateY(0px)" : "translateY(-28px)";
+      drawer.style.willChange = "";
+      inner.style.willChange = "";
+      lastHeightRef.current = nextOpen
+        ? drawer.getBoundingClientRect().height
+        : 0;
+    };
+
     if (!primedRef.current) {
       primedRef.current = true;
       prevOpenRef.current = open;
       prevKeyRef.current = contentKey;
-      setHeight(open ? "auto" : 0);
-      setRevealed(open);
-      lastHeightRef.current = drawer.getBoundingClientRect().height;
+      commit(open);
       return undefined;
     }
 
@@ -84,100 +100,98 @@ function StartHereDrawer({ open, contentKey, labelledBy, children }) {
       return undefined;
     }
 
-    const reduce = prefersReducedMotion();
-    const target = open ? inner.scrollHeight : 0;
+    const measuredHeight = drawer.getBoundingClientRect().height;
+    const fromHeight =
+      switching && lastHeightRef.current
+        ? lastHeightRef.current
+        : measuredHeight;
+    const fromOpacity = Number(getComputedStyle(inner).opacity);
+    const fromY = readTranslateY(getComputedStyle(inner).transform);
 
-    if (reduce) {
-      setEasing(false);
-      setHeight(open ? "auto" : 0);
-      setRevealed(open);
+    animsRef.current.forEach((animation) => animation.cancel());
+    animsRef.current = [];
+
+    if (prefersReducedMotion()) {
+      commit(open);
       return undefined;
     }
 
-    if (!open) setRevealed(false);
-    if (open && !switching) setRevealed(false);
+    const targetHeight = open ? inner.scrollHeight : 0;
+    const startHeight = !open && fromHeight < 1 ? inner.scrollHeight : fromHeight;
 
-    const settledOpen = drawer.style.height === "auto" || height === "auto";
-    const fromHeight = !open
-      ? inner.scrollHeight
-      : switching
-        ? settledOpen && lastHeightRef.current
-          ? lastHeightRef.current
-          : drawer.getBoundingClientRect().height
-        : 0;
+    drawer.style.height = `${startHeight}px`;
+    inner.style.opacity = String(fromOpacity);
+    inner.style.transform = `translateY(${fromY}px)`;
+    drawer.style.willChange = "height";
+    inner.style.willChange = "transform, opacity";
 
-    drawer.style.transition = "none";
-    drawer.style.height = `${fromHeight}px`;
-    drawer.offsetHeight;
-    setEasing(false);
-    setHeight(fromHeight);
+    const heightAnim = drawer.animate(
+      [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
+      { duration: DRAWER_MS, easing: DRAWER_EASE, fill: "forwards" }
+    );
 
-    let frame2 = 0;
-    const frame1 = requestAnimationFrame(() => {
-      frame2 = requestAnimationFrame(() => {
-        drawer.style.transition = "";
-        setEasing(true);
-        setHeight(target);
-        if (open) setRevealed(true);
-      });
-    });
+    const motionAnim = inner.animate(
+      [
+        {
+          transform: switching ? "translateY(0px)" : `translateY(${fromY}px)`,
+        },
+        {
+          transform: open ? "translateY(0px)" : "translateY(-28px)",
+        },
+      ],
+      { duration: DRAWER_MS, easing: DRAWER_EASE, fill: "forwards" }
+    );
 
-    let settleFrame = 0;
-    const settle = window.setTimeout(() => {
-      if (open) {
-        const latest = inner.scrollHeight;
-        lastHeightRef.current = latest;
-        setHeight(latest);
-        settleFrame = window.requestAnimationFrame(() => {
-          const again = inner.scrollHeight;
-          lastHeightRef.current = again;
-          setHeight(again);
-          if (again === latest) setHeight("auto");
-        });
-      } else {
-        lastHeightRef.current = 0;
+    const fadeAnim = inner.animate(
+      [
+        { opacity: switching ? 1 : fromOpacity },
+        { opacity: open ? 1 : 0 },
+      ],
+      {
+        duration: DRAWER_MS,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        fill: "forwards",
       }
-    }, DRAWER_MS + 40);
+    );
+
+    animsRef.current = [heightAnim, motionAnim, fadeAnim];
+
+    const finish = () => {
+      if (
+        heightAnim.playState === "idle" &&
+        motionAnim.playState === "idle" &&
+        fadeAnim.playState === "idle"
+      ) {
+        return;
+      }
+      commit(open);
+      heightAnim.cancel();
+      motionAnim.cancel();
+      fadeAnim.cancel();
+      animsRef.current = [];
+    };
+
+    heightAnim.addEventListener("finish", finish);
 
     return () => {
-      cancelAnimationFrame(frame1);
-      cancelAnimationFrame(frame2);
-      cancelAnimationFrame(settleFrame);
-      window.clearTimeout(settle);
+      heightAnim.removeEventListener("finish", finish);
     };
   }, [open, contentKey]);
 
   useEffect(() => {
-    const inner = innerRef.current;
-    if (!inner || !open || typeof ResizeObserver === "undefined") {
-      return undefined;
-    }
-    const observer = new ResizeObserver(() => {
-      const latest = inner.scrollHeight;
-      if (height === "auto") {
-        lastHeightRef.current = latest;
-        return;
-      }
-      if (revealed && !easing && latest !== height) {
-        lastHeightRef.current = latest;
-        setHeight(latest);
-      }
-    });
-    observer.observe(inner);
-    return () => observer.disconnect();
-  }, [height, open, revealed, easing]);
+    return () => {
+      animsRef.current.forEach((animation) => animation.cancel());
+    };
+  }, []);
 
   return (
     <div
       ref={drawerRef}
       id="start-here-drawer"
-      className={`start-here-drawer${open ? " is-open" : ""}${
-        revealed ? " is-revealed" : ""
-      }${easing ? " is-easing" : ""}`}
+      className={`start-here-drawer${open ? " is-open" : ""}`}
       role="tabpanel"
       aria-hidden={!open}
       aria-labelledby={labelledBy || undefined}
-      style={{ height: typeof height === "number" ? `${height}px` : height }}
     >
       <div ref={innerRef} className="start-here-drawer-inner">
         {children}
@@ -186,44 +200,11 @@ function StartHereDrawer({ open, contentKey, labelledBy, children }) {
   );
 }
 
-function StartHereTree({ subtitle, episodes, fromPath }) {
-  return (
-    <div className="start-here-tree">
-      {subtitle ? (
-        <p className="start-here-drawer-subtitle">{subtitle}</p>
-      ) : null}
-      <div className="start-here-tree-list">
-        {episodes.map((episode, index) => (
-          <div
-            key={`${fromPath}-${episode.slug}`}
-            className={`start-here-tree-row${
-              index === episodes.length - 1 ? " is-last" : ""
-            }`}
-          >
-            <span className="start-here-tree-branch" aria-hidden="true" />
-            <EpisodeRow
-              ep={episode}
-              index={index}
-              hook={episode.hook}
-              fromPath={fromPath}
-              fromName={FROM_NAME}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
-  const tabsRef = useRef(null);
   const [topic, setTopic] = useState(initialTopic);
   const [renderedTopic, setRenderedTopic] = useState(initialTopic);
-  const [stemX, setStemX] = useState(16);
   const drawerOpen = Boolean(topic);
   const displayTopic = topic || renderedTopic;
-  const stemEnabled =
-    Boolean(displayTopic) && displayTopic !== SHOW_ALL_TOPIC;
   const activeTopic = topics.find((item) => item.id === displayTopic) || null;
   const showingAll = topic === SHOW_ALL_TOPIC;
   const displayAll = displayTopic === SHOW_ALL_TOPIC;
@@ -253,29 +234,10 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
 
     const timer = window.setTimeout(
       () => setRenderedTopic(""),
-      prefersReducedMotion() ? 0 : DRAWER_MS + 80
+      prefersReducedMotion() ? 0 : DRAWER_MS + 60
     );
     return () => window.clearTimeout(timer);
   }, [topic]);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const tabs = tabsRef.current;
-      if (!tabs || !displayTopic || displayTopic === SHOW_ALL_TOPIC) {
-        setStemX(16);
-        return;
-      }
-      const tab = document.getElementById(`start-here-tab-${displayTopic}`);
-      if (!tab) return;
-      const tabsRect = tabs.getBoundingClientRect();
-      const tabRect = tab.getBoundingClientRect();
-      setStemX(tabRect.left + tabRect.width / 2 - tabsRect.left);
-    };
-
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [displayTopic, drawerOpen]);
 
   const goToTopic = (nextTopic) => {
     const normalized = normalizeTopic(nextTopic);
@@ -319,7 +281,6 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
           <p className="editorial-intro">{START_HERE_INTRO}</p>
 
           <div
-            ref={tabsRef}
             className="start-here-tabs"
             role="tablist"
             aria-label="Start Here topics"
@@ -351,27 +312,24 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
             })}
           </div>
 
-          <div
-            className={`start-here-stem-rail${
-              drawerOpen && stemEnabled ? " is-open" : ""
-            }`}
-            style={{ "--stem-x": `${stemX}px` }}
-            aria-hidden="true"
-          >
-            <span className="start-here-tree-stem" />
-            <span className="start-here-tree-bridge" />
-          </div>
-
           <StartHereDrawer
             open={drawerOpen}
             contentKey={displayTopic || "closed"}
             labelledBy={labelledBy}
           >
-            <StartHereTree
-              subtitle={activeTopic ? activeTopic.subtitle : ""}
-              episodes={drawerEpisodes}
-              fromPath={fromPath}
-            />
+            {activeTopic ? (
+              <p className="start-here-drawer-subtitle">{activeTopic.subtitle}</p>
+            ) : null}
+            {drawerEpisodes.map((episode, index) => (
+              <EpisodeRow
+                key={`${displayTopic}-${episode.slug}`}
+                ep={episode}
+                index={index}
+                hook={episode.hook}
+                fromPath={fromPath}
+                fromName={FROM_NAME}
+              />
+            ))}
           </StartHereDrawer>
         </article>
       </SiteChrome>
