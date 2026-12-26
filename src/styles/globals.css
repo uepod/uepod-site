@@ -184,6 +184,105 @@ a {
   color: #fff;
 }
 
+/* About: justified copy beside the portrait, optically aligned on desktop. */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  column-gap: 48px;
+  max-width: 880px;
+  margin-inline: auto;
+  align-items: start;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-portrait {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #000;
+  width: 300px;
+}
+
+.about-image img,
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3437 / 4833;
+  object-fit: contain;
+  filter: brightness(0.84) contrast(1.06);
+}
+
+.about-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    transparent 46%,
+    rgba(0, 0, 0, 0.28) 78%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+.about-rule {
+  display: none;
+}
+
+.about-grid h2,
+.about-lead,
+.about-show {
+  margin-bottom: 20px !important;
+}
+
+.about-producer {
+  margin-top: 20px !important;
+}
+
+.about-copy h2 {
+  text-align: left;
+}
+
+.about-lead {
+  font-size: 22px !important;
+  line-height: 1.45 !important;
+  color: #f2f2f2 !important;
+}
+
+.about-lead a {
+  color: #f2f2f2 !important;
+}
+
+.about-show,
+.about-weekly,
+.about-producer {
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  color: #c8c8c8 !important;
+}
+
+.about-lead,
+.about-show,
+.about-weekly,
+.about-producer {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+}
+
+@media (min-width: 769px) {
+  .about-image {
+    /* Optical align: portrait top meets the J cap, not the lede line box. */
+    margin-top: 85px;
+  }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .hamburger {
@@ -251,18 +350,58 @@ a {
   }
 
   .about-grid {
+    display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 40px !important;
+    gap: 32px !important;
+    max-width: none !important;
+    width: auto !important;
+    margin-inline: 0 !important;
   }
 
   .about-image {
     max-width: 280px !important;
+    width: auto !important;
+    margin-top: 0;
   }
 
-  .about-image img {
+  .about-portrait {
+    width: 100%;
+  }
+
+  .about-portrait img {
     position: static !important;
     width: 100% !important;
     height: auto !important;
+    left: auto !important;
+    right: auto !important;
+    aspect-ratio: 3437 / 4833 !important;
+    object-fit: contain !important;
+  }
+
+  .about-grid h2,
+  .about-lead,
+  .about-show {
+    margin-bottom: 20px !important;
+  }
+
+  .about-lead {
+    font-size: 22px !important;
+  }
+
+  .about-show,
+  .about-weekly,
+  .about-producer {
+    font-size: 16px !important;
+  }
+
+  .about-lead,
+  .about-show,
+  .about-weekly,
+  .about-producer {
+    text-align: left;
+    text-align-last: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
   }
 
   .footer-inner {

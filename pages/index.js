@@ -25,6 +25,10 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
+function historyUrlForSection(section) {
+  return section === "home" ? "/" : `/#${section}`;
+}
+
 function sectionFromLocation() {
   const hash = window.location.hash.replace("#", "");
   return SECTIONS.includes(hash) ? hash : "home";
@@ -795,7 +799,7 @@ export default function Home({ episodes, posts }) {
       history.pushState(
         stateWithScroll(0),
         "",
-        s === "home" ? "/" : `/#${s}`
+        historyUrlForSection(s)
       );
 
       document.documentElement.style.overflowAnchor = "none";
@@ -1500,17 +1504,8 @@ export default function Home({ episodes, posts }) {
                 animation: "fadeIn 0.5s ease",
               }}
             >
-              <div
-                className="about-grid"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    "1fr 1fr",
-                  gap: "60px",
-                  alignItems: "stretch",
-                }}
-              >
-                <div>
+              <div className="about-grid">
+                <div className="about-copy" lang="en">
                   <h2
                     style={{
                       fontFamily:
@@ -1529,6 +1524,12 @@ export default function Home({ episodes, posts }) {
                   </h2>
 
                   <div
+                    className="about-rule"
+                    aria-hidden="true"
+                  />
+
+                  <div
+                    className="about-lead"
                     style={{
                       fontFamily:
                         '"AkkuratLLWeb-Regular", "AkkuratLLWeb-Regular Fallback", sans-serif',
@@ -1564,6 +1565,7 @@ export default function Home({ episodes, posts }) {
                   </div>
 
                   <div
+                    className="about-show"
                     style={{
                       fontFamily: aboutBodyFont,
                       fontSize: "15px",
@@ -1611,6 +1613,7 @@ export default function Home({ episodes, posts }) {
                   </div>
 
                   <div
+                    className="about-weekly"
                     style={{
                       fontFamily: aboutBodyFont,
                       fontSize: "15px",
@@ -1624,6 +1627,7 @@ export default function Home({ episodes, posts }) {
                   </div>
 
                   <div
+                    className="about-producer"
                     style={{
                       fontFamily: aboutBodyFont,
                       fontSize: "15px",
@@ -1646,30 +1650,15 @@ export default function Home({ episodes, posts }) {
                   </div>
                 </div>
 
-                <div
-                  className="about-image"
-                  style={{
-                    position: "relative",
-                  }}
-                >
-                  <img
-                    src="/josh-about.jpg"
-                    alt="Josh Stabinsky"
-                    width={3437}
-                    height={4833}
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      right: 0,
-                      height: "100%",
-                      width: "auto",
-                      maxWidth: "100%",
-                      aspectRatio: "3437 / 4833",
-                      objectFit: "contain",
-                      objectPosition:
-                        "top right",
-                    }}
-                  />
+                <div className="about-image">
+                  <div className="about-portrait">
+                    <img
+                      src="/josh-about.jpg"
+                      alt="Josh Stabinsky"
+                      width={3437}
+                      height={4833}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
