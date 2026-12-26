@@ -25,63 +25,8 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
-const ABOUT_LAYOUTS = [
-  { slug: "tight-cluster", label: "Tight Cluster" },
-  { slug: "tight-no-listen", label: "Tight (No Listen)" },
-  { slug: "tight-original-photo", label: "Tight (Original Photo)" },
-  { slug: "tight-right-aligned", label: "Tight (Right-Aligned)" },
-  { slug: "tight-justified", label: "Tight (Justified)" },
-  { slug: "tight-justified-clean", label: "Tight (Justified Clean)" },
-  { slug: "single-column", label: "Single Column" },
-  { slug: "current", label: "Current" },
-];
-const DEFAULT_ABOUT_LAYOUT = "tight-cluster";
-const TIGHT_CLUSTER_LAYOUTS = new Set([
-  "tight-cluster",
-  "tight-no-listen",
-  "tight-original-photo",
-  "tight-right-aligned",
-  "tight-justified",
-  "tight-justified-clean",
-]);
-
-function aboutLayoutClassName(layout) {
-  const classes = [`about-layout-${layout}`];
-  if (
-    layout !== "tight-cluster" &&
-    TIGHT_CLUSTER_LAYOUTS.has(layout)
-  ) {
-    classes.push("about-layout-tight-cluster");
-  }
-  if (layout === "tight-justified-clean") {
-    classes.push("about-layout-tight-justified");
-  }
-  return classes.join(" ");
-}
-
-const ABOUT_LISTEN_LINKS = [
-  { label: "Spotify", href: SHOW_URLS.spotify },
-  { label: "Apple Podcasts", href: SHOW_URLS.apple },
-  { label: "YouTube", href: SHOW_URLS.youtube },
-  { label: "Substack", href: SHOW_URLS.substack },
-];
-
-function aboutLayoutFromLocation() {
-  const slug = new URLSearchParams(window.location.search).get(
-    "aboutLayout"
-  );
-  return ABOUT_LAYOUTS.some((layout) => layout.slug === slug)
-    ? slug
-    : DEFAULT_ABOUT_LAYOUT;
-}
-
 function historyUrlForSection(section) {
-  const params = new URLSearchParams(window.location.search);
-  const layout = params.get("aboutLayout");
-  const search = layout
-    ? `?aboutLayout=${encodeURIComponent(layout)}`
-    : "";
-  return section === "home" ? `/${search}` : `/${search}#${section}`;
+  return section === "home" ? "/" : `/#${section}`;
 }
 
 function sectionFromLocation() {
@@ -693,10 +638,6 @@ function PlatformButton({
 /* ===== MAIN PAGE ===== */
 export default function Home({ episodes, posts }) {
   const [section, setSection] = useState(null);
-  const [aboutLayout, setAboutLayout] = useState(
-    DEFAULT_ABOUT_LAYOUT
-  );
-  const [layoutMenuOpen, setLayoutMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -716,7 +657,6 @@ export default function Home({ episodes, posts }) {
   // Read hash on mount to determine initial section (no flicker)
   useEffect(() => {
     setSection(sectionFromLocation());
-    setAboutLayout(aboutLayoutFromLocation());
   }, []);
 
   // Back/forward. pushState does not emit popstate, so this only runs
@@ -734,13 +674,11 @@ export default function Home({ episodes, posts }) {
 
       flushSync(() => {
         setSection(next);
-        setAboutLayout(aboutLayoutFromLocation());
         if (next !== "episodes") {
           setFilter("All");
           setSearch("");
         }
         setMenuOpen(false);
-        setLayoutMenuOpen(false);
       });
 
       scrollPageTo(contentRef.current, saved);
@@ -882,22 +820,6 @@ export default function Home({ episodes, posts }) {
     }
 
     setMenuOpen(false);
-    setLayoutMenuOpen(false);
-  };
-
-  const chooseAboutLayout = (slug) => {
-    const next = ABOUT_LAYOUTS.some((layout) => layout.slug === slug)
-      ? slug
-      : DEFAULT_ABOUT_LAYOUT;
-    const url = new URL(window.location.href);
-    url.searchParams.set("aboutLayout", next);
-    history.replaceState(
-      stateWithScroll(window.scrollY),
-      "",
-      url.pathname + url.search + url.hash
-    );
-    setAboutLayout(next);
-    setLayoutMenuOpen(false);
   };
 
   const seriesJsonLd = (
@@ -1580,9 +1502,7 @@ export default function Home({ episodes, posts }) {
                 animation: "fadeIn 0.5s ease",
               }}
             >
-              <div
-                className={`about-grid ${aboutLayoutClassName(aboutLayout)}`}
-              >
+              <div className="about-grid">
                 <div className="about-copy" lang="en">
                   <h2
                     style={{
@@ -1737,68 +1657,8 @@ export default function Home({ episodes, posts }) {
                       height={4833}
                     />
                   </div>
-                  <nav
-                    className="about-listen"
-                    aria-label="Listen"
-                  >
-                    <p>Listen</p>
-                    <div>
-                      {ABOUT_LISTEN_LINKS.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  </nav>
                 </div>
               </div>
-            </div>
-          )}
-
-          {section === "about" && (
-            <div className="about-layout-switcher">
-              <button
-                type="button"
-                className="about-layout-toggle"
-                aria-expanded={layoutMenuOpen}
-                aria-haspopup="menu"
-                onClick={() =>
-                  setLayoutMenuOpen((open) => !open)
-                }
-              >
-                Layout Preview
-              </button>
-              {layoutMenuOpen && (
-                <div
-                  className="about-layout-menu"
-                  role="menu"
-                  aria-label="About layout preview"
-                >
-                  {ABOUT_LAYOUTS.map((layout) => (
-                    <button
-                      key={layout.slug}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={aboutLayout === layout.slug}
-                      className={
-                        aboutLayout === layout.slug
-                          ? "active"
-                          : ""
-                      }
-                      onClick={() =>
-                        chooseAboutLayout(layout.slug)
-                      }
-                    >
-                      {layout.label}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
           )}
 
