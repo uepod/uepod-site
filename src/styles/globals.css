@@ -1332,6 +1332,13 @@ a {
   color: rgba(255, 255, 255, 0.4);
 }
 
+/* Homepage latest-episodes block. 43px under the callout, plus the
+   START HERE link's 8px padding and 1px border, matches the 52px from
+   the last episode divider to NOT SURE WHERE TO START? */
+.home-latest-section {
+  padding: 0 40px 43px;
+}
+
 .start-here-callout {
   margin-top: 28px;
   padding: 24px 0 0;
