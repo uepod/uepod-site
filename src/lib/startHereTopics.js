@@ -5,7 +5,8 @@
 
 const START_HERE_PATH = "/start-here";
 const SHOW_ALL_TOPIC = "all";
-const SHOW_ALL_LABEL = "Or show all 7 →";
+const SHOW_ALL_LABEL = "Show all 7";
+const HIDE_ALL_LABEL = "Hide all 7";
 const FROM_NAME = "Start Here";
 
 const TOPICS = [
@@ -145,6 +146,7 @@ function resolveTopics(episodes) {
 function topicCopy() {
   return [
     SHOW_ALL_LABEL,
+    HIDE_ALL_LABEL,
     ...TOPICS.flatMap((topic) => [
       topic.title,
       topic.subtitle,
@@ -166,6 +168,7 @@ module.exports = {
   START_HERE_PATH,
   SHOW_ALL_TOPIC,
   SHOW_ALL_LABEL,
+  HIDE_ALL_LABEL,
   FROM_NAME,
   TOPICS,
   normalizeTopic,

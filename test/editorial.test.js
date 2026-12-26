@@ -35,7 +35,10 @@ test("editorial copy avoids em dashes", () => {
     assert.equal(text.includes("\u2014"), false, text);
     assert.equal(text.includes("\u2013"), false, text);
   }
-  assert.match(START_HERE_INTRO, /product, pricing, distribution, and growth/);
+  assert.equal(
+    START_HERE_INTRO,
+    "Seven episodes on how founders make product, pricing, distribution, and growth decisions."
+  );
 });
 
 test("resolve helpers keep list order and drop missing episodes", () => {

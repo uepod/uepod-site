@@ -1,3 +1,4 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import SiteChrome from "../src/components/SiteChrome";
 import EpisodeRow from "../src/components/EpisodeRow";
@@ -10,6 +11,7 @@ import {
   START_HERE_PATH,
   SHOW_ALL_TOPIC,
   SHOW_ALL_LABEL,
+  HIDE_ALL_LABEL,
   FROM_NAME,
   normalizeTopic,
   topicHref,
@@ -19,6 +21,7 @@ import {
 } from "../src/lib/startHereTopics";
 
 const TITLE = "Start Here | Unit Economics";
+const DRAWER_MS = 360;
 
 function shouldClientNavigate(event) {
   return !(
@@ -30,23 +33,173 @@ function shouldClientNavigate(event) {
   );
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+function StartHereDrawer({ open, contentKey, labelledBy, children }) {
+  const drawerRef = useRef(null);
+  const innerRef = useRef(null);
+  const lastHeightRef = useRef(0);
+  const primedRef = useRef(false);
+  const prevOpenRef = useRef(open);
+  const prevKeyRef = useRef(contentKey);
+  const [height, setHeight] = useState(open ? "auto" : 0);
+  const [easing, setEasing] = useState(true);
+
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    const inner = innerRef.current;
+    if (!drawer || !inner) return undefined;
+
+    if (!primedRef.current) {
+      primedRef.current = true;
+      lastHeightRef.current = drawer.getBoundingClientRect().height;
+      prevOpenRef.current = open;
+      prevKeyRef.current = contentKey;
+      return undefined;
+    }
+
+    const nextHeight = open ? inner.scrollHeight : 0;
+    const visualHeight = drawer.getBoundingClientRect().height;
+    const openingOrClosing = prevOpenRef.current !== open;
+    const switching =
+      prevOpenRef.current &&
+      open &&
+      prevKeyRef.current &&
+      prevKeyRef.current !== contentKey;
+    const settledOpen = drawer.style.height === "auto";
+    const fromHeight =
+      switching && settledOpen && lastHeightRef.current
+        ? lastHeightRef.current
+        : visualHeight;
+
+    prevOpenRef.current = open;
+    prevKeyRef.current = contentKey;
+
+    if (!openingOrClosing && !switching) {
+      return undefined;
+    }
+
+    if (prefersReducedMotion()) {
+      setEasing(false);
+      setHeight(open ? "auto" : 0);
+      lastHeightRef.current = nextHeight;
+      return undefined;
+    }
+
+    drawer.style.transition = "none";
+    drawer.style.height = `${fromHeight}px`;
+    drawer.offsetHeight;
+    drawer.style.transition = "";
+
+    setEasing(false);
+    setHeight(fromHeight);
+
+    const frame = requestAnimationFrame(() => {
+      setEasing(true);
+      setHeight(nextHeight);
+    });
+
+    const settle = window.setTimeout(() => {
+      if (open) {
+        setHeight("auto");
+        lastHeightRef.current = inner.scrollHeight;
+      } else {
+        lastHeightRef.current = 0;
+      }
+    }, DRAWER_MS + 40);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+    };
+  }, [open, contentKey]);
+
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    const inner = innerRef.current;
+    if (!drawer || !inner || typeof ResizeObserver === "undefined") {
+      return undefined;
+    }
+
+    const observer = new ResizeObserver(() => {
+      if (height === "auto" && open) {
+        lastHeightRef.current = drawer.getBoundingClientRect().height;
+      }
+    });
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, [height, open]);
+
+  return (
+    <div
+      ref={drawerRef}
+      id="start-here-drawer"
+      className={`start-here-drawer${open ? " is-open" : ""}${
+        easing ? " is-easing" : ""
+      }`}
+      role="tabpanel"
+      aria-hidden={!open}
+      aria-labelledby={labelledBy || undefined}
+      style={{ height: typeof height === "number" ? `${height}px` : height }}
+    >
+      <div ref={innerRef} className="start-here-drawer-inner">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
   const router = useRouter();
-  const topic = router.isReady
+  const urlTopic = router.isReady
     ? normalizeTopic(router.query.topic)
     : initialTopic;
-  const activeTopic = topics.find((item) => item.id === topic) || null;
+  const [optimisticTopic, setOptimisticTopic] = useState(null);
+  const topic = optimisticTopic !== null ? optimisticTopic : urlTopic;
+  const [renderedTopic, setRenderedTopic] = useState(initialTopic);
+  const drawerOpen = Boolean(topic);
+  const displayTopic = topic || renderedTopic;
+  const activeTopic = topics.find((item) => item.id === displayTopic) || null;
   const showingAll = topic === SHOW_ALL_TOPIC;
-  const drawerOpen = Boolean(activeTopic) || showingAll;
-  const drawerEpisodes = showingAll
+  const displayAll = displayTopic === SHOW_ALL_TOPIC;
+  const drawerEpisodes = displayAll
     ? allEpisodes
     : activeTopic
       ? activeTopic.episodes
       : [];
-  const fromPath = topicFromPath(topic);
+  const fromPath = topicFromPath(displayTopic);
+  const labelledBy = showingAll
+    ? "start-here-show-all"
+    : topic
+      ? `start-here-tab-${topic}`
+      : undefined;
+
+  useEffect(() => {
+    setOptimisticTopic(null);
+  }, [urlTopic]);
+
+  useEffect(() => {
+    if (topic) {
+      setRenderedTopic(topic);
+      return undefined;
+    }
+
+    const timer = window.setTimeout(
+      () => setRenderedTopic(""),
+      prefersReducedMotion() ? 0 : DRAWER_MS + 80
+    );
+    return () => window.clearTimeout(timer);
+  }, [topic]);
 
   const goToTopic = (nextTopic) => {
-    router.push(topicHref(nextTopic), undefined, { scroll: false });
+    const normalized = normalizeTopic(nextTopic);
+    setOptimisticTopic(normalized);
+    router.push(topicHref(normalized), undefined, { scroll: false });
   };
 
   return (
@@ -58,7 +211,26 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
       />
       <SiteChrome>
         <article className="content-section editorial-page start-here-page">
-          <h1>Start Here</h1>
+          <div className="start-here-heading">
+            <h1>Start Here</h1>
+            <a
+              id="start-here-show-all"
+              className={`start-here-show-all${showingAll ? " is-active" : ""}`}
+              href={topicHref(SHOW_ALL_TOPIC)}
+              aria-expanded={showingAll}
+              aria-controls="start-here-drawer"
+              onClick={(event) => {
+                if (!shouldClientNavigate(event)) return;
+                event.preventDefault();
+                goToTopic(showingAll ? "" : SHOW_ALL_TOPIC);
+              }}
+            >
+              <span>{showingAll ? HIDE_ALL_LABEL : SHOW_ALL_LABEL}</span>
+              <span className="start-here-show-all-icon" aria-hidden="true">
+                {showingAll ? "−" : "+"}
+              </span>
+            </a>
+          </div>
           <p className="editorial-intro">{START_HERE_INTRO}</p>
 
           <div className="start-here-tabs" role="tablist" aria-label="Start Here topics">
@@ -89,41 +261,25 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
             })}
           </div>
 
-          <div
-            id="start-here-drawer"
-            className={`start-here-drawer${drawerOpen ? " is-open" : ""}`}
-            role="tabpanel"
-            aria-hidden={!drawerOpen}
+          <StartHereDrawer
+            open={drawerOpen}
+            contentKey={displayTopic || "closed"}
+            labelledBy={labelledBy}
           >
-            <div className="start-here-drawer-inner">
-              {activeTopic ? (
-                <p className="start-here-drawer-subtitle">{activeTopic.subtitle}</p>
-              ) : null}
-              {drawerEpisodes.map((episode, index) => (
-                <EpisodeRow
-                  key={`${topic}-${episode.slug}`}
-                  ep={episode}
-                  index={index}
-                  hook={episode.hook}
-                  fromPath={fromPath}
-                  fromName={FROM_NAME}
-                />
-              ))}
-            </div>
-          </div>
-
-          <p className="start-here-show-all">
-            <a
-              href={topicHref(SHOW_ALL_TOPIC)}
-              onClick={(event) => {
-                if (!shouldClientNavigate(event)) return;
-                event.preventDefault();
-                goToTopic(showingAll ? "" : SHOW_ALL_TOPIC);
-              }}
-            >
-              {SHOW_ALL_LABEL}
-            </a>
-          </p>
+            {activeTopic ? (
+              <p className="start-here-drawer-subtitle">{activeTopic.subtitle}</p>
+            ) : null}
+            {drawerEpisodes.map((episode, index) => (
+              <EpisodeRow
+                key={`${displayTopic}-${episode.slug}`}
+                ep={episode}
+                index={index}
+                hook={episode.hook}
+                fromPath={fromPath}
+                fromName={FROM_NAME}
+              />
+            ))}
+          </StartHereDrawer>
         </article>
       </SiteChrome>
     </>

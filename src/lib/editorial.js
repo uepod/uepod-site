@@ -4,7 +4,7 @@
  */
 
 const START_HERE_INTRO =
-  "These seven episodes are the fastest way to get a feel for Unit Economics. Each conversation follows a founder through the product, pricing, distribution, and growth decisions behind the business.";
+  "Seven episodes on how founders make product, pricing, distribution, and growth decisions.";
 
 const START_HERE = [
   {

@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const {
   TOPICS,
   SHOW_ALL_LABEL,
+  HIDE_ALL_LABEL,
   normalizeTopic,
   topicHref,
   topicFromPath,
@@ -31,7 +32,8 @@ test("Start Here topics keep the approved titles, blurbs, and URL ids", () => {
     TOPICS[3].episodes[0].blurb,
     'Matt describes pushing into international markets out of necessity, and says the advice he learned in school, "to start with the biggest market first," has changed.'
   );
-  assert.equal(SHOW_ALL_LABEL, "Or show all 7 →");
+  assert.equal(SHOW_ALL_LABEL, "Show all 7");
+  assert.equal(HIDE_ALL_LABEL, "Hide all 7");
 });
 
 test("topic copy avoids em dashes and en dashes", () => {
