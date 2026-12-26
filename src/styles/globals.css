@@ -184,6 +184,32 @@ a {
   color: #fff;
 }
 
+/* About: keep the copy and portrait as one editorial pair on desktop
+   instead of stretching them to opposite edges of a wide viewport. */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(408px, 34vw);
+  column-gap: clamp(48px, 5vw, 72px);
+  align-items: stretch;
+  max-width: 1040px;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 3437 / 4833;
+  object-fit: contain;
+  object-position: top left;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .hamburger {
@@ -253,6 +279,7 @@ a {
   .about-grid {
     grid-template-columns: 1fr !important;
     gap: 40px !important;
+    max-width: none;
   }
 
   .about-image {
