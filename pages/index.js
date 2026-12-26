@@ -25,6 +25,33 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
+const ABOUT_LAYOUTS = [
+  { slug: "centered", label: "Centered 2-Col" },
+  { slug: "balanced-split", label: "Full-Width Split" },
+  { slug: "editorial-stack", label: "Editorial Stack" },
+  { slug: "photo-left", label: "Photo Left" },
+  { slug: "current", label: "Current" },
+];
+const DEFAULT_ABOUT_LAYOUT = "centered";
+
+function aboutLayoutFromLocation() {
+  const slug = new URLSearchParams(window.location.search).get(
+    "aboutLayout"
+  );
+  return ABOUT_LAYOUTS.some((layout) => layout.slug === slug)
+    ? slug
+    : DEFAULT_ABOUT_LAYOUT;
+}
+
+function historyUrlForSection(section) {
+  const params = new URLSearchParams(window.location.search);
+  const layout = params.get("aboutLayout");
+  const search = layout
+    ? `?aboutLayout=${encodeURIComponent(layout)}`
+    : "";
+  return section === "home" ? `/${search}` : `/${search}#${section}`;
+}
+
 function sectionFromLocation() {
   const hash = window.location.hash.replace("#", "");
   return SECTIONS.includes(hash) ? hash : "home";
@@ -634,6 +661,10 @@ function PlatformButton({
 /* ===== MAIN PAGE ===== */
 export default function Home({ episodes, posts }) {
   const [section, setSection] = useState(null);
+  const [aboutLayout, setAboutLayout] = useState(
+    DEFAULT_ABOUT_LAYOUT
+  );
+  const [layoutMenuOpen, setLayoutMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [scrolled, setScrolled] = useState(false);
@@ -653,6 +684,7 @@ export default function Home({ episodes, posts }) {
   // Read hash on mount to determine initial section (no flicker)
   useEffect(() => {
     setSection(sectionFromLocation());
+    setAboutLayout(aboutLayoutFromLocation());
   }, []);
 
   // Back/forward. pushState does not emit popstate, so this only runs
@@ -670,11 +702,13 @@ export default function Home({ episodes, posts }) {
 
       flushSync(() => {
         setSection(next);
+        setAboutLayout(aboutLayoutFromLocation());
         if (next !== "episodes") {
           setFilter("All");
           setSearch("");
         }
         setMenuOpen(false);
+        setLayoutMenuOpen(false);
       });
 
       scrollPageTo(contentRef.current, saved);
@@ -795,7 +829,7 @@ export default function Home({ episodes, posts }) {
       history.pushState(
         stateWithScroll(0),
         "",
-        s === "home" ? "/" : `/#${s}`
+        historyUrlForSection(s)
       );
 
       document.documentElement.style.overflowAnchor = "none";
@@ -816,6 +850,22 @@ export default function Home({ episodes, posts }) {
     }
 
     setMenuOpen(false);
+    setLayoutMenuOpen(false);
+  };
+
+  const chooseAboutLayout = (slug) => {
+    const next = ABOUT_LAYOUTS.some((layout) => layout.slug === slug)
+      ? slug
+      : DEFAULT_ABOUT_LAYOUT;
+    const url = new URL(window.location.href);
+    url.searchParams.set("aboutLayout", next);
+    history.replaceState(
+      stateWithScroll(window.scrollY),
+      "",
+      url.pathname + url.search + url.hash
+    );
+    setAboutLayout(next);
+    setLayoutMenuOpen(false);
   };
 
   const seriesJsonLd = (
@@ -1498,8 +1548,10 @@ export default function Home({ episodes, posts }) {
                 animation: "fadeIn 0.5s ease",
               }}
             >
-              <div className="about-grid">
-                <div>
+              <div
+                className={`about-grid about-layout-${aboutLayout}`}
+              >
+                <div className="about-copy">
                   <h2
                     style={{
                       fontFamily:
@@ -1518,6 +1570,7 @@ export default function Home({ episodes, posts }) {
                   </h2>
 
                   <div
+                    className="about-lead"
                     style={{
                       fontFamily:
                         '"AkkuratLLWeb-Regular", "AkkuratLLWeb-Regular Fallback", sans-serif',
@@ -1553,6 +1606,7 @@ export default function Home({ episodes, posts }) {
                   </div>
 
                   <div
+                    className="about-show"
                     style={{
                       fontFamily: aboutBodyFont,
                       fontSize: "15px",
@@ -1600,6 +1654,7 @@ export default function Home({ episodes, posts }) {
                   </div>
 
                   <div
+                    className="about-weekly"
                     style={{
                       fontFamily: aboutBodyFont,
                       fontSize: "15px",
@@ -1613,6 +1668,7 @@ export default function Home({ episodes, posts }) {
                   </div>
 
                   <div
+                    className="about-producer"
                     style={{
                       fontFamily: aboutBodyFont,
                       fontSize: "15px",
@@ -1644,6 +1700,48 @@ export default function Home({ episodes, posts }) {
                   />
                 </div>
               </div>
+            </div>
+          )}
+
+          {section === "about" && (
+            <div className="about-layout-switcher">
+              {layoutMenuOpen && (
+                <div
+                  className="about-layout-menu"
+                  role="menu"
+                  aria-label="About layout preview"
+                >
+                  {ABOUT_LAYOUTS.map((layout) => (
+                    <button
+                      key={layout.slug}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={aboutLayout === layout.slug}
+                      className={
+                        aboutLayout === layout.slug
+                          ? "active"
+                          : ""
+                      }
+                      onClick={() =>
+                        chooseAboutLayout(layout.slug)
+                      }
+                    >
+                      {layout.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <button
+                type="button"
+                className="about-layout-toggle"
+                aria-expanded={layoutMenuOpen}
+                aria-haspopup="menu"
+                onClick={() =>
+                  setLayoutMenuOpen((open) => !open)
+                }
+              >
+                Layout Preview
+              </button>
             </div>
           )}
 
