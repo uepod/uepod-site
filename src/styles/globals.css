@@ -213,20 +213,7 @@ a {
   height: auto;
   aspect-ratio: 3437 / 4833;
   object-fit: contain;
-  filter: brightness(0.84) contrast(1.06);
-}
-
-.about-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% 38%,
-    transparent 46%,
-    rgba(0, 0, 0, 0.28) 78%,
-    rgba(0, 0, 0, 0.62) 100%
-  );
+  object-position: top right;
 }
 
 .about-rule {
@@ -376,6 +363,7 @@ a {
     right: auto !important;
     aspect-ratio: 3437 / 4833 !important;
     object-fit: contain !important;
+    object-position: top right !important;
   }
 
   .about-grid h2,
