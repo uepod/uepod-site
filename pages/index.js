@@ -1637,10 +1637,10 @@ export default function Home({ episodes, posts }) {
                       marginTop: "40px",
                     }}
                   >
-                    Produced by{" "}
+                    The show is produced by{" "}
                     <a
                       className="about-guest-link"
-                      href="https://gentleinvention.com"
+                      href="https://gentleinvention.com/"
                       target="_blank"
                       rel="noopener noreferrer"
                     >

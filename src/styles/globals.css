@@ -188,8 +188,8 @@ a {
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  column-gap: 48px;
-  max-width: 880px;
+  column-gap: 72px;
+  max-width: 904px;
   margin-inline: auto;
   align-items: start;
 }
@@ -201,8 +201,8 @@ a {
 .about-portrait {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #000;
+  border: none;
+  background: transparent;
   width: 300px;
 }
 
@@ -213,20 +213,7 @@ a {
   height: auto;
   aspect-ratio: 3437 / 4833;
   object-fit: contain;
-  filter: brightness(0.84) contrast(1.06);
-}
-
-.about-portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at 50% 38%,
-    transparent 46%,
-    rgba(0, 0, 0, 0.28) 78%,
-    rgba(0, 0, 0, 0.62) 100%
-  );
+  object-position: top right;
 }
 
 .about-rule {
@@ -352,7 +339,7 @@ a {
   .about-grid {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 32px !important;
+    gap: 48px !important;
     max-width: none !important;
     width: auto !important;
     margin-inline: 0 !important;
@@ -376,6 +363,7 @@ a {
     right: auto !important;
     aspect-ratio: 3437 / 4833 !important;
     object-fit: contain !important;
+    object-position: top right !important;
   }
 
   .about-grid h2,
