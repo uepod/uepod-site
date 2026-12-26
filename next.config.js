@@ -26,11 +26,15 @@ const nextConfig = {
       { source: '/episodes/shelf-stable-what-happened-to-jones-soda', destination: '/episodes/what-happened-to-jones-soda', permanent: true },
       { source: '/api/og/shelf-stable-what-happened-to-jones-soda', destination: '/api/og/what-happened-to-jones-soda', permanent: true },
     ];
+    // The Start Here quiz preview now lives on /start-here as the four-tab picker.
+    const startHereQuiz = [
+      { source: '/start-here/quiz', destination: '/start-here', permanent: false },
+    ];
     // Games & Leisure was renamed to Toys & Games. Keep the old category URL working.
     const toysGames = [
       { source: '/category/games-leisure', destination: '/category/toys-games', permanent: true },
     ];
-    return [...runway, ...jonesSoda, ...toysGames];
+    return [...runway, ...jonesSoda, ...startHereQuiz, ...toysGames];
   },
   async headers() {
     return [

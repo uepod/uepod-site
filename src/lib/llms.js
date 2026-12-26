@@ -63,6 +63,7 @@ function buildLlmsTxt(episodes) {
     ...episodeLines,
     "",
     "## More",
+    `- [Start Here](${PUBLIC_SITE_URL}/start-here): seven episodes for new listeners`,
     `- [Glossary](${PUBLIC_SITE_URL}/glossary): industry terms used on the show`,
     `- [Partners](${PUBLIC_SITE_URL}/partners)`,
     `- [Newsletter](${SHOW_URLS.substack})`,

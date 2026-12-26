@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ message: "Invalid secret" });
   }
 
-  const paths = ["/"];
+  const paths = ["/", "/start-here"];
   try {
     const episodes = await fetchEpisodeDirectory();
     for (const episode of episodes) {

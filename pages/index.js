@@ -907,7 +907,7 @@ export default function Home({ episodes, posts }) {
             className="nav-links"
             style={{
               display: "flex",
-              gap: "32px",
+              gap: "24px",
               alignItems: "center",
             }}
           >
@@ -1182,21 +1182,19 @@ export default function Home({ episodes, posts }) {
                     />
                   ))}
 
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "flex-start",
-                    marginTop: "28px",
-                  }}
-                >
-                  <NavButton
-                    label="View all →"
-                    active={false}
-                    onClick={() =>
-                      navigate("episodes")
-                    }
-                  />
-                </div>
+                <aside className="start-here-callout">
+                  <p className="start-here-callout-title">
+                    Not sure where to start?
+                  </p>
+                  <p className="start-here-callout-copy">
+                    Seven episodes that give a new listener a feel for the
+                    show, the founders, and the decisions behind the
+                    businesses.
+                  </p>
+                  <div className="start-here-callout-links">
+                    <a href="/start-here">START HERE →</a>
+                  </div>
+                </aside>
               </div>
             </div>
           )}
@@ -1224,6 +1222,7 @@ export default function Home({ episodes, posts }) {
                   flexWrap: "wrap",
                 }}
               >
+                <div className="episodes-header-main">
                 <h2
                   style={{
                     fontFamily:
@@ -1237,6 +1236,10 @@ export default function Home({ episodes, posts }) {
                 >
                   Episodes
                 </h2>
+                <p className="episodes-editorial-links">
+                  <a href="/start-here">Not sure where to start? →</a>
+                </p>
+                </div>
 
                 <div
                   style={{
