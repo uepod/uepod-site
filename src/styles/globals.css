@@ -398,9 +398,49 @@ a {
 .about-layout-menu {
   display: flex;
   flex-direction: column;
-  min-width: 188px;
+  min-width: 220px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(0, 0, 0, 0.94);
+}
+
+.about-layout-tight-no-listen .about-listen {
+  display: none;
+}
+
+.about-layout-tight-original-photo .about-portrait {
+  overflow: visible;
+  border: none;
+  background: transparent;
+}
+
+.about-layout-tight-original-photo .about-portrait::after {
+  content: none;
+  display: none;
+}
+
+.about-layout-tight-original-photo .about-portrait img {
+  filter: none;
+}
+
+.about-layout-tight-right-aligned .about-copy {
+  text-align: right;
+}
+
+.about-layout-tight-right-aligned .about-listen {
+  text-align: right;
+}
+
+.about-layout-tight-right-aligned .about-listen div {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 8px 10px;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+}
+
+.about-layout-tight-right-aligned .about-listen a {
+  font-size: 13px;
 }
 
 .about-layout-menu button {
@@ -552,6 +592,23 @@ a {
   .about-layout-single-column .about-weekly,
   .about-layout-single-column .about-producer {
     font-size: 16px !important;
+  }
+
+  .about-layout-tight-right-aligned .about-copy,
+  .about-layout-tight-right-aligned .about-listen {
+    text-align: left;
+  }
+
+  .about-layout-tight-right-aligned .about-listen div {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 16px;
+    width: auto;
+    margin-left: 0;
+  }
+
+  .about-layout-tight-right-aligned .about-listen a {
+    font-size: 14px;
   }
 
   .about-layout-switcher {

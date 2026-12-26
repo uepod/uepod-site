@@ -27,10 +27,30 @@ const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
 const ABOUT_LAYOUTS = [
   { slug: "tight-cluster", label: "Tight Cluster" },
+  { slug: "tight-no-listen", label: "Tight (No Listen)" },
+  { slug: "tight-original-photo", label: "Tight (Original Photo)" },
+  { slug: "tight-right-aligned", label: "Tight (Right-Aligned)" },
   { slug: "single-column", label: "Single Column" },
   { slug: "current", label: "Current" },
 ];
 const DEFAULT_ABOUT_LAYOUT = "tight-cluster";
+const TIGHT_CLUSTER_LAYOUTS = new Set([
+  "tight-cluster",
+  "tight-no-listen",
+  "tight-original-photo",
+  "tight-right-aligned",
+]);
+
+function aboutLayoutClassName(layout) {
+  const classes = [`about-layout-${layout}`];
+  if (
+    layout !== "tight-cluster" &&
+    TIGHT_CLUSTER_LAYOUTS.has(layout)
+  ) {
+    classes.push("about-layout-tight-cluster");
+  }
+  return classes.join(" ");
+}
 
 const ABOUT_LISTEN_LINKS = [
   { label: "Spotify", href: SHOW_URLS.spotify },
@@ -1554,7 +1574,7 @@ export default function Home({ episodes, posts }) {
               }}
             >
               <div
-                className={`about-grid about-layout-${aboutLayout}`}
+                className={`about-grid ${aboutLayoutClassName(aboutLayout)}`}
               >
                 <div className="about-copy">
                   <h2
