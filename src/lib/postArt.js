@@ -6,6 +6,7 @@
  */
 
 const POST_ART = {
+  "products-we-dont-need": { file: "21", dw: 70.7, dh: 44.7, mw: 43.2, mh: 27.3 },
   "availability-does-not-equal-distribution": { file: "20", dw: 47.1, dh: 67, mw: 28.8, mh: 40.9 },
   "on-networks-reputation-and-trust": { file: "19", dw: 76.6, dh: 41.2, mw: 46.8, mh: 25.2 },
   "brand-is-the-moat": { file: "18", dw: 74.5, dh: 42.4, mw: 45.5, mh: 25.9 },
