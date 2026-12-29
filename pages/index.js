@@ -1640,11 +1640,11 @@ export default function Home({ episodes, posts }) {
                     The show is produced by{" "}
                     <a
                       className="about-guest-link"
-                      href="https://gentleinvention.com/"
+                      href="https://prescient.press/"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Gentle Invention
+                      Prescient Press
                     </a>
                     .
                   </div>
