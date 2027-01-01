@@ -43,7 +43,7 @@ export function startRouteTransition() {
     resolveUpdate();
   };
 
-  const timeout = window.setTimeout(finish, 800);
+  const timeout = window.setTimeout(finish, 1200);
   transition.finished.finally(() => window.clearTimeout(timeout));
 
   return { finish, finished: transition.finished.catch(() => {}) };

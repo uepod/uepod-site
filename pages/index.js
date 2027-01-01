@@ -27,6 +27,11 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
+// Full loads hydrate from the server HTML, which cannot see the hash, so the
+// first client render has to start on "home". Later client-side mounts can
+// read the hash immediately and avoid a one-frame short layout.
+let homeClientMounted = false;
+
 function sectionFromLocation() {
   const hash = window.location.hash.replace("#", "");
   return SECTIONS.includes(hash) ? hash : "home";
@@ -562,7 +567,9 @@ function PlatformButton({
 /* ===== MAIN PAGE ===== */
 export default function Home({ episodes, posts }) {
   const router = useRouter();
-  const [section, setSection] = useState("home");
+  const [section, setSection] = useState(() =>
+    homeClientMounted ? sectionFromLocation() : "home"
+  );
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const contentRef = useRef(null);
@@ -578,6 +585,7 @@ export default function Home({ episodes, posts }) {
   });
 
   useLayoutEffect(() => {
+    homeClientMounted = true;
     const sync = () => {
       const next = sectionFromLocation();
       setSection(next);

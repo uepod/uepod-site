@@ -4,7 +4,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { fontVariables } from "../src/fonts";
 import SiteChrome from "../src/components/SiteChrome";
-import { getPageScroll, setPageScroll } from "../src/lib/pageScroll";
+import { getPageScroll, restorePageScroll } from "../src/lib/pageScroll";
 import { startRouteTransition } from "../src/lib/viewTransition";
 import "../src/styles/globals.css";
 
@@ -41,6 +41,10 @@ function pathKey(url) {
   }
 }
 
+function locationKey() {
+  return pathKey(window.location.pathname + window.location.search + window.location.hash);
+}
+
 export default function App({ Component, pageProps }) {
   const router = useRouter();
   const [ready, setReady] = useState(false);
@@ -48,6 +52,11 @@ export default function App({ Component, pageProps }) {
   const [notice, setNotice] = useState("");
   const scrollPositions = useRef(new Map());
   const popping = useRef(false);
+  const holdScrollSave = useRef(false);
+  const restoreGen = useRef(0);
+  const visibleKey = useRef("");
+  const pendingKey = useRef("");
+  const pendingScroll = useRef(null);
   const transitionRef = useRef(null);
   const routerRef = useRef(router);
   const bare = router.pathname === "/rho";
@@ -92,53 +101,116 @@ export default function App({ Component, pageProps }) {
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
+    visibleKey.current = locationKey();
 
+    let popFallback = 0;
     const onPopState = () => {
       popping.current = true;
+      holdScrollSave.current = true;
+      const dest = locationKey();
+      window.clearTimeout(popFallback);
+      // Rapid Back/Forward can cancel the Next route change after the URL
+      // has already moved. The homepage still swaps sections from popstate,
+      // but routeChangeComplete never runs, so the previous page's scroll
+      // offset would otherwise stick. Ignore the timer if another history
+      // move has already changed the address again.
+      popFallback = window.setTimeout(() => {
+        if (!holdScrollSave.current || !popping.current) return;
+        if (locationKey() !== dest) return;
+        const target = scrollPositions.current.has(dest)
+          ? scrollPositions.current.get(dest)
+          : 0;
+        popping.current = false;
+        pendingKey.current = "";
+        visibleKey.current = dest;
+        pendingScroll.current = target;
+        const gen = restoreGen.current;
+        restorePageScroll(target, () => {
+          if (gen !== restoreGen.current) return;
+          pendingScroll.current = null;
+          holdScrollSave.current = false;
+          if (transitionRef.current) {
+            transitionRef.current.finish();
+            transitionRef.current = null;
+          }
+        });
+      }, 160);
     };
 
+    const syncVisibleKey = () => {
+      if (holdScrollSave.current || pendingKey.current) return;
+      visibleKey.current = locationKey();
+    };
+    window.addEventListener("hashchange", syncVisibleKey);
+
     const onStart = (url) => {
-      const currentPath = routerRef.current.asPath;
-      scrollPositions.current.set(pathKey(currentPath), getPageScroll());
+      const nextKey = pathKey(url);
+      // A second click on the route we are already opening must not cancel
+      // the restore that puts the shared scroller back at the top.
+      if (nextKey === pendingKey.current) return;
+      // Hash changes on the homepage do not always emit a route event, so
+      // the page being left is whatever the address bar showed before this
+      // navigation. location may already be the destination by this event.
+      const here = locationKey();
+      const leaving = here === nextKey ? visibleKey.current || here : here;
+      if (nextKey === leaving) return;
+      visibleKey.current = leaving;
+      // If Back/Forward interrupts a restore, keep the offset we were about
+      // to apply. The scroller may still be sitting at the previous page's
+      // clamped position, and saving that would replace the real history.
+      const leavingScroll =
+        pendingScroll.current == null ? getPageScroll() : pendingScroll.current;
+      scrollPositions.current.set(leaving, leavingScroll);
+      pendingKey.current = nextKey;
+      holdScrollSave.current = true;
+      restoreGen.current += 1;
       if (transitionRef.current) {
         transitionRef.current.finish();
         transitionRef.current = null;
       }
-      if (pathKey(url) === pathKey(currentPath)) return;
       transitionRef.current = startRouteTransition();
     };
 
     const onDone = (url) => {
-      const nextKey = pathKey(url || routerRef.current.asPath);
+      window.clearTimeout(popFallback);
+      const nextKey = locationKey() || pathKey(url || "");
+      visibleKey.current = nextKey;
+      pendingKey.current = "";
       const restore = popping.current;
       popping.current = false;
+      const target =
+        restore && scrollPositions.current.has(nextKey)
+          ? scrollPositions.current.get(nextKey)
+          : 0;
+      const gen = restoreGen.current;
+      pendingScroll.current = target;
 
-      const applyScroll = () => {
-        if (restore && scrollPositions.current.has(nextKey)) {
-          setPageScroll(scrollPositions.current.get(nextKey));
-        } else {
-          setPageScroll(0);
-        }
-      };
-
-      try {
-        applyScroll();
-      } finally {
-        // Resolve the view-transition callback immediately. Waiting for
-        // requestAnimationFrame can stall until the transition times out.
+      // The shared scroller keeps its offset across pages. Home also paints
+      // the short default section for a frame before a hash section such as
+      // #episodes. Restoring immediately clamps to that shorter page, and the
+      // clamped offset stays put after the real page grows — which is what
+      // made a previous page's bottom show up after Back, Forward, Back.
+      restorePageScroll(target, () => {
+        if (gen !== restoreGen.current) return;
+        pendingScroll.current = null;
+        holdScrollSave.current = false;
         if (transitionRef.current) {
           transitionRef.current.finish();
           transitionRef.current = null;
         }
-      }
-
-      requestAnimationFrame(() => {
-        applyScroll();
       });
     };
 
-    const onError = () => {
+    const onError = (err) => {
+      // A second click cancels the first route change. That cancellation is
+      // not a failed navigation, and clearing the restore here leaves the
+      // previous page's scroll offset on the next page.
+      if (err && err.cancelled) return;
       popping.current = false;
+      pendingKey.current = "";
+      pendingScroll.current = null;
+      holdScrollSave.current = false;
+      restoreGen.current += 1;
       if (transitionRef.current) {
         transitionRef.current.finish();
         transitionRef.current = null;
@@ -154,6 +226,8 @@ export default function App({ Component, pageProps }) {
       router.events.off("routeChangeStart", onStart);
       router.events.off("routeChangeComplete", onDone);
       router.events.off("routeChangeError", onError);
+      window.removeEventListener("hashchange", syncVisibleKey);
+      window.clearTimeout(popFallback);
     };
   }, [router.events]);
 
@@ -163,7 +237,8 @@ export default function App({ Component, pageProps }) {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        scrollPositions.current.set(pathKey(router.asPath), getPageScroll());
+        if (holdScrollSave.current) return;
+        scrollPositions.current.set(locationKey(), getPageScroll());
       });
     };
     const scroller = document.querySelector(".site-scroll");
