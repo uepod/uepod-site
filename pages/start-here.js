@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import SiteChrome from "../src/components/SiteChrome";
 import EpisodeRow from "../src/components/EpisodeRow";
+import InternalLink from "../src/components/InternalLink";
 import EditorialHead from "../src/components/EditorialHead";
 import { fetchEpisodes } from "../src/lib/fetchEpisodes";
 import { guestLogo } from "../src/lib/guestLogos";
@@ -257,11 +257,10 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
         description={START_HERE_INTRO}
         path={START_HERE_PATH}
       />
-      <SiteChrome>
         <article className="content-section editorial-page start-here-page">
           <div className="start-here-heading">
             <h1>Start Here</h1>
-            <a
+            <InternalLink
               id="start-here-show-all"
               className={`start-here-show-all${showingAll ? " is-active" : ""}`}
               href={topicHref(SHOW_ALL_TOPIC)}
@@ -277,7 +276,7 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
               <span className="start-here-show-all-icon" aria-hidden="true">
                 {showingAll ? "−" : "+"}
               </span>
-            </a>
+            </InternalLink>
           </div>
           <p className="editorial-intro">{START_HERE_INTRO}</p>
 
@@ -333,7 +332,6 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
             ))}
           </StartHereDrawer>
         </article>
-      </SiteChrome>
     </>
   );
 }

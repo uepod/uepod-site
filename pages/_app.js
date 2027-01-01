@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { fontVariables } from "../src/fonts";
+import SiteChrome from "../src/components/SiteChrome";
+import { getPageScroll, setPageScroll } from "../src/lib/pageScroll";
+import { startRouteTransition } from "../src/lib/viewTransition";
 import "../src/styles/globals.css";
 
 const GA_ID = "G-JZWSC4TBS0";
@@ -29,11 +32,26 @@ function sendPageView() {
   });
 }
 
+function pathKey(url) {
+  try {
+    const parsed = new URL(url, "https://uepod.com");
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch (err) {
+    return url;
+  }
+}
+
 export default function App({ Component, pageProps }) {
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [noTrack, setNoTrack] = useState(true);
   const [notice, setNotice] = useState("");
+  const scrollPositions = useRef(new Map());
+  const popping = useRef(false);
+  const transitionRef = useRef(null);
+  const routerRef = useRef(router);
+  const bare = router.pathname === "/rho";
+  routerRef.current = router;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -70,9 +88,99 @@ export default function App({ Component, pageProps }) {
     };
   }, [ready, noTrack]);
 
+  useEffect(() => {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    const onPopState = () => {
+      popping.current = true;
+    };
+
+    const onStart = (url) => {
+      const currentPath = routerRef.current.asPath;
+      scrollPositions.current.set(pathKey(currentPath), getPageScroll());
+      if (transitionRef.current) {
+        transitionRef.current.finish();
+        transitionRef.current = null;
+      }
+      if (pathKey(url) === pathKey(currentPath)) return;
+      transitionRef.current = startRouteTransition();
+    };
+
+    const onDone = (url) => {
+      const nextKey = pathKey(url || routerRef.current.asPath);
+      const restore = popping.current;
+      popping.current = false;
+
+      const applyScroll = () => {
+        if (restore && scrollPositions.current.has(nextKey)) {
+          setPageScroll(scrollPositions.current.get(nextKey));
+        } else {
+          setPageScroll(0);
+        }
+      };
+
+      try {
+        applyScroll();
+      } finally {
+        // Resolve the view-transition callback immediately. Waiting for
+        // requestAnimationFrame can stall until the transition times out.
+        if (transitionRef.current) {
+          transitionRef.current.finish();
+          transitionRef.current = null;
+        }
+      }
+
+      requestAnimationFrame(() => {
+        applyScroll();
+      });
+    };
+
+    const onError = () => {
+      popping.current = false;
+      if (transitionRef.current) {
+        transitionRef.current.finish();
+        transitionRef.current = null;
+      }
+    };
+
+    window.addEventListener("popstate", onPopState);
+    router.events.on("routeChangeStart", onStart);
+    router.events.on("routeChangeComplete", onDone);
+    router.events.on("routeChangeError", onError);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      router.events.off("routeChangeStart", onStart);
+      router.events.off("routeChangeComplete", onDone);
+      router.events.off("routeChangeError", onError);
+    };
+  }, [router.events]);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        scrollPositions.current.set(pathKey(router.asPath), getPageScroll());
+      });
+    };
+    const scroller = document.querySelector(".site-scroll");
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (scroller) scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scroller) scroller.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [router.asPath, bare]);
+
+  const page = <Component {...pageProps} />;
+
   return (
     <div className={`font-scope ${fontVariables}`}>
-      <Component {...pageProps} />
+      {bare ? page : <SiteChrome>{page}</SiteChrome>}
       <Analytics beforeSend={allowAnalyticsEvent} />
       {ready && !noTrack ? (
         <>

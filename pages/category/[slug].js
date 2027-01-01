@@ -1,5 +1,4 @@
 import Head from "next/head";
-import SiteChrome from "../../src/components/SiteChrome";
 import EpisodeCard from "../../src/components/EpisodeCard";
 import BackLink from "../../src/components/BackLink";
 import { fetchEpisodeDirectory } from "../../src/lib/fetchEpisodes";
@@ -22,7 +21,6 @@ export default function CategoryPage({ category, episodes }) {
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
       </Head>
-      <SiteChrome>
         <article className="content-section topic-page">
           <BackLink />
           <h1
@@ -49,7 +47,6 @@ export default function CategoryPage({ category, episodes }) {
             ))}
           </div>
         </article>
-      </SiteChrome>
     </>
   );
 }

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Head from "next/head";
-import SiteChrome from "../../src/components/SiteChrome";
 import { fetchEpisodeDirectory } from "../../src/lib/fetchEpisodes";
 import { loadRelatedSources } from "../../src/lib/relatedSources";
 import {
@@ -24,6 +23,7 @@ import { shortTermName, termsForEpisode } from "../../src/lib/glossary";
 import { categoryPath } from "../../src/lib/categories";
 import { withFrom } from "../../src/lib/fromLink";
 import BackLink from "../../src/components/BackLink";
+import InternalLink from "../../src/components/InternalLink";
 import { trackListenClick } from "../../src/lib/listenTracking";
 import PlatformIconLinks from "../../src/components/PlatformIconLinks";
 import { descriptionBlocksForPage } from "../../src/lib/sponsorRead";
@@ -137,7 +137,7 @@ function RelatedRow({ episode, fromPath, fromName }) {
 
   return (
     <div className="related-link">
-      <a
+      <InternalLink
         className="related-card-link"
         href={withFrom(episodePath(episode.slug), fromPath, fromName)}
         aria-label={episode.brand || episode.title || "Episode"}
@@ -166,7 +166,7 @@ function RelatedRow({ episode, fromPath, fromName }) {
 
         <div>
           {episode.category ? (
-            <a
+            <InternalLink
               className="category-label"
               href={withFrom(categoryPath(episode.category), fromPath, fromName)}
               style={{
@@ -180,7 +180,7 @@ function RelatedRow({ episode, fromPath, fromName }) {
               }}
             >
               {episode.category}
-            </a>
+            </InternalLink>
           ) : null}
 
           <h3
@@ -194,17 +194,17 @@ function RelatedRow({ episode, fromPath, fromName }) {
               fontWeight: 400,
             }}
           >
-            <a
+            <InternalLink
               className="related-clamp"
               href={withFrom(episodePath(episode.slug), fromPath, fromName)}
               title={episode.brand || episode.title || ""}
             >
               <RelatedWords text={episode.brand || episode.title} />
-            </a>
+            </InternalLink>
           </h3>
 
           {guestLines.length ? (
-            <a
+            <InternalLink
               className="related-guest related-clamp"
               href={withFrom(episodePath(episode.slug), fromPath, fromName)}
               title={episode.guest || ""}
@@ -222,7 +222,7 @@ function RelatedRow({ episode, fromPath, fromName }) {
                   <RelatedWords text={line} />
                 </span>
               ))}
-            </a>
+            </InternalLink>
           ) : null}
 
           <div
@@ -310,15 +310,14 @@ export default function EpisodePage({ episode, related, terms = [] }) {
         />
       </Head>
 
-      <SiteChrome>
         <article className="content-section episode-page">
           <div className="episode-kicker">
             <BackLink />
             {episodeNumber ? <span>{episodeNumber}</span> : null}
             {episode.category ? (
-              <a className="episode-category" href={withFrom(categoryPath(episode.category), fromPath, fromName)}>
+              <InternalLink className="episode-category" href={withFrom(categoryPath(episode.category), fromPath, fromName)}>
                 {episode.category}
-              </a>
+              </InternalLink>
             ) : null}
           </div>
 
@@ -415,7 +414,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
                 {topicTags.map((tag, index) => (
                   <span key={tag.slug}>
                     {index > 0 ? <span className="episode-terms-sep">, </span> : null}
-                    <a href={withFrom(`/topics/${tag.slug}`, fromPath, fromName)}>{tag.label}</a>
+                    <InternalLink href={withFrom(`/topics/${tag.slug}`, fromPath, fromName)}>{tag.label}</InternalLink>
                   </span>
                 ))}
               </p>
@@ -427,7 +426,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
                 {terms.map((term, index) => (
                   <span key={term.anchor}>
                     {index > 0 ? <span className="episode-terms-sep">, </span> : null}
-                    <a href={`/glossary#${term.anchor}`}>{shortTermName(term.term)}</a>
+                    <InternalLink href={`/glossary#${term.anchor}`}>{shortTermName(term.term)}</InternalLink>
                   </span>
                 ))}
               </p>
@@ -486,11 +485,10 @@ export default function EpisodePage({ episode, related, terms = [] }) {
             </section>
           ) : null}
 
-          <a className="back-link episode-back-bottom" href="/#episodes">
+          <InternalLink className="back-link episode-back-bottom" href="/#episodes">
             All episodes →
-          </a>
+          </InternalLink>
         </article>
-      </SiteChrome>
     </>
   );
 }

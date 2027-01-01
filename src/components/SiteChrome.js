@@ -11,6 +11,7 @@ import {
   XIcon,
 } from "./icons";
 import { SHOW_URLS } from "../lib/site";
+import InternalLink from "./InternalLink";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -71,12 +72,22 @@ function trackEvent(eventName, params = {}) {
   }
 }
 
+function currentHash() {
+  if (typeof window === "undefined") return "";
+  return window.location.hash.replace("#", "");
+}
+
 function NavAnchor({ href, children, active }) {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <a
+    <InternalLink
       href={href}
+      onClick={() =>
+        trackEvent("nav_click", {
+          section: href === "/" ? "home" : href.replace("/#", "").replace("/", ""),
+        })
+      }
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -91,7 +102,7 @@ function NavAnchor({ href, children, active }) {
         letterSpacing: "0.08em",
         textTransform: "uppercase",
         textDecoration: "none",
-        transition: "color 0.2s",
+        transition: "color 150ms var(--ease-editorial), border-color 150ms var(--ease-editorial)",
         padding: "4px 0",
         borderBottom: active
           ? "1px solid rgba(255,255,255,0.6)"
@@ -99,13 +110,13 @@ function NavAnchor({ href, children, active }) {
       }}
     >
       {children}
-    </a>
+    </InternalLink>
   );
 }
 
-function navIsActive(href, pathname) {
-  if (href === "/") return pathname === "/";
-  if (href.startsWith("/#")) return false;
+function navIsActive(href, pathname, hash) {
+  if (href === "/") return pathname === "/" && !hash;
+  if (href.startsWith("/#")) return pathname === "/" && hash === href.slice(2);
   return pathname === href;
 }
 
@@ -138,16 +149,33 @@ function HoverLink({ href, hoverColor, children, onClick, label }) {
 export default function SiteChrome({ children }) {
   const router = useRouter();
   const pathname = router.pathname || "";
+  const [hash, setHash] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const contentRef = useRef(null);
 
   useEffect(() => {
+    const syncHash = () => setHash(currentHash());
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    router.events.on("routeChangeComplete", syncHash);
+    return () => {
+      window.removeEventListener("hashchange", syncHash);
+      router.events.off("routeChangeComplete", syncHash);
+    };
+  }, [router.events]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [router.asPath]);
+
+  useEffect(() => {
     const el = contentRef.current;
-    if (!el) return;
+    if (!el) return undefined;
 
     const handleScroll = () => setScrolled(el.scrollTop > 40);
-    el.addEventListener("scroll", handleScroll);
+    handleScroll();
+    el.addEventListener("scroll", handleScroll, { passive: true });
     return () => el.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -176,6 +204,7 @@ export default function SiteChrome({ children }) {
         style={{ flex: 1, minHeight: 0, overflowX: "hidden", overflowY: "auto" }}
       >
       <nav
+        className="site-header"
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -190,13 +219,13 @@ export default function SiteChrome({ children }) {
           background: scrolled ? "rgba(0,0,0,0.85)" : "transparent",
         }}
       >
-        <a href="/" style={{ display: "flex", alignItems: "center", lineHeight: 0 }}>
+        <InternalLink href="/" style={{ display: "flex", alignItems: "center", lineHeight: 0 }}>
           <img
             src="/logo-horizontal.svg"
             alt="Unit Economics"
             style={{ height: "48px", width: "auto" }}
           />
-        </a>
+        </InternalLink>
 
         <div
           className="nav-links"
@@ -206,7 +235,7 @@ export default function SiteChrome({ children }) {
             <NavAnchor
               key={href}
               href={href}
-              active={navIsActive(href, pathname)}
+              active={navIsActive(href, pathname, hash)}
             >
               {label}
             </NavAnchor>
@@ -217,6 +246,7 @@ export default function SiteChrome({ children }) {
           className={`hamburger ${menuOpen ? "open" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
           <span />
           <span />
@@ -226,12 +256,12 @@ export default function SiteChrome({ children }) {
 
       <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
         {NAV.map(({ href, label }) => (
-          <a
+          <InternalLink
             key={href}
             href={href}
             onClick={() => setMenuOpen(false)}
             style={{
-              color: navIsActive(href, pathname)
+              color: navIsActive(href, pathname, hash)
                 ? "#fff"
                 : "rgba(255,255,255,0.75)",
               fontFamily: "var(--font-jetbrains-mono), monospace",
@@ -244,13 +274,14 @@ export default function SiteChrome({ children }) {
             }}
           >
             {label}
-          </a>
+          </InternalLink>
         ))}
       </div>
 
-        {children}
+        <div className="site-page">{children}</div>
 
         <footer
+          className="site-footer"
           style={{
             borderTop: "1px solid rgba(255,255,255,0.06)",
             padding: "48px 40px 40px",
@@ -299,15 +330,15 @@ export default function SiteChrome({ children }) {
 
           <div className="footer-bar">
             <div className="footer-links">
-              <a className="footer-glossary" href="/glossary">
+              <InternalLink className="footer-glossary" href="/glossary">
                 Glossary
-              </a>
-              <a className="footer-glossary" href="/partners">
+              </InternalLink>
+              <InternalLink className="footer-glossary" href="/partners">
                 Partners
-              </a>
-              <a className="footer-glossary" href="/privacy">
+              </InternalLink>
+              <InternalLink className="footer-glossary" href="/privacy">
                 Privacy
-              </a>
+              </InternalLink>
             </div>
             <div
               className="footer-copyright"

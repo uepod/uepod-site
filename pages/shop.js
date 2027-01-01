@@ -1,5 +1,5 @@
 import Head from "next/head";
-import SiteChrome from "../src/components/SiteChrome";
+import FadeImage from "../src/components/FadeImage";
 
 // Local shop-mockup. BUY points at the live Stripe Payment Link.
 // Not pushed, deployed, or opened as a PR.
@@ -24,14 +24,15 @@ export default function ShopPage() {
         <title>Shop | Unit Economics</title>
         <meta name="robots" content="noindex" />
       </Head>
-      <SiteChrome>
         <article className="partners-page shop-page shop-layout-b">
           <h1>Shop</h1>
           <section className="shop-product">
             <div className="shop-photo">
-              <img
+              <FadeImage
                 src="/shop/hat-front.png"
                 alt="Unit Economics Dad Cap in black, three-quarter front view with white embroidered logo"
+                width={1400}
+                height={1400}
               />
             </div>
 
@@ -83,7 +84,6 @@ export default function ShopPage() {
 
           <p className="shop-more"><span>MORE ITEMS TO COME</span></p>
         </article>
-      </SiteChrome>
     </>
   );
 }

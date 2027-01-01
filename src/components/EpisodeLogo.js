@@ -1,4 +1,6 @@
 import { guestLogo, logoSize } from "../lib/guestLogos";
+import FadeImage from "./FadeImage";
+import InternalLink from "./InternalLink";
 
 // Guest brand logo for an episode, in white. Desktop size is the normalized
 // logo (width capped at 150 so there is always clear space beside it in the
@@ -15,7 +17,7 @@ export default function EpisodeLogo({ slug, className, href, maxWidth }) {
   if (!logo) return null;
   const { d, m } = episodeLogoSizes(logo, maxWidth);
   const img = (
-    <img
+    <FadeImage
       className="guest-logo"
       src={logo.src}
       alt=""
@@ -27,9 +29,9 @@ export default function EpisodeLogo({ slug, className, href, maxWidth }) {
   );
   if (href) {
     return (
-      <a className={className} href={href} aria-hidden="true" tabIndex={-1}>
+      <InternalLink className={className} href={href} aria-hidden="true" tabIndex={-1}>
         {img}
-      </a>
+      </InternalLink>
     );
   }
   return (

@@ -1,4 +1,5 @@
 import { MARQUEE_BOOST, MARQUEE_SIZES, MARQUEE_SLUGS, guestLogo, logoSize } from "../lib/guestLogos";
+import InternalLink from "./InternalLink";
 
 // Desktop sizes come from MARQUEE_SIZES (same optical rule as the episode rows,
 // with a 215px width cap). Logos missing from that table fall back to the row size.
@@ -24,7 +25,7 @@ function Item({ logo, hidden }) {
   const { d, m } = sizes(logo);
   return (
     <div className="guest-marquee-item" aria-hidden={hidden ? "true" : undefined}>
-      <a href={`/episodes/${logo.slug}`} tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : logo.brand}>
+      <InternalLink href={`/episodes/${logo.slug}`} tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : logo.brand}>
         <img
           className="guest-logo"
           src={logo.src}
@@ -40,7 +41,7 @@ function Item({ logo, hidden }) {
             "--mh": `${m.height}px`,
           }}
         />
-      </a>
+      </InternalLink>
     </div>
   );
 }

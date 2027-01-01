@@ -1,5 +1,4 @@
 import Head from "next/head";
-import SiteChrome from "../src/components/SiteChrome";
 import { SITE_URL } from "../src/lib/site";
 
 const TITLE = "Privacy | Unit Economics";
@@ -31,7 +30,6 @@ export default function PrivacyPage() {
         <meta name="twitter:description" content={DESCRIPTION} />
         <meta name="twitter:image" content={`${SITE_URL}/twitter-image.png`} />
       </Head>
-      <SiteChrome>
         <article className="partners-page privacy-page">
           <div className="privacy-copy">
             <h1>Privacy</h1>
@@ -135,7 +133,6 @@ export default function PrivacyPage() {
             </p>
           </div>
         </article>
-      </SiteChrome>
     </>
   );
 }

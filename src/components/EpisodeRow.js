@@ -5,6 +5,7 @@ import { guestLogo } from "../lib/guestLogos";
 import { trackListenClick } from "../lib/listenTracking";
 import { withFrom } from "../lib/fromLink";
 import EpisodeLogo from "./EpisodeLogo";
+import InternalLink from "./InternalLink";
 import {
   SpotifyIcon,
   AppleIcon,
@@ -86,7 +87,7 @@ export default function EpisodeRow({
         gap: "20px",
         alignItems: "start",
         opacity: 0,
-        animation: `fadeUp 0.4s ease ${index * 0.03}s forwards`,
+        animation: `fadeUp 0.32s var(--ease-out-quart) ${Math.min(index, 8) * 0.025}s forwards`,
       }}
     >
       <div
@@ -111,7 +112,7 @@ export default function EpisodeRow({
       <div>
         {hasLogo ? <RowLogo ep={ep} inline href={episodeHref} /> : null}
         {ep.category ? (
-          <a
+          <InternalLink
             className="category-label"
             href={categoryHref}
             style={{
@@ -125,7 +126,7 @@ export default function EpisodeRow({
             }}
           >
             {ep.category}
-          </a>
+          </InternalLink>
         ) : null}
 
         <div
@@ -138,7 +139,7 @@ export default function EpisodeRow({
             letterSpacing: "-0.02em",
           }}
         >
-          <a
+          <InternalLink
             href={episodeHref}
             style={{
               color: "#fff",
@@ -153,7 +154,7 @@ export default function EpisodeRow({
             }
           >
             {ep.brand}
-          </a>
+          </InternalLink>
         </div>
 
         <div

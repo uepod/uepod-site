@@ -1,6 +1,7 @@
 import { categoryPath } from "../lib/categories";
 import { formatEpisodeNumber } from "../lib/episodePage";
 import { withFrom } from "../lib/fromLink";
+import InternalLink from "./InternalLink";
 
 function CardWords({ text }) {
   const parts = String(text || "").split(/(\s+)/);
@@ -37,28 +38,28 @@ export default function EpisodeCard({ episode, fromPath, fromName }) {
 
   return (
     <article className="listing-card">
-      <a className="listing-card-link" href={episodeHref} aria-label={brand || "Episode"} />
+      <InternalLink className="listing-card-link" href={episodeHref} aria-label={brand || "Episode"} />
       <div className="listing-card-body">
         {number ? <div className="episode-number listing-number">{number}</div> : null}
         {episode.category ? (
-          <a className="category-label listing-category" href={withFrom(categoryPath(episode.category), fromPath, fromName)}>
+          <InternalLink className="category-label listing-category" href={withFrom(categoryPath(episode.category), fromPath, fromName)}>
             {episode.category}
-          </a>
+          </InternalLink>
         ) : null}
         <h2>
-          <a className="listing-clamp" href={episodeHref} title={brand}>
+          <InternalLink className="listing-clamp" href={episodeHref} title={brand}>
             <CardWords text={brand} />
-          </a>
+          </InternalLink>
         </h2>
         {lines.length ? (
-          <a className="listing-guest listing-clamp" href={episodeHref} title={episode.guest || ""}>
+          <InternalLink className="listing-guest listing-clamp" href={episodeHref} title={episode.guest || ""}>
             {lines.map((line, index) => (
               <span key={line}>
                 {index > 0 ? <br /> : null}
                 <CardWords text={line} />
               </span>
             ))}
-          </a>
+          </InternalLink>
         ) : null}
         {when.length ? (
           <div className="listing-meta">

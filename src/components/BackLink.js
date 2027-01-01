@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import { backLinkFromSearch } from "../lib/fromLink";
+import InternalLink from "./InternalLink";
 
 const FALLBACK = { href: "/#episodes", label: "← All episodes" };
 
@@ -12,8 +13,8 @@ export default function BackLink() {
   }, []);
 
   return (
-    <a className="back-link" href={link.href}>
+    <InternalLink className="back-link" href={link.href}>
       {link.label}
-    </a>
+    </InternalLink>
   );
 }

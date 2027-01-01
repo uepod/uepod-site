@@ -1,5 +1,5 @@
 import Head from "next/head";
-import SiteChrome from "../src/components/SiteChrome";
+import FadeImage from "../src/components/FadeImage";
 import { SITE_URL } from "../src/lib/episodePage";
 import partners from "../data/partners.json";
 
@@ -54,7 +54,6 @@ export default function PartnersPage() {
         <meta name="twitter:description" content={DESCRIPTION} />
         <meta name="twitter:image" content={`${SITE_URL}/twitter-image.png`} />
       </Head>
-      <SiteChrome>
         <article className="partners-page">
           <h1>Partners</h1>
           <p className="partners-intro partners-copy">{DESCRIPTION}</p>
@@ -67,7 +66,7 @@ export default function PartnersPage() {
                     href={partner.href}
                     onClick={() => trackPartnerClick(partner, "logo")}
                   >
-                    <img src={partner.logo} alt={partner.name} width={partner.logoWidth || 409} height={partner.logoHeight || 182} />
+                    <FadeImage src={partner.logo} alt={partner.name} width={partner.logoWidth || 409} height={partner.logoHeight || 182} />
                   </a>
                 ) : (
                   <h2 className="partners-name episode-terms-label">{partner.name}</h2>
@@ -86,7 +85,6 @@ export default function PartnersPage() {
             ))}
           </ul>
         </article>
-      </SiteChrome>
     </>
   );
 }

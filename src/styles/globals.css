@@ -108,15 +108,107 @@ a {
   pointer-events: none;
 }
 
+/* ===== MOTION TOKENS ===== */
+:root {
+  --ease-editorial: cubic-bezier(0.27, 0, 0.51, 1);
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-route: 200ms;
+  --dur-reveal: 320ms;
+  --dur-drawer: 300ms;
+}
+
 /* ===== ANIMATIONS ===== */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+.fade-image.is-pending {
+  opacity: 0;
+}
+
+.fade-image.is-ready {
+  opacity: 1;
+  transition: opacity var(--dur-reveal) var(--ease-out-quart);
+}
+
+.post-art img.fade-image.is-ready {
+  opacity: 0.72;
+  transition: opacity var(--dur-reveal) var(--ease-out-quart), filter 0.3s ease, transform 180ms ease-out;
+}
+
+.post-row:hover .post-art img.fade-image.is-ready,
+.post-row:has(:focus-visible) .post-art img.fade-image.is-ready {
+  opacity: 0.88;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+.site-footer {
+  view-transition-name: site-footer;
+}
+
+.site-page {
+  view-transition-name: site-page;
+}
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(site-page) {
+  animation: ue-fade-out var(--dur-route) var(--ease-editorial) both;
+}
+
+::view-transition-new(site-page) {
+  animation: ue-fade-in var(--dur-route) var(--ease-editorial) both;
+}
+
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-group(site-footer),
+::view-transition-old(site-footer),
+::view-transition-new(site-footer) {
+  animation: none;
+}
+
+@keyframes ue-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes ue-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.listing-card,
+.post-art img {
+  transition: transform 180ms ease-out;
+}
+
+.listing-card:hover,
+.listing-card:has(:focus-visible) {
+  transform: translateY(-2px);
+}
+
+.post-row:hover .post-art img,
+.post-row:has(:focus-visible) .post-art img {
+  transform: translateY(-2px);
 }
 
 /* ===== HAMBURGER MENU ===== */
@@ -150,7 +242,7 @@ a {
 
 /* Mobile overlay menu */
 .mobile-menu {
-  display: none;
+  display: flex;
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.97);
@@ -159,10 +251,21 @@ a {
   align-items: center;
   justify-content: center;
   gap: 32px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--dur-drawer) var(--ease-out-quart),
+    transform var(--dur-drawer) var(--ease-out-quart),
+    visibility var(--dur-drawer) var(--ease-out-quart);
 }
 
 .mobile-menu.open {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
 }
 
 .mobile-menu button {
@@ -211,7 +314,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3437 / 4833;
+  aspect-ratio: 1200 / 1687;
   object-fit: contain;
   object-position: top right;
 }
@@ -573,6 +676,7 @@ a {
   flex-direction: column;
   min-width: 0;
   height: 100%;
+  transition: transform 180ms ease-out;
 }
 
 .listing-card-link {
@@ -2245,7 +2349,7 @@ a:focus-visible > .guest-logo {
   display: block;
   opacity: 0.72;
   filter: brightness(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0));
-  transition: opacity 0.3s ease, filter 0.3s ease;
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 180ms ease-out;
 }
 
 .post-row:hover .post-art img,
@@ -2325,5 +2429,29 @@ a:focus-visible > .guest-logo {
     width: calc(var(--mw) * 1.775);
     height: calc(var(--mh) * 1.775);
     max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .listing-card:hover,
+  .listing-card:has(:focus-visible),
+  .post-row:hover .post-art img,
+  .post-row:has(:focus-visible) .post-art img {
+    transform: none;
   }
 }

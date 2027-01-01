@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Head from "next/head";
-import SiteChrome from "../src/components/SiteChrome";
+import InternalLink from "../src/components/InternalLink";
 import { fetchEpisodeDirectory } from "../src/lib/fetchEpisodes";
 import {
   GLOSSARY_DESCRIPTION,
@@ -122,7 +122,6 @@ export default function GlossaryPage({ groups, letters, terms }) {
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
       </Head>
-      <SiteChrome>
         <div className="glossary-shell">
         <div className="glossary-page">
           <p className="glossary-kicker">Reference</p>
@@ -207,9 +206,9 @@ export default function GlossaryPage({ groups, letters, terms }) {
                     <p className="glossary-heard">
                       <span>Heard in</span>
                       {term.episodes.map((episode) => (
-                        <a key={episode.slug} href={`/episodes/${episode.slug}`}>
+                        <InternalLink key={episode.slug} href={`/episodes/${episode.slug}`}>
                           {heardInLabel(episode) || episode.slug}
-                        </a>
+                        </InternalLink>
                       ))}
                     </p>
                   ) : null}
@@ -222,7 +221,6 @@ export default function GlossaryPage({ groups, letters, terms }) {
           <GlossaryTopLink />
         </div>
         </div>
-      </SiteChrome>
     </>
   );
 }

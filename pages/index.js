@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
-import { flushSync } from "react-dom";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import Head from "next/head";
+import { useRouter } from "next/router";
 import { fetchEpisodes } from "../src/lib/fetchEpisodes";
 import { fetchPosts } from "../src/lib/fetchPosts";
 import { formatEpisodeNumber } from "../src/lib/episodePage";
@@ -17,6 +17,8 @@ import { spaceGrotesk } from "../src/fonts";
 import TopLink from "../src/components/TopLink";
 import GuestMarquee from "../src/components/GuestMarquee";
 import EpisodeLogo from "../src/components/EpisodeLogo";
+import InternalLink from "../src/components/InternalLink";
+import FadeImage from "../src/components/FadeImage";
 import { guestLogo } from "../src/lib/guestLogos";
 import { warnMissingEpisodeAssets } from "../src/lib/episodeAssets";
 import { postArtFor } from "../src/lib/postArt";
@@ -25,39 +27,9 @@ const aboutBodyFont = `${spaceGrotesk.style.fontFamily.split(",")[0].trim()}, "S
 
 const SECTIONS = ["home", "episodes", "posts", "about", "contact"];
 
-function historyUrlForSection(section) {
-  return section === "home" ? "/" : `/#${section}`;
-}
-
 function sectionFromLocation() {
   const hash = window.location.hash.replace("#", "");
   return SECTIONS.includes(hash) ? hash : "home";
-}
-
-function currentHistoryUrl() {
-  return (
-    window.location.pathname +
-    window.location.search +
-    window.location.hash
-  );
-}
-
-function stateWithScroll(scrollY) {
-  const prev =
-    history.state && typeof history.state === "object"
-      ? history.state
-      : {};
-  return { ...prev, scrollY };
-}
-
-function scrollPageTo(content, y) {
-  if (content) {
-    const previous = content.style.scrollBehavior;
-    content.style.scrollBehavior = "auto";
-    content.scrollTop = 0;
-    content.style.scrollBehavior = previous;
-  }
-  window.scrollTo(0, y);
 }
 
 /* ===== GA4 EVENT HELPER ===== */
@@ -216,7 +188,7 @@ function EpisodeCard({ ep, index }) {
         // column centers on the text block via .episode-logo { align-self: center }.
         alignItems: "start",
         opacity: 0,
-        animation: `fadeUp 0.4s ease ${index * 0.03}s forwards`,
+        animation: `fadeUp 0.32s var(--ease-out-quart) ${Math.min(index, 8) * 0.025}s forwards`,
       }}
     >
       {/* Episode number */}
@@ -246,7 +218,7 @@ function EpisodeCard({ ep, index }) {
       <div>
         {hasLogo ? <RowLogo ep={ep} inline /> : null}
         {ep.category ? (
-          <a
+          <InternalLink
             className="category-label"
             href={categoryPath(ep.category)}
             style={{
@@ -260,7 +232,7 @@ function EpisodeCard({ ep, index }) {
             }}
           >
             {ep.category}
-          </a>
+          </InternalLink>
         ) : null}
 
         <div
@@ -273,7 +245,7 @@ function EpisodeCard({ ep, index }) {
             letterSpacing: "-0.02em",
           }}
         >
-          <a
+          <InternalLink
             href={`/episodes/${ep.slug}`}
             style={{
               color: "#fff",
@@ -288,7 +260,7 @@ function EpisodeCard({ ep, index }) {
             }
           >
             {ep.brand}
-          </a>
+          </InternalLink>
         </div>
 
         <div
@@ -440,7 +412,7 @@ function PostCard({ post, index, total }) {
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         opacity: 0,
-        animation: `fadeUp 0.4s ease ${index * 0.03}s forwards`,
+        animation: `fadeUp 0.32s var(--ease-out-quart) ${Math.min(index, 8) * 0.025}s forwards`,
       }}
     >
       <div className="post-grid">
@@ -466,9 +438,12 @@ function PostCard({ post, index, total }) {
             aria-label={`Read: ${post.title}`}
             onClick={onPostClick}
           >
-            <img
+            <FadeImage
               src={art.src}
               alt=""
+              width={art.dw}
+              height={art.dh}
+              loading="lazy"
               style={{
                 "--dw": `${art.dw}px`,
                 "--dh": `${art.dh}px`,
@@ -543,57 +518,6 @@ function PostCard({ post, index, total }) {
   );
 }
 
-/* ===== NAV LINK WITH HOVER ===== */
-function NavButton({ label, active, onClick, href }) {
-  const [hovered, setHovered] = useState(false);
-
-  const style = {
-    background: "none",
-    border: "none",
-    color: active
-      ? "#fff"
-      : hovered
-        ? "rgba(255,255,255,0.9)"
-        : "rgba(255,255,255,0.75)",
-    fontFamily: "var(--font-jetbrains-mono), monospace",
-    fontSize: "12px",
-    fontWeight: 400,
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    cursor: "pointer",
-    transition: "color 0.2s",
-    padding: "4px 0",
-    borderBottom: active
-      ? "1px solid rgba(255,255,255,0.6)"
-      : "1px solid transparent",
-    textDecoration: "none",
-  };
-
-  if (href) {
-    return (
-      <a
-        href={href}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        style={style}
-      >
-        {label}
-      </a>
-    );
-  }
-
-  return (
-    <button
-      onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={style}
-    >
-      {label}
-    </button>
-  );
-}
-
 /* ===== PLATFORM BUTTON WITH HOVER ===== */
 function PlatformButton({
   href,
@@ -637,11 +561,10 @@ function PlatformButton({
 
 /* ===== MAIN PAGE ===== */
 export default function Home({ episodes, posts }) {
-  const [section, setSection] = useState(null);
+  const router = useRouter();
+  const [section, setSection] = useState("home");
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const contentRef = useRef(null);
   const searchTimerRef = useRef(null);
 
@@ -654,98 +577,25 @@ export default function Home({ episodes, posts }) {
     return a.localeCompare(b);
   });
 
-  // Read hash on mount to determine initial section (no flicker)
-  useEffect(() => {
-    setSection(sectionFromLocation());
-  }, []);
-
-  // Back/forward. pushState does not emit popstate, so this only runs
-  // for browser history traversal. Restore the scroll position saved on
-  // that history entry after the section has rendered.
-  useEffect(() => {
-    const onPopState = () => {
+  useLayoutEffect(() => {
+    const sync = () => {
       const next = sectionFromLocation();
-      const saved =
-        history.state && typeof history.state.scrollY === "number"
-          ? history.state.scrollY
-          : 0;
-
-      document.documentElement.style.overflowAnchor = "none";
-
-      flushSync(() => {
-        setSection(next);
-        if (next !== "episodes") {
-          setFilter("All");
-          setSearch("");
-        }
-        setMenuOpen(false);
-      });
-
-      scrollPageTo(contentRef.current, saved);
-      requestAnimationFrame(() => {
-        scrollPageTo(contentRef.current, saved);
-        document.documentElement.style.overflowAnchor = "";
-      });
+      setSection(next);
+      if (next !== "episodes") {
+        setFilter("All");
+        setSearch("");
+      }
     };
-
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
-
-  // Keep the current history entry's scroll position current so Forward
-  // returns to where the user left that view, not only where it opened.
-  useEffect(() => {
-    let frame = 0;
-
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const prev =
-          history.state && typeof history.state === "object"
-            ? history.state
-            : {};
-        if (prev.scrollY === window.scrollY) return;
-        history.replaceState(
-          { ...prev, scrollY: window.scrollY },
-          "",
-          currentHistoryUrl()
-        );
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    router.events.on("routeChangeComplete", sync);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+      router.events.off("routeChangeComplete", sync);
     };
-  }, []);
-
-  useEffect(() => {
-    const el = contentRef.current;
-    if (!el) return;
-
-    const handleScroll = () => setScrolled(el.scrollTop > 40);
-
-    el.addEventListener("scroll", handleScroll);
-
-    return () => el.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Re-enable scroll anchoring after a section change. It is turned off
-  // in navigate() so the swap itself cannot move the viewport.
-  useEffect(() => {
-    document.documentElement.style.overflowAnchor = "";
-  }, [section]);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  }, [router.asPath, router.events]);
 
   // Filter episodes by category and search
   const filtered = episodes.filter((e) => {
@@ -782,46 +632,6 @@ export default function Home({ episodes, posts }) {
     }
   };
 
-  const navigate = (s) => {
-    if (s !== section) {
-      // replaceState rewrites the current history entry, so Back skipped
-      // home and left the site. Snapshot this entry's scroll position,
-      // then push the next view so Back/Forward can return to it.
-      // Push before scrolling: the browser stores the scroll position
-      // we are leaving. The footer stays mounted across the section
-      // swap, and scroll anchoring would otherwise keep it on screen
-      // and open Listen at the bottom.
-      history.replaceState(
-        stateWithScroll(window.scrollY),
-        "",
-        currentHistoryUrl()
-      );
-      history.pushState(
-        stateWithScroll(0),
-        "",
-        historyUrlForSection(s)
-      );
-
-      document.documentElement.style.overflowAnchor = "none";
-      scrollPageTo(contentRef.current, 0);
-    } else if (s === "home" && window.scrollY > 0) {
-      scrollPageTo(contentRef.current, 0);
-    }
-
-    setSection(s);
-
-    trackEvent("nav_click", {
-      section: s,
-    });
-
-    if (s !== "episodes") {
-      setFilter("All");
-      setSearch("");
-    }
-
-    setMenuOpen(false);
-  };
-
   const seriesJsonLd = (
     <Head>
       <title>Unit Economics</title>
@@ -832,188 +642,17 @@ export default function Home({ episodes, posts }) {
     </Head>
   );
 
-  // Don't render until we know which section to show. The series object
-  // is head-only, so it is in the server HTML without changing the page.
-  if (!section) return seriesJsonLd;
-
   return (
     <>
       {seriesJsonLd}
 
-      <div
-        style={{
-          background: "#000",
-          color: "#fff",
-          minHeight: "100vh",
-          fontFamily: "var(--font-space-grotesk), sans-serif",
-          // clip, not hidden: hidden makes this a scroll container, which
-          // would trap the sticky Top link.
-          overflow: "clip",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        {/* ===== NAV ===== */}
-        <nav
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "28px 40px 20px",
-            borderBottom: scrolled
-              ? "1px solid rgba(255,255,255,0.06)"
-              : "1px solid transparent",
-            transition:
-              "border-color 0.3s, backdrop-filter 0.3s",
-            backdropFilter: scrolled ? "blur(20px)" : "none",
-            WebkitBackdropFilter: scrolled
-              ? "blur(20px)"
-              : "none",
-            background: scrolled
-              ? "rgba(0,0,0,0.85)"
-              : "transparent",
-          }}
-        >
-          <a
-            href="/"
-            onClick={(event) => {
-              if (
-                event.button !== 0 ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-              ) {
-                return;
-              }
-              event.preventDefault();
-              navigate("home");
-            }}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              lineHeight: 0,
-              textDecoration: "none",
-            }}
-          >
-            <img
-              src="/logo-horizontal.svg"
-              alt="Unit Economics"
-              style={{
-                height: "48px",
-                width: "auto",
-              }}
-            />
-          </a>
-
-          {/* Desktop nav */}
-          <div
-            className="nav-links"
-            style={{
-              display: "flex",
-              gap: "24px",
-              alignItems: "center",
-            }}
-          >
-            {[
-              { key: "home", label: "Home" },
-              { key: "episodes", label: "Listen" },
-              { key: "posts", label: "Read" },
-              { key: "about", label: "About" },
-              { key: "shop", label: "Shop", href: "/shop" },
-              { key: "contact", label: "Contact" },
-            ].map(({ key, label, href }) => (
-              <NavButton
-                key={key}
-                label={label}
-                active={!href && section === key}
-                onClick={() => navigate(key)}
-                href={href}
-              />
-            ))}
-          </div>
-
-          {/* Hamburger */}
-          <button
-            className={`hamburger ${menuOpen ? "open" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </nav>
-
-        {/* Mobile menu overlay */}
-        <div
-          className={`mobile-menu ${
-            menuOpen ? "open" : ""
-          }`}
-        >
-          {[
-            { key: "home", label: "Home" },
-            { key: "episodes", label: "Listen" },
-            { key: "posts", label: "Read" },
-            { key: "about", label: "About" },
-            { key: "shop", label: "Shop", href: "/shop" },
-            { key: "contact", label: "Contact" },
-          ].map(({ key, label, href }) => (
-            href ? (
-              <a
-                key={key}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                style={{
-                  background: "none",
-                  border: "none",
-                  color: "rgba(255,255,255,0.75)",
-                  fontFamily: "var(--font-jetbrains-mono), monospace",
-                  fontSize: "18px",
-                  fontWeight: 400,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  cursor: "pointer",
-                  transition: "color 0.2s",
-                  padding: "8px 0",
-                  textDecoration: "none",
-                }}
-              >
-                {label}
-              </a>
-            ) : (
-              <button
-                key={key}
-                className={
-                  section === key ? "active" : ""
-                }
-                onClick={() => navigate(key)}
-              >
-                {label}
-              </button>
-            )
-          ))}
-        </div>
-
-        {/* ===== CONTENT ===== */}
         <div
           ref={contentRef}
           className="home-scroll"
-          style={{
-            flex: 1,
-            // clip (not auto/hidden) so it is not a scroll container and
-            // the Top link can stick to the window.
-            overflow: "clip",
-            scrollBehavior: "smooth",
-          }}
         >
           {/* ===== HOME ===== */}
           {section === "home" && (
-            <div
-              style={{
-                animation: "fadeIn 0.5s ease",
-              }}
-            >
+            <div>
               {/* Hero */}
               <div
                 className="hero-section"
@@ -1166,13 +805,19 @@ export default function Home({ episodes, posts }) {
                     Latest Episodes
                   </h2>
 
-                  <NavButton
-                    label="View all →"
-                    active={false}
-                    onClick={() =>
-                      navigate("episodes")
-                    }
-                  />
+                  <InternalLink
+                    href="/#episodes"
+                    style={{
+                      color: "rgba(255,255,255,0.75)",
+                      fontFamily: "var(--font-jetbrains-mono), monospace",
+                      fontSize: "12px",
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                      textDecoration: "none",
+                    }}
+                  >
+                    View all →
+                  </InternalLink>
                 </div>
 
                 {episodes
@@ -1195,7 +840,7 @@ export default function Home({ episodes, posts }) {
                     businesses.
                   </p>
                   <div className="start-here-callout-links">
-                    <a href="/start-here">START HERE →</a>
+                    <InternalLink href="/start-here">START HERE →</InternalLink>
                   </div>
                 </aside>
               </div>
@@ -1209,7 +854,6 @@ export default function Home({ episodes, posts }) {
               className="content-section"
               style={{
                 padding: "48px 40px 80px",
-                animation: "fadeIn 0.4s ease",
               }}
             >
               {/* Header row: title + search */}
@@ -1240,7 +884,7 @@ export default function Home({ episodes, posts }) {
                   Episodes
                 </h2>
                 <p className="episodes-editorial-links">
-                  <a href="/start-here">Not sure where to start? →</a>
+                  <InternalLink href="/start-here">Not sure where to start? →</InternalLink>
                 </p>
                 </div>
 
@@ -1385,7 +1029,6 @@ export default function Home({ episodes, posts }) {
               className="content-section"
               style={{
                 padding: "48px 40px 80px",
-                animation: "fadeIn 0.4s ease",
               }}
             >
               <h2
@@ -1501,7 +1144,6 @@ export default function Home({ episodes, posts }) {
               className="content-section"
               style={{
                 padding: "80px 40px",
-                animation: "fadeIn 0.5s ease",
               }}
             >
               <div className="about-grid">
@@ -1583,33 +1225,33 @@ export default function Home({ episodes, posts }) {
                     economics, constraints, and tradeoffs that are often
                     invisible from the outside. Past guests include the
                     founders of{" "}
-                    <a
+                    <InternalLink
                       className="about-guest-link"
                       href="/episodes/brightland-aishwarya-iyer"
                     >
                       Brightland
-                    </a>
+                    </InternalLink>
                     ,{" "}
-                    <a
+                    <InternalLink
                       className="about-guest-link"
                       href="/episodes/sourmilk-kiki-couchman-elan-halpern"
                     >
                       Sourmilk
-                    </a>
+                    </InternalLink>
                     ,{" "}
-                    <a
+                    <InternalLink
                       className="about-guest-link"
                       href="/episodes/light-joe-hollier"
                     >
                       Light
-                    </a>
+                    </InternalLink>
                     ,{" "}
-                    <a
+                    <InternalLink
                       className="about-guest-link"
                       href="/episodes/yardsale-cristina-ashbaugh"
                     >
                       Yardsale
-                    </a>
+                    </InternalLink>
                     , and more.
                   </div>
 
@@ -1653,11 +1295,11 @@ export default function Home({ episodes, posts }) {
 
                 <div className="about-image">
                   <div className="about-portrait">
-                    <img
+                    <FadeImage
                       src="/josh-about.jpg"
                       alt="Josh Stabinsky"
-                      width={3437}
-                      height={4833}
+                      width={1200}
+                      height={1687}
                     />
                   </div>
                 </div>
@@ -1672,7 +1314,6 @@ export default function Home({ episodes, posts }) {
               style={{
                 padding: "80px 40px",
                 maxWidth: "680px",
-                animation: "fadeIn 0.5s ease",
               }}
             >
               <h2
@@ -1723,109 +1364,7 @@ export default function Home({ episodes, posts }) {
             </div>
           )}
 
-          {/* ===== FOOTER ===== */}
-          <footer
-            style={{
-              borderTop:
-                "1px solid rgba(255,255,255,0.06)",
-              padding: "48px 40px 40px",
-            }}
-          >
-            <div
-              className="footer-inner footer-follow"
-              style={{
-                marginBottom: "32px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-end",
-              }}
-            >
-              <h3
-                style={{
-                  fontFamily:
-                    "var(--font-jetbrains-mono), monospace",
-                  fontWeight: 400,
-                  fontSize: "18px",
-                  textTransform: "uppercase",
-                  marginBottom: "16px",
-                  letterSpacing: "0.02em",
-                }}
-              >
-                Follow
-              </h3>
-
-              <div
-                style={{
-                  display: "flex",
-                  gap: "16px",
-                  alignItems: "center",
-                }}
-              >
-                {Object.entries(
-                  SOCIAL_LINKS
-                ).map(
-                  ([
-                    key,
-                    {
-                      url,
-                      hc,
-                      icon: Icon,
-                      label,
-                    },
-                  ]) => (
-                    <HoverLink
-                      key={key}
-                      href={url}
-                      hoverColor={hc}
-                      className="icon-hit"
-                      style={{ "--hit-x": "8px" }}
-                      aria-label={label}
-                      onClick={() =>
-                        trackEvent(
-                          "footer_social_click",
-                          {
-                            platform: key,
-                          }
-                        )
-                      }
-                    >
-                      <Icon />
-                    </HoverLink>
-                  )
-                )}
-              </div>
-            </div>
-
-            <div className="footer-bar">
-              <div className="footer-links">
-                <a className="footer-glossary" href="/glossary">
-                  Glossary
-                </a>
-                <a className="footer-glossary" href="/partners">
-                  Partners
-                </a>
-                <a className="footer-glossary" href="/privacy">
-                  Privacy
-                </a>
-              </div>
-              <div
-                className="footer-copyright"
-                style={{
-                  fontFamily:
-                    "var(--font-jetbrains-mono), monospace",
-                  fontSize: "11px",
-                  color:
-                    "rgba(255,255,255,0.6)",
-                  letterSpacing: "0.04em",
-                  textAlign: "right",
-                }}
-              >
-                © 2025–2026 Unit Economics Podcast
-              </div>
-            </div>
-          </footer>
         </div>
-      </div>
     </>
   );
 }

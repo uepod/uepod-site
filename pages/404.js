@@ -1,5 +1,5 @@
 import Head from "next/head";
-import SiteChrome from "../src/components/SiteChrome";
+import InternalLink from "../src/components/InternalLink";
 
 export default function NotFound() {
   return (
@@ -8,7 +8,6 @@ export default function NotFound() {
         <title>Page not found — Unit Economics</title>
         <meta name="robots" content="noindex" />
       </Head>
-      <SiteChrome>
         <div
           className="content-section"
           style={{ padding: "80px 40px", maxWidth: "680px" }}
@@ -36,11 +35,10 @@ export default function NotFound() {
           >
             That page isn’t on the site.
           </p>
-          <a className="back-link" href="/#episodes">
+          <InternalLink className="back-link" href="/#episodes">
             All episodes →
-          </a>
+          </InternalLink>
         </div>
-      </SiteChrome>
     </>
   );
 }
