@@ -129,27 +129,16 @@ a {
   to   { opacity: 1; }
 }
 
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes rise-move {
   from { transform: translateY(24px); }
   to   { transform: translateY(0); }
 }
 
+/* Rise with transform only. Starting from opacity 0 left the content area
+   black for the first frames of a load and of every navigation. */
 html.motion .rise {
-  animation: rise-in 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: rise-move 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--rise-delay, 0ms);
-}
-
-/* The hero title and shop photo are the Largest Contentful Paint elements.
-   They still rise 24px, but they stay opaque so the first screen can paint
-   without waiting for the fade. */
-html.motion .hero-section.rise,
-html.motion .shop-photo.rise {
-  animation-name: rise-move;
 }
 
 @media (hover: hover) and (pointer: fine) {
