@@ -1709,6 +1709,8 @@ a {
   grid-row: 1;
   min-width: 0;
 }
+.shop-photo > picture,
+.shop-photo > picture > img,
 .shop-photo > img {
   display: block;
   width: 100%;

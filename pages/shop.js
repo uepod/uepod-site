@@ -23,19 +23,26 @@ export default function ShopPage() {
       <Head>
         <title>Shop | Unit Economics</title>
         <meta name="robots" content="noindex" />
+        <link rel="preload" as="image" href="/shop/hat-front.webp" type="image/webp" fetchPriority="high" />
       </Head>
       <SiteChrome>
         <article className="partners-page shop-page shop-layout-b">
-          <h1>Shop</h1>
+          <h1 style={{ animation: "fadeIn 0.4s ease" }}>Shop</h1>
           <section className="shop-product">
             <div className="shop-photo">
-              <img
-                src="/shop/hat-front.png"
-                alt="Unit Economics Dad Cap in black, three-quarter front view with white embroidered logo"
-              />
+              <picture>
+                <source srcSet="/shop/hat-front.webp" type="image/webp" />
+                <img
+                  src="/shop/hat-front.png"
+                  alt="Unit Economics Dad Cap in black, three-quarter front view with white embroidered logo"
+                  width={1400}
+                  height={1400}
+                  fetchPriority="high"
+                />
+              </picture>
             </div>
 
-            <div className="shop-info">
+            <div className="shop-info" style={{ animation: "fadeIn 0.4s ease" }}>
               <p className="shop-kicker">Limited run · {PRODUCT.madeCount} made</p>
               <h2 className="shop-name">Unit Economics <br className="shop-name-break" />Dad Cap</h2>
               <p className="shop-blurb">
@@ -81,7 +88,7 @@ export default function ShopPage() {
             </div>
           </section>
 
-          <p className="shop-more"><span>MORE ITEMS TO COME</span></p>
+          <p className="shop-more" style={{ animation: "fadeIn 0.4s ease" }}><span>MORE ITEMS TO COME</span></p>
         </article>
       </SiteChrome>
     </>
