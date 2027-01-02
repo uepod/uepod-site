@@ -12,7 +12,7 @@ export default function FadeImage({
   useLayoutEffect(() => {
     const img = ref.current;
     if (img && img.complete && img.naturalWidth > 0) {
-      setPhase("ready");
+      setPhase("static");
       return;
     }
     setPhase("pending");
@@ -29,7 +29,7 @@ export default function FadeImage({
       decoding={props.decoding || "async"}
       className={`${className} fade-image${phaseClass}`.trim()}
       onLoad={(event) => {
-        setPhase("ready");
+        setPhase((current) => (current === "pending" ? "ready" : current));
         if (onLoad) onLoad(event);
       }}
     />

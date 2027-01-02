@@ -8,11 +8,10 @@ export function prefersReducedMotion() {
 }
 
 export function canUseViewTransition() {
-  return (
-    typeof document !== "undefined" &&
-    typeof document.startViewTransition === "function" &&
-    !prefersReducedMotion()
-  );
+  // View transitions snapshot the previous page. On this site those snapshots
+  // overlapped the next page, left footer fragments on screen, and blanked
+  // the page during rapid clicks. Instant swaps are the reliable path.
+  return false;
 }
 
 export function withViewTransition(update) {

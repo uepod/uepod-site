@@ -164,12 +164,13 @@ function HoverLink({
 }
 
 /* ===== EPISODE CARD ===== */
-function RowLogo({ ep, inline }) {
+function RowLogo({ ep, inline, loading }) {
   return (
     <EpisodeLogo
       slug={ep.slug}
       className={inline ? "episode-logo-inline" : "episode-logo"}
       href={`/episodes/${ep.slug}`}
+      loading={loading}
     />
   );
 }
@@ -192,8 +193,6 @@ function EpisodeCard({ ep, index }) {
         // start keeps the episode number and date top-aligned. The logo
         // column centers on the text block via .episode-logo { align-self: center }.
         alignItems: "start",
-        opacity: 0,
-        animation: `fadeUp 0.32s var(--ease-out-quart) ${Math.min(index, 8) * 0.025}s forwards`,
       }}
     >
       {/* Episode number */}
@@ -214,14 +213,14 @@ function EpisodeCard({ ep, index }) {
           On small screens this slot is hidden and the inline logo above the
           category is the one that shows, only when a logo exists. */}
       {hasLogo ? (
-        <RowLogo ep={ep} />
+        <RowLogo ep={ep} loading={index < 3 ? "eager" : "lazy"} />
       ) : (
         <div className="episode-logo" aria-hidden="true" />
       )}
 
       {/* Main content */}
       <div>
-        {hasLogo ? <RowLogo ep={ep} inline /> : null}
+        {hasLogo ? <RowLogo ep={ep} inline loading={index < 3 ? "eager" : "lazy"} /> : null}
         {ep.category ? (
           <InternalLink
             className="category-label"
@@ -416,8 +415,6 @@ function PostCard({ post, index, total }) {
       style={{
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
-        opacity: 0,
-        animation: `fadeUp 0.32s var(--ease-out-quart) ${Math.min(index, 8) * 0.025}s forwards`,
       }}
     >
       <div className="post-grid">
@@ -604,6 +601,13 @@ export default function Home({ episodes, posts }) {
       router.events.off("routeChangeComplete", sync);
     };
   }, [router.asPath, router.events]);
+
+  useLayoutEffect(() => {
+    const pending = document.documentElement.getAttribute("data-pending-section");
+    if (!pending || section === pending) {
+      document.documentElement.removeAttribute("data-pending-section");
+    }
+  }, [section]);
 
   // Filter episodes by category and search
   const filtered = episodes.filter((e) => {

@@ -23,16 +23,19 @@ export default function ShopPage() {
       <Head>
         <title>Shop | Unit Economics</title>
         <meta name="robots" content="noindex" />
+        <link rel="preload" as="image" href="/shop/hat-front.webp" type="image/webp" />
       </Head>
         <article className="partners-page shop-page shop-layout-b">
           <h1>Shop</h1>
           <section className="shop-product">
             <div className="shop-photo">
               <FadeImage
-                src="/shop/hat-front.png"
+                src="/shop/hat-front.webp"
                 alt="Unit Economics Dad Cap in black, three-quarter front view with white embroidered logo"
                 width={1400}
                 height={1400}
+                loading="eager"
+                fetchPriority="high"
               />
             </div>
 

@@ -17,6 +17,12 @@ export default function MyDocument({ pathname }) {
   return (
     <Html lang="en">
       <Head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var h=(location.hash||'').replace('#','');if(h==='episodes'||h==='posts'||h==='about'||h==='contact'){document.documentElement.setAttribute('data-pending-section',h);}}catch(e){}})();",
+          }}
+        />
         {!omitDefaultSeo && (
           <meta name="description" content={HOMEPAGE_DESCRIPTION} />
         )}

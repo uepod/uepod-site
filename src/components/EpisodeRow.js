@@ -51,12 +51,13 @@ function HoverLink({
   );
 }
 
-function RowLogo({ ep, inline, href }) {
+function RowLogo({ ep, inline, href, loading }) {
   return (
     <EpisodeLogo
       slug={ep.slug}
       className={inline ? "episode-logo-inline" : "episode-logo"}
       href={href}
+      loading={loading}
     />
   );
 }
@@ -86,8 +87,6 @@ export default function EpisodeRow({
         gridTemplateColumns: "64px 190px 1fr auto",
         gap: "20px",
         alignItems: "start",
-        opacity: 0,
-        animation: `fadeUp 0.32s var(--ease-out-quart) ${Math.min(index, 8) * 0.025}s forwards`,
       }}
     >
       <div
@@ -104,13 +103,13 @@ export default function EpisodeRow({
       </div>
 
       {hasLogo ? (
-        <RowLogo ep={ep} href={episodeHref} />
+        <RowLogo ep={ep} href={episodeHref} loading={index < 3 ? "eager" : "lazy"} />
       ) : (
         <div className="episode-logo" aria-hidden="true" />
       )}
 
       <div>
-        {hasLogo ? <RowLogo ep={ep} inline href={episodeHref} /> : null}
+        {hasLogo ? <RowLogo ep={ep} inline href={episodeHref} loading={index < 3 ? "eager" : "lazy"} /> : null}
         {ep.category ? (
           <InternalLink
             className="category-label"

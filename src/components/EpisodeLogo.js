@@ -12,7 +12,13 @@ export function episodeLogoSizes(logo, maxWidth = 150) {
   return { d, m };
 }
 
-export default function EpisodeLogo({ slug, className, href, maxWidth }) {
+export default function EpisodeLogo({
+  slug,
+  className,
+  href,
+  maxWidth,
+  loading = "lazy",
+}) {
   const logo = guestLogo(slug);
   if (!logo) return null;
   const { d, m } = episodeLogoSizes(logo, maxWidth);
@@ -23,6 +29,7 @@ export default function EpisodeLogo({ slug, className, href, maxWidth }) {
       alt=""
       width={d.width}
       height={d.height}
+      loading={loading}
       decoding="async"
       style={{ "--mw": `${m.width}px`, "--mh": `${m.height}px` }}
     />

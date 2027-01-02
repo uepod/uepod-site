@@ -80,7 +80,7 @@ html, body {
 }
 
 .site-scroll {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 ::-webkit-scrollbar {
@@ -135,30 +135,41 @@ a {
 
 .fade-image.is-ready {
   opacity: 1;
-  transition: opacity var(--dur-reveal) var(--ease-out-quart);
+  transition: opacity 180ms var(--ease-out-quart);
+}
+
+html[data-pending-section] .home-scroll {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-image.is-pending,
+  .fade-image.is-ready {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.post-art img.fade-image {
+  opacity: 0.72;
+}
+
+.post-art img.fade-image.is-pending {
+  opacity: 0;
 }
 
 .post-art img.fade-image.is-ready {
   opacity: 0.72;
-  transition: opacity var(--dur-reveal) var(--ease-out-quart), filter 0.3s ease, transform 180ms ease-out;
+  transition: opacity 180ms var(--ease-out-quart), transform 180ms ease-out;
 }
 
+.post-row:hover .post-art img.fade-image,
+.post-row:has(:focus-visible) .post-art img.fade-image,
 .post-row:hover .post-art img.fade-image.is-ready,
 .post-row:has(:focus-visible) .post-art img.fade-image.is-ready {
   opacity: 0.88;
 }
 
-.site-header {
-  view-transition-name: site-header;
-}
-
-.site-footer {
-  view-transition-name: site-footer;
-}
-
-.site-page {
-  view-transition-name: site-page;
-}
 
 ::view-transition-group(root) {
   animation: none;
@@ -2115,6 +2126,14 @@ a {
 .guest-logo {
   opacity: 0.85;
   transition: opacity 0.2s;
+}
+
+.guest-logo.fade-image.is-pending {
+  opacity: 0;
+}
+
+.guest-logo.fade-image.is-ready {
+  opacity: 0.85;
 }
 
 @media (hover: hover) and (pointer: fine) {
