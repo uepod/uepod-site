@@ -55,9 +55,9 @@ export default function GuestMarquee({ slugs = MARQUEE_SLUGS }) {
 
   return (
     <section
-      className="content-section guest-marquee-section"
+      className="content-section guest-marquee-section rise"
       aria-label="Guests from"
-      style={{ "--row-d": `${rowD}px`, "--row-m": `${rowM}px` }}
+      style={{ "--row-d": `${rowD}px`, "--row-m": `${rowM}px`, "--rise-delay": "80ms" }}
     >
       <div className="guest-marquee-head">
         <h2

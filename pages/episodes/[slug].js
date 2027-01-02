@@ -62,7 +62,7 @@ function ListenTabs({ options, slug }) {
   const current = options.find((option) => option.key === active) || options[0];
 
   return (
-    <section className="listen-section">
+    <section className="listen-section rise" style={{ ["--rise-delay"]: "120ms" }}>
       <h2>Listen</h2>
       {options.length > 1 ? (
         <div className="listen-tabs" role="tablist" aria-label="Listen">
@@ -311,7 +311,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
       </Head>
 
         <article className="content-section episode-page">
-          <div className="episode-kicker">
+          <div className="episode-kicker rise">
             <BackLink />
             {episodeNumber ? <span>{episodeNumber}</span> : null}
             {episode.category ? (
@@ -321,7 +321,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
             ) : null}
           </div>
 
-          <header className="episode-header">
+          <header className="episode-header rise" style={{ ["--rise-delay"]: "80ms" }}>
             <h1
               style={{
                 fontFamily: '"AkkuratLLWeb-Bold", sans-serif',
@@ -435,7 +435,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
 
           <ListenSection episode={episode} />
 
-          <div className="episode-description">
+          <div className="episode-description rise" style={{ ["--rise-delay"]: "160ms" }}>
             <h2>About</h2>
             {blocks.map((parts, index) => (
               <p key={index}>
@@ -470,7 +470,7 @@ export default function EpisodePage({ episode, related, terms = [] }) {
           ) : null}
 
           {related.length ? (
-            <section className="episode-related">
+            <section className="episode-related rise" style={{ ["--rise-delay"]: "240ms" }}>
               <h2>Related</h2>
               <div className="related-list">
                 {related.map((item) => (

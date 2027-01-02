@@ -21,7 +21,7 @@ export default function CategoryPage({ category, episodes }) {
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
       </Head>
-        <article className="content-section topic-page">
+        <article className="content-section topic-page rise">
           <BackLink />
           <h1
             style={{

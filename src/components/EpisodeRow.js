@@ -79,8 +79,9 @@ export default function EpisodeRow({
 
   return (
     <div
-      className="episode-grid"
+      className="episode-grid rise"
       style={{
+        ["--rise-delay"]: `${Math.min(index, 3) * 80}ms`,
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         display: "grid",

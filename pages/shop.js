@@ -26,9 +26,9 @@ export default function ShopPage() {
         <link rel="preload" as="image" href="/shop/hat-front.webp" type="image/webp" />
       </Head>
         <article className="partners-page shop-page shop-layout-b">
-          <h1>Shop</h1>
+          <h1 className="rise">Shop</h1>
           <section className="shop-product">
-            <div className="shop-photo">
+            <div className="shop-photo rise" style={{ ["--rise-delay"]: "80ms" }}>
               <FadeImage
                 src="/shop/hat-front.webp"
                 alt="Unit Economics Dad Cap in black, three-quarter front view with white embroidered logo"
@@ -39,7 +39,7 @@ export default function ShopPage() {
               />
             </div>
 
-            <div className="shop-info">
+            <div className="shop-info rise" style={{ ["--rise-delay"]: "160ms" }}>
               <p className="shop-kicker">Limited run · {PRODUCT.madeCount} made</p>
               <h2 className="shop-name">Unit Economics <br className="shop-name-break" />Dad Cap</h2>
               <p className="shop-blurb">

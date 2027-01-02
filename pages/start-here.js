@@ -257,7 +257,7 @@ export default function StartHerePage({ topics, allEpisodes, initialTopic }) {
         description={START_HERE_INTRO}
         path={START_HERE_PATH}
       />
-        <article className="content-section editorial-page start-here-page">
+        <article className="content-section editorial-page start-here-page rise">
           <div className="start-here-heading">
             <h1>Start Here</h1>
             <InternalLink

@@ -175,14 +175,15 @@ function RowLogo({ ep, inline, loading }) {
   );
 }
 
-function EpisodeCard({ ep, index }) {
+function EpisodeCard({ ep, index, rise = true }) {
   const [brandHovered, setBrandHovered] = useState(false);
   const hasLogo = Boolean(guestLogo(ep.slug));
 
   return (
     <div
-      className="episode-grid"
+      className={rise ? "episode-grid rise" : "episode-grid"}
       style={{
+        ["--rise-delay"]: rise ? `${Math.min(index, 3) * 80}ms` : undefined,
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
         display: "grid",
@@ -411,8 +412,9 @@ function PostCard({ post, index, total }) {
 
   return (
     <div
-      className="post-row"
+      className="post-row rise"
       style={{
+        ["--rise-delay"]: `${Math.min(index, 3) * 80}ms`,
         borderBottom: "1px solid rgba(255,255,255,0.08)",
         padding: "28px 0",
       }}
@@ -667,7 +669,7 @@ export default function Home({ episodes, posts }) {
             <div>
               {/* Hero */}
               <div
-                className="hero-section"
+                className="hero-section rise"
                 style={{
                   padding: "60px 40px 56px",
                 }}
@@ -786,8 +788,9 @@ export default function Home({ episodes, posts }) {
 
               {/* Latest episodes preview */}
               <div
-                className="content-section home-latest-section"
+                className="content-section home-latest-section rise"
                 style={{
+                  "--rise-delay": "160ms",
                   borderTop:
                     "1px solid rgba(255,255,255,0.06)",
                 }}
@@ -839,6 +842,7 @@ export default function Home({ episodes, posts }) {
                       key={ep.id}
                       ep={ep}
                       index={i}
+                      rise={false}
                     />
                   ))}
 
@@ -870,7 +874,7 @@ export default function Home({ episodes, posts }) {
             >
               {/* Header row: title + search */}
               <div
-                className="episodes-header"
+                className="episodes-header rise"
                 style={{
                   display: "flex",
                   justifyContent:
@@ -1044,6 +1048,7 @@ export default function Home({ episodes, posts }) {
               }}
             >
               <h2
+                className="rise"
                 style={{
                   fontFamily:
                     '"AkkuratLLWeb-Bold", sans-serif',
@@ -1153,7 +1158,7 @@ export default function Home({ episodes, posts }) {
           {/* ===== ABOUT ===== */}
           {section === "about" && (
             <div
-              className="content-section"
+              className="content-section rise"
               style={{
                 padding: "80px 40px",
               }}
@@ -1322,7 +1327,7 @@ export default function Home({ episodes, posts }) {
           {/* ===== CONTACT ===== */}
           {section === "contact" && (
             <div
-              className="content-section"
+              className="content-section rise"
               style={{
                 padding: "80px 40px",
                 maxWidth: "680px",

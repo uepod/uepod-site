@@ -20,7 +20,7 @@ export default function MyDocument({ pathname }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var h=(location.hash||'').replace('#','');if(h==='episodes'||h==='posts'||h==='about'||h==='contact'){document.documentElement.setAttribute('data-pending-section',h);}}catch(e){}})();",
+              "(function(){try{var h=(location.hash||'').replace('#','');if(h==='episodes'||h==='posts'||h==='about'||h==='contact'){document.documentElement.setAttribute('data-pending-section',h);}if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion');}}catch(e){}})();",
           }}
         />
         {!omitDefaultSeo && (
